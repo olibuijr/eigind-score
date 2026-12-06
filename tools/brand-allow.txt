@@ -1,0 +1,18 @@
+# Paths that may keep upstream brand text. One git pathspec per line; "#" starts a comment.
+# tools/sync-upstream.sh leaves these out of its "brand text to review" report. Keep the list short,
+# and say why each path is here. A path that is not listed is reviewed on every sync.
+
+LICENSE.txt          # the GPL text and the upstream copyright notice
+NOTICE-EIGIND.md     # says that Eigind Score is a modified MuseScore Studio
+README.md            # upstream's readme, not shipped in the application
+CHANGELOG.md         # our own history and upstream's, not shipped
+CONTRIBUTING.md      # upstream's contribution rules
+CODE_OF_CONDUCT.md   # upstream's
+AI_POLICY.md         # upstream's
+Compatibility        # the list of MuseScore versions our files are compatible with
+mscore3.txt          # upstream's MuseScore 3 notes
+docs                 # our fork documentation (this file lives here)
+tools                # the rebrand and sync scripts name the upstream product on purpose
+dev-docs             # submodule: upstream developer documentation
+muse                 # submodule: the muse framework, changed only upstream
+muse_deps            # submodule: third-party dependencies
