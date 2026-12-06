@@ -1,0 +1,94 @@
+# Eigind Score control protocol
+
+Eigind Score can be driven by other programs (Eigind Launcher, scripts, tests) through a
+loopback socket. It is the same house protocol as the other Eigind apps, with the subset of
+methods below.
+
+```sh
+eigind-score --control 7981 [--control-token-file /path/to/token] [file.mscz]
+```
+
+The app listens on `127.0.0.1:<port>` only. Each connection carries **newline-delimited JSON**:
+one request object per line, one reply line per request, in order.
+
+```text
+request:  {"id": 1, "method": "project.info", "params": {...}, "token": "…"}
+reply:    {"id": 1, "ok": true, "result": ...}
+          {"id": 1, "ok": false, "error": "message"}
+```
+
+A line that is not JSON gets `{"id": null, "ok": false, "error": "bad JSON: …"}` and the
+connection is closed.
+
+## The token
+
+The token is taken from the first of these that is set:
+
+1. `--control-token-file <path>`: the file's contents, trimmed.
+2. The environment variable `EIGIND_SCORE_CONTROL_TOKEN`.
+3. Otherwise a new random token (32 bytes, hex) is made at launch and written to
+   `<user app data>/control/<port>.token` with permissions 0600 (owner only). The launcher
+   does this for its apps and passes the same token in the environment.
+
+Tokens from 1 and 2 must be at least 32 characters, or the app does not listen.
+
+The port is bound before the token file is written, so a second launch on a taken port leaves
+the running app's token file alone. If the port can't be bound, or the token file can't be
+written, the app logs a warning and does not listen.
+
+A connection's **first** request must carry the token as `"token"`. A first request without it,
+or with a wrong one, gets an error reply and the connection is closed before anything runs. Later
+requests on the same connection may omit `"token"`; if they carry a wrong one, the connection is
+closed. The comparison takes the same time whatever the tokens contain.
+
+## Connections and limits
+
+- At most **8** connections at once. A ninth is refused (closed at once).
+- A connection that sends nothing for **5 s** before it authenticates is closed.
+- After that, a connection that is idle for **60 s** is closed. The clock does not run while a
+  request is being answered.
+- A request line is limited to **32 MiB** before its newline. A longer one gets
+  `{"id": null, "ok": false, "error": "message too large"}` and the connection is closed.
+- Requests on one connection are answered in order; the next one runs when the previous reply has
+  been sent.
+- All methods run on the Qt main thread. A method whose work is asynchronous (opening, saving,
+  exporting, dispatching a command) replies when the work is done.
+
+## Methods
+
+| Method | Params | Result |
+| --- | --- | --- |
+| `app.ping` | – | `{"app": "eigind-score", "version": "<app version>", "pid": N}` |
+| `app.methods` | – | list of the method names above |
+| `action.list` | – | list of `{"code", "title", "description"}` for every registered command (`code` is a `command://…` URI) |
+| `action.dispatch` | `{"action": "<code>", "args"?: {…}}` | `{"action": "<code>"}`; error if the code is not registered |
+| `project.open` | `{"path": "/abs/file.mscz"}` | `{"path": …}`; opens with the same command as File > Open |
+| `project.info` | – | `{"open": false}`, or `{"open": true, "path", "title", "modified", "parts"}` |
+| `project.save` | `{"path"?: "/abs/file.mscz"}` | `{"path": …}`; saves in place, or to `path` when given |
+| `project.export` | `{"path": "/abs/out.pdf"}` | `{"path": …}`; the file type is taken from the extension (pdf, png, svg, musicxml, mid, mp3, …) |
+| `window.screenshot` | `{"path"?: "/abs/shot.png"}` | `{"path": …}`, or `{"png_base64": "…"}` when no path is given |
+| `app.quit` | – | `{"quitting": true}`; the app quits on the next event-loop turn, as File > Quit does |
+
+Arguments of `action.dispatch` are passed to the command as they are: JSON strings, numbers
+and booleans. A bare action name such as `project/save` is taken as `command://project/save`.
+
+Dialogs are not shown. A save or export that would need a dialog (a new project without a
+file name, for example) fails with the error from the scenario instead of waiting.
+
+## Example
+
+```sh
+tools/control-client.py 7981 app.ping
+tools/control-client.py 7981 project.open '{"path": "/home/me/Scores/Test.mscz"}' --token-file <path to the token file>
+tools/control-client.py 7981 window.screenshot '{"path": "/tmp/score.png"}'
+```
+
+`tools/control-client.py PORT METHOD [JSON_PARAMS] [--token T | --token-file F]` (Python 3,
+standard library only) prints the reply. The token defaults to `EIGIND_SCORE_CONTROL_TOKEN`.
+It exits with 0 when the reply is ok, 1 when it is not, and 2 on usage errors.
+
+## Code
+
+The channel is in `src/app/internal/eigindcontrol/`: `controlserver.cpp` (socket, token,
+limits) and `controlmethods.cpp` (methods). It is started from `MuseScoreGuiApp` after the
+startup scenario has run, and lives as long as the application.
