@@ -132,7 +132,7 @@ Item {
 
         //! NOTE: explicit width prevents the content from jumping around
         // when a score is being played
-        // See: https://github.com/musescore/MuseScore/issues/9633
+        // See: https://apps.olibuijr.com/score
         width: 64
 
         maxTime: root.playbackModel.maxPlayTime

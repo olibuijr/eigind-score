@@ -1290,8 +1290,8 @@
     </message>
     <message>
         <location filename="../../src/notationscene/widgets/editstyle.ui" line="364"/>
-        <source>MuseScore Studio will change the style to suit the font better</source>
-        <translation>MuseScore Studio가 글꼴에 최적화된 스타일로 변경합니다</translation>
+        <source>Eigind Score will change the style to suit the font better</source>
+        <translation>Eigind Score가 글꼴에 최적화된 스타일로 변경합니다</translation>
     </message>
     <message>
         <location filename="../../src/notationscene/widgets/editstyle.ui" line="367"/>
@@ -5398,8 +5398,8 @@ followed by dashes</source>
     </message>
     <message>
         <location filename="../../src/appshell/internal/applicationuiactions.cpp" line="66"/>
-        <source>&amp;About MuseScore Studio…</source>
-        <translation>MuseScore Studio 정보(&amp;A)…</translation>
+        <source>&amp;About Eigind Score…</source>
+        <translation>Eigind Score 정보(&amp;A)…</translation>
     </message>
     <message>
         <location filename="../../src/appshell/internal/applicationuiactions.cpp" line="71"/>
@@ -9898,8 +9898,8 @@ followed by dashes</source>
         <location filename="../../src/appshell/qml/MuseScore/AppShell/platform/win/AppTitleBar.qml" line="93"/>
         <location filename="../../src/appshell/qml/MuseScore/AppShell/mainwindowtitleprovider.cpp" line="103"/>
         <location filename="../../src/web/appshell/view/mainwindowtitleprovider.cpp" line="104"/>
-        <source>MuseScore Studio</source>
-        <translation>MuseScore Studio</translation>
+        <source>Eigind Score</source>
+        <translation>Eigind Score</translation>
     </message>
     <message>
         <location filename="../../src/appshell/qml/MuseScore/AppShell/PublishPage/PublishPage.qml" line="98"/>
@@ -9947,13 +9947,13 @@ This action will not delete any of your scores.</source>
     </message>
     <message>
         <location filename="../../src/appshell/internal/applicationactioncontroller.cpp" line="385"/>
-        <source>Would you like to restart MuseScore Studio now?</source>
-        <translation>지금 MuseScore Studio를 재시작하시겠습니까?</translation>
+        <source>Would you like to restart Eigind Score now?</source>
+        <translation>지금 Eigind Score를 재시작하시겠습니까?</translation>
     </message>
     <message>
         <location filename="../../src/appshell/internal/applicationactioncontroller.cpp" line="386"/>
-        <source>MuseScore Studio needs to be restarted for these changes to take effect.</source>
-        <translation>변경 사항을 적용하려면 MuseScore Studio를 재시작해야 합니다.</translation>
+        <source>Eigind Score needs to be restarted for these changes to take effect.</source>
+        <translation>변경 사항을 적용하려면 Eigind Score를 재시작해야 합니다.</translation>
     </message>
     <message>
         <location filename="../../src/appshell/internal/applicationactioncontroller.cpp" line="391"/>
@@ -10034,8 +10034,8 @@ This action cannot be undone.</source>
     <name>appshell/about</name>
     <message>
         <location filename="../../src/appshell/qml/MuseScore/AppShell/AboutDialog.qml" line="34"/>
-        <source>About MuseScore Studio</source>
-        <translation>MuseScore Studio 정보</translation>
+        <source>About Eigind Score</source>
+        <translation>Eigind Score 정보</translation>
     </message>
     <message>
         <location filename="../../src/appshell/qml/MuseScore/AppShell/AboutDialog.qml" line="86"/>
@@ -10143,8 +10143,8 @@ Published under the &lt;a href=&quot;%1&quot;&gt;GNU General Public License vers
     </message>
     <message>
         <location filename="../../src/appshell/qml/MuseScore/AppShell/FirstLaunchSetup/ThemesPage.qml" line="34"/>
-        <source>Welcome to MuseScore Studio</source>
-        <translation>MuseScore Studio에 오신 것을 환영합니다</translation>
+        <source>Welcome to Eigind Score</source>
+        <translation>Eigind Score에 오신 것을 환영합니다</translation>
     </message>
     <message>
         <location filename="../../src/appshell/qml/MuseScore/AppShell/FirstLaunchSetup/ThemesPage.qml" line="35"/>
@@ -10180,8 +10180,8 @@ Published under the &lt;a href=&quot;%1&quot;&gt;GNU General Public License vers
     </message>
     <message>
         <location filename="../../src/appshell/qml/MuseScore/AppShell/FirstLaunchSetup/TutorialsPage.qml" line="76"/>
-        <source>In order to protect your privacy, MuseScore Studio does not collect any personal information. See our &lt;a href=&quot;%1&quot;&gt;Privacy Policy&lt;/a&gt; for more info.</source>
-        <translation>MuseScore Studio는 개인정보 보호를 위해 어떠한 개인 정보도 수집하지 않습니다. 자세한 내용은 &lt;a href=&quot;%1&quot;&gt;개인정보 처리방침&lt;/a&gt;을 참조하세요.</translation>
+        <source>In order to protect your privacy, Eigind Score does not collect any personal information. See our &lt;a href=&quot;%1&quot;&gt;Privacy Policy&lt;/a&gt; for more info.</source>
+        <translation>Eigind Score는 개인정보 보호를 위해 어떠한 개인 정보도 수집하지 않습니다. 자세한 내용은 &lt;a href=&quot;%1&quot;&gt;개인정보 처리방침&lt;/a&gt;을 참조하세요.</translation>
     </message>
     <message>
         <location filename="../../src/appshell/qml/MuseScore/AppShell/FirstLaunchSetup/firstlaunchsetupmodel.cpp" line="103"/>
@@ -10491,8 +10491,8 @@ Published under the &lt;a href=&quot;%1&quot;&gt;GNU General Public License vers
     </message>
     <message>
         <location filename="../../src/appshell/qml/MuseScore/AppShell/welcomedialogmodel.cpp" line="42"/>
-        <source>What’s new in MuseScore Studio</source>
-        <translation>MuseScore Studio 새로운 기능</translation>
+        <source>What’s new in Eigind Score</source>
+        <translation>Eigind Score 새로운 기능</translation>
     </message>
     <message>
         <location filename="../../src/appshell/qml/MuseScore/AppShell/welcomedialogmodel.cpp" line="33"/>
@@ -10501,7 +10501,7 @@ Published under the &lt;a href=&quot;%1&quot;&gt;GNU General Public License vers
     </message>
     <message>
         <location filename="../../src/appshell/qml/MuseScore/AppShell/welcomedialogmodel.cpp" line="35"/>
-        <source>Hear your scores come to life with professionally recorded instrument libraries for expressive, realistic playback in MuseScore Studio.</source>
+        <source>Hear your scores come to life with professionally recorded instrument libraries for expressive, realistic playback in Eigind Score.</source>
         <translation type="unfinished"/>
     </message>
     <message>
@@ -10541,8 +10541,8 @@ Published under the &lt;a href=&quot;%1&quot;&gt;GNU General Public License vers
     </message>
     <message>
         <location filename="../../src/appshell/qml/MuseScore/AppShell/welcomedialogmodel.cpp" line="70"/>
-        <source>We’ve put together a playlist of tutorials to help both beginners and experienced users get the most out of MuseScore Studio.</source>
-        <translation>초보자와 숙련자 모두가 MuseScore Studio를 최대한 활용할 수 있도록 튜토리얼 재생목록을 준비했습니다.</translation>
+        <source>We’ve put together a playlist of tutorials to help both beginners and experienced users get the most out of Eigind Score.</source>
+        <translation>초보자와 숙련자 모두가 Eigind Score를 최대한 활용할 수 있도록 튜토리얼 재생목록을 준비했습니다.</translation>
     </message>
     <message>
         <location filename="../../src/appshell/qml/MuseScore/AppShell/welcomedialogmodel.cpp" line="72"/>
@@ -10687,8 +10687,8 @@ Published under the &lt;a href=&quot;%1&quot;&gt;GNU General Public License vers
     </message>
     <message>
         <location filename="../../src/framework/cloud/internal/oauthhttpserverreplyhandler.cpp" line="184"/>
-        <source>Sign in successful! You’re good to go back to MuseScore Studio.</source>
-        <translation>로그인 성공! MuseScore Studio로 돌아가셔도 좋습니다.</translation>
+        <source>Sign in successful! You’re good to go back to Eigind Score.</source>
+        <translation>로그인 성공! Eigind Score로 돌아가셔도 좋습니다.</translation>
     </message>
 </context>
 <context>
@@ -10708,8 +10708,8 @@ Published under the &lt;a href=&quot;%1&quot;&gt;GNU General Public License vers
     </message>
     <message>
         <location filename="../../src/framework/diagnostics/internal/savediagnosticfilesscenario.cpp" line="39"/>
-        <source>This will create a .zip file with information about your MuseScore Studio setup to help developers diagnose any problems you are having. You can inspect the contents of this file before sending it to anyone.</source>
-        <translation>이 작업은 개발자의 문제 진단을 돕기 위해 MuseScore Studio 설정 정보가 담긴 .zip 파일을 만들기합니다. 파일을 보내기 전 내용을 직접 확인할 수 있습니다.</translation>
+        <source>This will create a .zip file with information about your Eigind Score setup to help developers diagnose any problems you are having. You can inspect the contents of this file before sending it to anyone.</source>
+        <translation>이 작업은 개발자의 문제 진단을 돕기 위해 Eigind Score 설정 정보가 담긴 .zip 파일을 만들기합니다. 파일을 보내기 전 내용을 직접 확인할 수 있습니다.</translation>
     </message>
     <message>
         <location filename="../../src/framework/diagnostics/internal/savediagnosticfilesscenario.cpp" line="53"/>
@@ -11521,8 +11521,8 @@ Fret %1 on strings %2</source>
     </message>
     <message>
         <location filename="../../src/engraving/engravingerrors.h" line="88"/>
-        <source>This file was saved using a newer version of MuseScore Studio. Please visit &lt;a href=&quot;%1&quot;&gt;MuseScore.org&lt;/a&gt; to obtain the latest version.</source>
-        <translation>이 파일은 최신 버전의 MuseScore Studio에서 저장되었습니다. &lt;a href=&quot;%1&quot;&gt;MuseScore.org&lt;/a&gt;를 방문하여 최신 버전을 받으세요.</translation>
+        <source>This file was saved using a newer version of Eigind Score. Please visit &lt;a href=&quot;%1&quot;&gt;apps.olibuijr.com/score&lt;/a&gt; to obtain the latest version.</source>
+        <translation>이 파일은 최신 버전의 Eigind Score에서 저장되었습니다. &lt;a href=&quot;%1&quot;&gt;apps.olibuijr.com/score&lt;/a&gt;를 방문하여 최신 버전을 받으세요.</translation>
     </message>
     <message>
         <location filename="../../src/engraving/engravingerrors.h" line="93"/>
@@ -22857,8 +22857,8 @@ Fret %1 on strings %2</source>
     </message>
     <message>
         <location filename="../../src/importexport/midi/internal/midiimport/importmidi_model.cpp" line="206"/>
-        <source>MuseScore Studio instrument</source>
-        <translation>MuseScore Studio 악기</translation>
+        <source>Eigind Score instrument</source>
+        <translation>Eigind Score 악기</translation>
     </message>
     <message>
         <location filename="../../src/importexport/midi/internal/midiimport/importmidi_model.cpp" line="269"/>
@@ -26986,8 +26986,8 @@ If the issue persists, follow the steps at the troubleshooting link below.</sour
     </message>
     <message>
         <location filename="../../src/musesounds/internal/musesamplercheckstatusscenario.cpp" line="128"/>
-        <source>To apply this update, MuseScore Studio will need to close briefly and MuseSounds Manager will open. Your MuseSounds libraries won’t work until the update is complete.</source>
-        <translation>이 업데이트를 적용하려면 MuseScore Studio를 잠시 종료하고 MuseSounds Manager를 열어야 합니다. 업데이트가 완료될 때까지 MuseSounds 라이브러리를 사용할 수 없습니다.</translation>
+        <source>To apply this update, Eigind Score will need to close briefly and MuseSounds Manager will open. Your MuseSounds libraries won’t work until the update is complete.</source>
+        <translation>이 업데이트를 적용하려면 Eigind Score를 잠시 종료하고 MuseSounds Manager를 열어야 합니다. 업데이트가 완료될 때까지 MuseSounds 라이브러리를 사용할 수 없습니다.</translation>
     </message>
     <message>
         <location filename="../../src/musesounds/internal/musesamplercheckstatusscenario.cpp" line="132"/>
@@ -26997,8 +26997,8 @@ If the issue persists, follow the steps at the troubleshooting link below.</sour
     </message>
     <message>
         <location filename="../../src/musesounds/internal/musesamplercheckstatusscenario.cpp" line="134"/>
-        <source>To apply this update, MuseScore Studio will need to close briefly and MuseHub will open. Your MuseSounds libraries won’t work until the update is complete.</source>
-        <translation>이 업데이트를 적용하려면 MuseScore Studio를 잠시 종료하고 MuseHub를 열어야 합니다. 업데이트가 완료될 때까지 MuseSounds 라이브러리를 사용할 수 없습니다.</translation>
+        <source>To apply this update, Eigind Score will need to close briefly and MuseHub will open. Your MuseSounds libraries won’t work until the update is complete.</source>
+        <translation>이 업데이트를 적용하려면 Eigind Score를 잠시 종료하고 MuseHub를 열어야 합니다. 업데이트가 완료될 때까지 MuseSounds 라이브러리를 사용할 수 없습니다.</translation>
     </message>
     <message>
         <location filename="../../src/musesounds/internal/musesamplercheckstatusscenario.cpp" line="138"/>
@@ -27007,13 +27007,13 @@ If the issue persists, follow the steps at the troubleshooting link below.</sour
     </message>
     <message>
         <location filename="../../src/musesounds/internal/musesamplercheckstatusscenario.cpp" line="156"/>
-        <source>To keep MuseSounds running smoothly, MuseScore Studio needs to close briefly so MuseSounds Manager can apply the update. You’ll need to restart MuseScore Studio when the update is complete.</source>
-        <translation>MuseSounds의 원활한 실행을 위해 MuseScore Studio를 잠시 종료하고 MuseSounds Manager에서 업데이트를 진행해야 합니다. 업데이트가 완료되면 MuseScore Studio를 다시 시작합니다.</translation>
+        <source>To keep MuseSounds running smoothly, Eigind Score needs to close briefly so MuseSounds Manager can apply the update. You’ll need to restart Eigind Score when the update is complete.</source>
+        <translation>MuseSounds의 원활한 실행을 위해 Eigind Score를 잠시 종료하고 MuseSounds Manager에서 업데이트를 진행해야 합니다. 업데이트가 완료되면 Eigind Score를 다시 시작합니다.</translation>
     </message>
     <message>
         <location filename="../../src/musesounds/internal/musesamplercheckstatusscenario.cpp" line="163"/>
-        <source>To keep MuseSounds running smoothly, MuseScore Studio needs to close briefly so MuseHub can apply the update. You’ll be prompted to relaunch MuseScore Studio when it’s ready.</source>
-        <translation>MuseSounds의 원활한 실행을 위해 MuseScore Studio를 잠시 종료하고 MuseHub에서 업데이트를 진행해야 합니다. 준비가 되면 MuseScore Studio를 다시 실행하라는 안내가 표시됩니다.</translation>
+        <source>To keep MuseSounds running smoothly, Eigind Score needs to close briefly so MuseHub can apply the update. You’ll be prompted to relaunch Eigind Score when it’s ready.</source>
+        <translation>MuseSounds의 원활한 실행을 위해 Eigind Score를 잠시 종료하고 MuseHub에서 업데이트를 진행해야 합니다. 준비가 되면 Eigind Score를 다시 실행하라는 안내가 표시됩니다.</translation>
     </message>
     <message>
         <location filename="../../src/musesounds/internal/musesamplercheckstatusscenario.cpp" line="168"/>
@@ -28602,8 +28602,8 @@ If the issue persists, follow the steps at the troubleshooting link below.</sour
     </message>
     <message>
         <location filename="../../src/notationscene/internal/notationactioncontroller.cpp" line="1863"/>
-        <source>Since this style file is from a different version of MuseScore Studio, your score is not guaranteed to display correctly.</source>
-        <translation>이 스타일 파일은 다른 버전의 MuseScore Studio에서 작성되었으므로 악보가 올바르게 화면표시되지 않을 수 있습니다.</translation>
+        <source>Since this style file is from a different version of Eigind Score, your score is not guaranteed to display correctly.</source>
+        <translation>이 스타일 파일은 다른 버전의 Eigind Score에서 작성되었으므로 악보가 올바르게 화면표시되지 않을 수 있습니다.</translation>
     </message>
     <message>
         <location filename="../../src/notationscene/internal/notationactioncontroller.cpp" line="1865"/>
@@ -29229,13 +29229,13 @@ If the issue persists, follow the steps at the troubleshooting link below.</sour
     </message>
     <message>
         <location filename="../../src/notationscene/widgets/editstyle.cpp" line="1407"/>
-        <source>MuseScore Studio version this score was last saved with</source>
-        <translation>이 악보를 마지막으로 저장한 MuseScore Studio 버전</translation>
+        <source>Eigind Score version this score was last saved with</source>
+        <translation>이 악보를 마지막으로 저장한 Eigind Score 버전</translation>
     </message>
     <message>
         <location filename="../../src/notationscene/widgets/editstyle.cpp" line="1409"/>
-        <source>MuseScore Studio revision this score was last saved with</source>
-        <translation>이 악보를 마지막으로 저장한 MuseScore Studio 리비전</translation>
+        <source>Eigind Score revision this score was last saved with</source>
+        <translation>이 악보를 마지막으로 저장한 Eigind Score 리비전</translation>
     </message>
     <message>
         <location filename="../../src/notationscene/widgets/editstyle.cpp" line="1411"/>
@@ -31860,8 +31860,8 @@ failed.</source>
     <message>
         <location filename="../../src/palette/internal/paletteprovider.cpp" line="907"/>
         <location filename="../../src/palette/internal/paletteprovider.cpp" line="910"/>
-        <source>MuseScore Studio palette</source>
-        <translation>MuseScore Studio 팔레트</translation>
+        <source>Eigind Score palette</source>
+        <translation>Eigind Score 팔레트</translation>
     </message>
     <message>
         <location filename="../../src/palette/internal/paletteprovider.cpp" line="909"/>
@@ -31912,8 +31912,8 @@ failed.</source>
     </message>
     <message>
         <location filename="../../src/palette/widgets/customizekitdialog.cpp" line="622"/>
-        <source>MuseScore Studio may not be able to load this drumset file.</source>
-        <translation>MuseScore Studio에서 이 드럼셋 파일을 불러오지 못할 수 있습니다.</translation>
+        <source>Eigind Score may not be able to load this drumset file.</source>
+        <translation>Eigind Score에서 이 드럼셋 파일을 불러오지 못할 수 있습니다.</translation>
     </message>
     <message>
         <location filename="../../src/palette/widgets/customizekitdialog.cpp" line="655"/>
@@ -33953,13 +33953,13 @@ failed: %2</source>
     </message>
     <message>
         <location filename="../../src/preferences/qml/MuseScore/Preferences/internal/AutomaticUpdateSection.qml" line="42"/>
-        <source>Check to see if a new version of MuseScore Studio is available</source>
-        <translation>MuseScore Studio의 새 버전 사용 가능 여부 확인</translation>
+        <source>Check to see if a new version of Eigind Score is available</source>
+        <translation>Eigind Score의 새 버전 사용 가능 여부 확인</translation>
     </message>
     <message>
         <location filename="../../src/preferences/qml/MuseScore/Preferences/internal/AutomaticUpdateSection.qml" line="58"/>
-        <source>Update checking requires network access. In order to protect your privacy, MuseScore Studio does not store any personal information. See our &lt;a href=&quot;%1&quot;&gt;privacy policy&lt;/a&gt; for more info.</source>
-        <translation>업데이트를 확인하려면 네트워크 액세스가 필요합니다. 개인 정보를 보호하기 위해 MuseScore Studio는 어떠한 개인 정보도 저장하지 않습니다. 자세한 내용은 &lt;a href=&quot;%1&quot;&gt;개인정보 처리방침&lt;/a&gt;을 참조합니다.</translation>
+        <source>Update checking requires network access. In order to protect your privacy, Eigind Score does not store any personal information. See our &lt;a href=&quot;%1&quot;&gt;privacy policy&lt;/a&gt; for more info.</source>
+        <translation>업데이트를 확인하려면 네트워크 액세스가 필요합니다. 개인 정보를 보호하기 위해 Eigind Score는 어떠한 개인 정보도 저장하지 않습니다. 자세한 내용은 &lt;a href=&quot;%1&quot;&gt;개인정보 처리방침&lt;/a&gt;을 참조합니다.</translation>
     </message>
     <message>
         <location filename="../../src/preferences/qml/MuseScore/Preferences/internal/AutoSaveSection.qml" line="30"/>
@@ -34574,8 +34574,8 @@ failed: %2</source>
     </message>
     <message>
         <location filename="../../src/preferences/qml/MuseScore/Preferences/internal/WelcomeDialogSection.qml" line="43"/>
-        <source>Show welcome screen when MuseScore Studio launches</source>
-        <translation>MuseScore Studio를 실행할 때 시작 화면 표시</translation>
+        <source>Show welcome screen when Eigind Score launches</source>
+        <translation>Eigind Score를 실행할 때 시작 화면 표시</translation>
     </message>
     <message>
         <location filename="../../src/preferences/qml/MuseScore/Preferences/internal/ZoomSection.qml" line="30"/>
@@ -34828,8 +34828,8 @@ failed: %2</source>
     </message>
     <message>
         <location filename="../../src/preferences/qml/MuseScore/Preferences/audiomidipreferencesmodel.cpp" line="65"/>
-        <source>The selected audio driver does not have any available audio devices. MuseScore Studio will use the default audio driver instead. To use %1, ensure your hardware is set up correctly, then restart MuseScore Studio and try again.</source>
-        <translation>선택한 오디오 드라이버에 사용 가능한 오디오 장치가 없습니다. MuseScore Studio는 기본 오디오 드라이버를 사용합니다. %1을 사용하려면 하드웨어 설정이 올바른지 확인한 후 MuseScore Studio를 다시 시작하고 다시 시도하십시오.</translation>
+        <source>The selected audio driver does not have any available audio devices. Eigind Score will use the default audio driver instead. To use %1, ensure your hardware is set up correctly, then restart Eigind Score and try again.</source>
+        <translation>선택한 오디오 드라이버에 사용 가능한 오디오 장치가 없습니다. Eigind Score는 기본 오디오 드라이버를 사용합니다. %1을 사용하려면 하드웨어 설정이 올바른지 확인한 후 Eigind Score를 다시 시작하고 다시 시도하십시오.</translation>
     </message>
     <message>
         <location filename="../../src/preferences/qml/MuseScore/Preferences/internal/PlaybackQualitySection.qml" line="30"/>
@@ -35131,8 +35131,8 @@ failed: %2</source>
     </message>
     <message>
         <location filename="../../src/notationscene/internal/notationactioncontroller.cpp" line="2368"/>
-        <source>This file contains errors that could cause MuseScore Studio to malfunction. Please fix those at the earliest, to prevent crashes and further corruptions.</source>
-        <translation>이 파일에는 MuseScore Studio의 오작동을 일으킬 수 있는 오류가 포함되어 있습니다. 충돌 및 추가 파일 손상을 방지하려면 가능한 한 빨리 오류를 수정합니다.</translation>
+        <source>This file contains errors that could cause Eigind Score to malfunction. Please fix those at the earliest, to prevent crashes and further corruptions.</source>
+        <translation>이 파일에는 Eigind Score의 오작동을 일으킬 수 있는 오류가 포함되어 있습니다. 충돌 및 추가 파일 손상을 방지하려면 가능한 한 빨리 오류를 수정합니다.</translation>
     </message>
     <message>
         <location filename="../../src/project/internal/opensaveprojectscenario.cpp" line="113"/>
@@ -35172,8 +35172,8 @@ failed: %2</source>
     </message>
     <message>
         <location filename="../../src/project/internal/projectactionscontroller.cpp" line="1556"/>
-        <source>This score has become corrupted and contains errors. You can fix the errors manually, or save the score to your computer and get help for this issue on MuseScore.org.</source>
-        <translation>이 악보가 손상되어 오류가 발생했습니다. 오류를 수동으로 수정하거나, 악보를 컴퓨터에 저장한 후 MuseScore.org에서 이 문제에 대한 도움을 받으실 수 있습니다.</translation>
+        <source>This score has become corrupted and contains errors. You can fix the errors manually, or save the score to your computer and get help for this issue on apps.olibuijr.com/score.</source>
+        <translation>이 악보가 손상되어 오류가 발생했습니다. 오류를 수동으로 수정하거나, 악보를 컴퓨터에 저장한 후 apps.olibuijr.com/score에서 이 문제에 대한 도움을 받으실 수 있습니다.</translation>
     </message>
     <message>
         <location filename="../../src/project/internal/projectactionscontroller.cpp" line="1564"/>
@@ -35193,13 +35193,13 @@ failed: %2</source>
     </message>
     <message>
         <location filename="../../src/project/internal/projectactionscontroller.cpp" line="1596"/>
-        <source>You can continue saving it locally, although the file may become unusable. You can try to fix the errors manually, or get help for this issue on MuseScore.org.</source>
-        <translation>로컬 저장을 계속할 수 있지만, 파일을 나중에 사용할 수 없게 될 수도 있습니다. 오류를 직접 수정하거나 MuseScore.org에서 도움을 받으실 수 있습니다.</translation>
+        <source>You can continue saving it locally, although the file may become unusable. You can try to fix the errors manually, or get help for this issue on apps.olibuijr.com/score.</source>
+        <translation>로컬 저장을 계속할 수 있지만, 파일을 나중에 사용할 수 없게 될 수도 있습니다. 오류를 직접 수정하거나 apps.olibuijr.com/score에서 도움을 받으실 수 있습니다.</translation>
     </message>
     <message>
         <location filename="../../src/project/internal/projectactionscontroller.cpp" line="1598"/>
-        <source>You can continue saving it locally, although the file may become unusable. To preserve your score, revert to the last saved version, or fix the errors manually. You can also get help for this issue on MuseScore.org.</source>
-        <translation>로컬 저장을 계속할 수 있지만, 파일을 나중에 사용할 수 없게 될 수도 있습니다. 악보를 보존하려면 마지막으로 저장된 버전으로 되돌리거나 오류를 직접 수정합니다. MuseScore.org에서 도움을 받으실 수도 있습니다.</translation>
+        <source>You can continue saving it locally, although the file may become unusable. To preserve your score, revert to the last saved version, or fix the errors manually. You can also get help for this issue on apps.olibuijr.com/score.</source>
+        <translation>로컬 저장을 계속할 수 있지만, 파일을 나중에 사용할 수 없게 될 수도 있습니다. 악보를 보존하려면 마지막으로 저장된 버전으로 되돌리거나 오류를 직접 수정합니다. apps.olibuijr.com/score에서 도움을 받으실 수도 있습니다.</translation>
     </message>
     <message>
         <location filename="../../src/project/internal/projectactionscontroller.cpp" line="1606"/>
@@ -35213,8 +35213,8 @@ failed: %2</source>
     </message>
     <message>
         <location filename="../../src/project/internal/projectactionscontroller.cpp" line="1648"/>
-        <source>This score is corrupted. You can get help for this issue on MuseScore.org.</source>
-        <translation>이 악보는 손상되었습니다. MuseScore.org에서 도움을 받으실 수 있습니다.</translation>
+        <source>This score is corrupted. You can get help for this issue on apps.olibuijr.com/score.</source>
+        <translation>이 악보는 손상되었습니다. apps.olibuijr.com/score에서 도움을 받으실 수 있습니다.</translation>
     </message>
     <message>
         <location filename="../../src/project/internal/projectactionscontroller.cpp" line="1651"/>
@@ -35251,13 +35251,13 @@ failed: %2</source>
     </message>
     <message>
         <location filename="../../src/project/internal/projectactionscontroller.cpp" line="1810"/>
-        <source>This file was saved using a newer version of MuseScore Studio. Please visit &lt;a href=&quot;%1&quot;&gt;MuseScore.org&lt;/a&gt; to obtain the latest version.</source>
-        <translation>이 파일은 더 최신 버전의 MuseScore Studio에서 저장되었습니다. &lt;a href=&quot;%1&quot;&gt;MuseScore.org&lt;/a&gt;를 방문하여 최신 버전을 설치합니다.</translation>
+        <source>This file was saved using a newer version of Eigind Score. Please visit &lt;a href=&quot;%1&quot;&gt;apps.olibuijr.com/score&lt;/a&gt; to obtain the latest version.</source>
+        <translation>이 파일은 더 최신 버전의 Eigind Score에서 저장되었습니다. &lt;a href=&quot;%1&quot;&gt;apps.olibuijr.com/score&lt;/a&gt;를 방문하여 최신 버전을 설치합니다.</translation>
     </message>
     <message>
         <location filename="../../src/project/internal/projectactionscontroller.cpp" line="1819"/>
-        <source>This file contains errors that could cause MuseScore Studio to malfunction.</source>
-        <translation>이 파일에 MuseScore Studio의 오작동을 일으킬 수 있는 오류가 포함되어 있습니다.</translation>
+        <source>This file contains errors that could cause Eigind Score to malfunction.</source>
+        <translation>이 파일에 Eigind Score의 오작동을 일으킬 수 있는 오류가 포함되어 있습니다.</translation>
     </message>
     <message>
         <location filename="../../src/project/internal/projectactionscontroller.cpp" line="1834"/>
@@ -35266,8 +35266,8 @@ failed: %2</source>
     </message>
     <message>
         <location filename="../../src/project/internal/projectactionscontroller.cpp" line="1836"/>
-        <source>Get help for this issue on MuseScore.org.</source>
-        <translation>MuseScore.org에서 이 문제에 대한 도움을 받으실 수 있습니다.</translation>
+        <source>Get help for this issue on apps.olibuijr.com/score.</source>
+        <translation>apps.olibuijr.com/score에서 이 문제에 대한 도움을 받으실 수 있습니다.</translation>
     </message>
     <message>
         <location filename="../../src/project/internal/projectactionscontroller.cpp" line="1858"/>
@@ -35276,8 +35276,8 @@ failed: %2</source>
     </message>
     <message>
         <location filename="../../src/project/internal/projectactionscontroller.cpp" line="1861"/>
-        <source>This file could not be opened. Please make sure that MuseScore Studio has permission to read this file.</source>
-        <translation>이 파일을 열 수 없습니다. MuseScore Studio에 이 파일을 읽을 수 있는 권한이 있는지 확인합니다.</translation>
+        <source>This file could not be opened. Please make sure that Eigind Score has permission to read this file.</source>
+        <translation>이 파일을 열 수 없습니다. Eigind Score에 이 파일을 읽을 수 있는 권한이 있는지 확인합니다.</translation>
     </message>
     <message>
         <location filename="../../src/project/internal/projectactionscontroller.cpp" line="1868"/>
@@ -35543,8 +35543,8 @@ failed: %2</source>
         <translation>MuseScore.com에서 알 수 없는 오류 코드를 반환했습니다.</translation>
     </message>
     <message>
-        <source>Please try again later, or get help for this problem on MuseScore.org.</source>
-        <translation>나중에 다시 시도하거나 MuseScore.org에서 이 문제에 대한 도움을 받으세요.</translation>
+        <source>Please try again later, or get help for this problem on apps.olibuijr.com/score.</source>
+        <translation>나중에 다시 시도하거나 apps.olibuijr.com/score에서 이 문제에 대한 도움을 받으세요.</translation>
     </message>
     <message>
         <location filename="../../src/project/internal/opensaveprojectscenario.cpp" line="483"/>
@@ -36711,7 +36711,7 @@ failed: %2</source>
     <message>
         <location filename="../../src/project/qml/MuseScore/Project/internal/Export/exportdialogmodel.cpp" line="117"/>
         <source>Braille (basic bar-over-bar)</source>
-        <extracomment>Meaning like &quot;measure-over-measure&quot;, but called &quot;bar-over-bar&quot; even in US English. Not to be confused with &quot;bar-by-bar&quot; format. See https://handbook.musescore.org/file-management/file-export#braille</extracomment>
+        <extracomment>Meaning like &quot;measure-over-measure&quot;, but called &quot;bar-over-bar&quot; even in US English. Not to be confused with &quot;bar-by-bar&quot; format. See https://apps.olibuijr.com/score</extracomment>
         <translation>점자 (기본 세로 쌓기형)</translation>
     </message>
     <message>
@@ -36834,7 +36834,7 @@ failed: %2</source>
     <message>
         <location filename="../../src/project/qml/MuseScore/Project/internal/Migration/MigrationContentFor362.qml" line="69"/>
         <location filename="../../src/project/qml/MuseScore/Project/internal/Migration/MigrationContentForPre362.qml" line="78"/>
-        <source>This file was last saved in MuseScore %1</source>
+        <source>This file was last saved in Eigind Score %1</source>
         <translation>이 파일은 MuseScore %1에서 마지막으로 저장되었습니다.</translation>
     </message>
     <message>
@@ -36874,8 +36874,8 @@ failed: %2</source>
     </message>
     <message>
         <location filename="../../src/project/qml/MuseScore/Project/internal/Migration/MigrationContentForPre362.qml" line="157"/>
-        <source>Please note: score layouts will be affected by improvements to MuseScore Studio</source>
-        <translation>알림: MuseScore Studio의 성능 개선으로 인해 악보 레이아웃이 영향을 받을 수 있습니다.</translation>
+        <source>Please note: score layouts will be affected by improvements to Eigind Score</source>
+        <translation>알림: Eigind Score의 성능 개선으로 인해 악보 레이아웃이 영향을 받을 수 있습니다.</translation>
     </message>
     <message>
         <location filename="../../src/project/qml/MuseScore/Project/internal/Migration/MigrationContentForPre362.qml" line="162"/>
@@ -37226,8 +37226,8 @@ failed: %2</source>
     </message>
     <message>
         <location filename="../../src/project/qml/MuseScore/Project/internal/Properties/ProjectPropertiesFileInfoPanel.qml" line="81"/>
-        <source>MuseScore Studio version:</source>
-        <translation>MuseScore Studio 버전:</translation>
+        <source>Eigind Score version:</source>
+        <translation>Eigind Score 버전:</translation>
     </message>
     <message>
         <location filename="../../src/project/qml/MuseScore/Project/internal/Properties/ProjectPropertiesFileInfoPanel.qml" line="90"/>
@@ -37830,8 +37830,8 @@ failed: %2</source>
     </message>
     <message>
         <location filename="../../src/framework/shortcuts/qml/Muse/Shortcuts/shortcutsmodel.cpp" line="37"/>
-        <source>MuseScore Studio shortcuts file</source>
-        <translation>MuseScore Studio 단축키 파일</translation>
+        <source>Eigind Score shortcuts file</source>
+        <translation>Eigind Score 단축키 파일</translation>
     </message>
     <message>
         <location filename="../../src/framework/shortcuts/qml/Muse/Shortcuts/shortcutsmodel.cpp" line="192"/>
@@ -39489,8 +39489,8 @@ failed: %2</source>
     <name>update</name>
     <message>
         <location filename="../../src/framework/update/qml/Muse/Update/AppReleaseInfoDialog.qml" line="81"/>
-        <source>A new version of MuseScore Studio is available!</source>
-        <translation>MuseScore Studio의 새 버전을 사용할 수 있습니다!</translation>
+        <source>A new version of Eigind Score is available!</source>
+        <translation>Eigind Score의 새 버전을 사용할 수 있습니다!</translation>
     </message>
     <message>
         <location filename="../../src/framework/update/qml/Muse/Update/AppReleaseInfoDialog.qml" line="88"/>
@@ -39519,8 +39519,8 @@ failed: %2</source>
     </message>
     <message>
         <location filename="../../src/framework/update/internal/appupdatescenario.cpp" line="135"/>
-        <source>You already have the latest version of MuseScore Studio. Please visit &lt;a href=&quot;%1&quot;&gt;MuseScore.org&lt;/a&gt; for news on what’s coming next.</source>
-        <translation>이미 MuseScore Studio 최신 버전을 사용 중입니다. 새로운 소식은 &lt;a href=&quot;%1&quot;&gt;MuseScore.org&lt;/a&gt;를 참조하세요.</translation>
+        <source>You already have the latest version of Eigind Score. Please visit &lt;a href=&quot;%1&quot;&gt;apps.olibuijr.com/score&lt;/a&gt; for news on what’s coming next.</source>
+        <translation>이미 Eigind Score 최신 버전을 사용 중입니다. 새로운 소식은 &lt;a href=&quot;%1&quot;&gt;apps.olibuijr.com/score&lt;/a&gt;를 참조하세요.</translation>
     </message>
     <message>
         <location filename="../../src/framework/update/internal/appupdatescenario.cpp" line="142"/>
@@ -39539,8 +39539,8 @@ failed: %2</source>
     </message>
     <message>
         <location filename="../../src/framework/update/internal/appupdatescenario.cpp" line="191"/>
-        <source>MuseScore Studio needs to close to complete the installation. If you have any unsaved changes, you will be prompted to save them before MuseScore Studio closes.</source>
-        <translation>설치를 완료하려면 MuseScore Studio를 종료해야 합니다. 저장되지 않은 변경 사항이 있는 경우, 종료 전 저장 여부를 묻는 창이 표시됩니다.</translation>
+        <source>Eigind Score needs to close to complete the installation. If you have any unsaved changes, you will be prompted to save them before Eigind Score closes.</source>
+        <translation>설치를 완료하려면 Eigind Score를 종료해야 합니다. 저장되지 않은 변경 사항이 있는 경우, 종료 전 저장 여부를 묻는 창이 표시됩니다.</translation>
     </message>
     <message>
         <location filename="../../src/framework/update/internal/appupdatescenario.cpp" line="196"/>
@@ -39549,14 +39549,14 @@ failed: %2</source>
     </message>
     <message>
         <location filename="../../src/framework/update/qml/Muse/Update/appupdatemodel.cpp" line="33"/>
-        <source>Updating MuseScore Studio</source>
-        <translation>MuseScore Studio 업데이트 중</translation>
+        <source>Updating Eigind Score</source>
+        <translation>Eigind Score 업데이트 중</translation>
     </message>
     <message>
         <location filename="../../src/framework/update/qml/Muse/Update/appupdatemodel.cpp" line="63"/>
-        <source>Downloading MuseScore Studio %1</source>
+        <source>Downloading Eigind Score %1</source>
         <extracomment>Means that the download is currently in progress. %1 will be replaced by the version number of the version that is being downloaded.</extracomment>
-        <translation>MuseScore Studio %1 다운로드 중</translation>
+        <translation>Eigind Score %1 다운로드 중</translation>
     </message>
 </context>
 <context>

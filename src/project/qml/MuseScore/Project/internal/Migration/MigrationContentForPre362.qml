@@ -75,7 +75,7 @@ ColumnLayout {
         StyledTextLabel {
             id: headerTitle
             font: ui.theme.tabBoldFont
-            text: qsTrc("project/migration", "This file was last saved in MuseScore %1").arg(root.appVersion)
+            text: qsTrc("project/migration", "This file was last saved in Eigind Score %1").arg(root.appVersion)
         }
 
         StyledTextLabel {
@@ -136,7 +136,7 @@ ColumnLayout {
         CheckBox {
             id: percussionOption
             text: qsTrc("project/migration", "Our new notation and sound mapping for <a href=\"%1\">MDL percussion</a>")
-                  .arg("https://musescore.org/node/367337") // non-'/en' URL should redirect to translated version, if available
+                  .arg("https://apps.olibuijr.com/score") // non-'/en' URL should redirect to translated version, if available
             checked: root.isRemapPercussion
 
             navigation.panel: root.navigationPanel
@@ -154,7 +154,7 @@ ColumnLayout {
 
         StyledTextLabel {
             id: affectedLabel
-            text: qsTrc("project/migration", "Please note: score layouts will be affected by improvements to MuseScore Studio")
+            text: qsTrc("project/migration", "Please note: score layouts will be affected by improvements to Eigind Score")
         }
 
         FlatButton {

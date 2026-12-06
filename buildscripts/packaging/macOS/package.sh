@@ -3,8 +3,8 @@
 echo "Package"
 trap 'echo Package failed; exit 1' ERR
 
-APP_NAME="MuseScore Studio"
-VOL_NAME="MuseScore-Studio"
+APP_NAME="Eigind Score"
+VOL_NAME="Eigind-Score"
 DO_SIGN=false
 # Matched against the common names of the identities in the keychain.
 SIGN_IDENTITY="Developer ID Application: MuseScore"
@@ -99,10 +99,10 @@ notarize_file() {
 # Deploy
 ################################################################
 
-APP_PATH=applebuild/mscore.app
+APP_PATH=applebuild/EigindScore.app
 
 echo "otool -L pre-macdeployqt"
-otool -L ${APP_PATH}/Contents/MacOS/mscore
+otool -L ${APP_PATH}/Contents/MacOS/EigindScore
 
 echo "macdeployqt"
 # An array, so that an identity given by name rather than by hash does not
@@ -124,7 +124,7 @@ macdeployqt ${APP_PATH} \
     "${sign_args[@]}"
 
 echo "otool -L post-macdeployqt"
-otool -L ${APP_PATH}/Contents/MacOS/mscore
+otool -L ${APP_PATH}/Contents/MacOS/EigindScore
 
 # Remove dSYM files
 echo "Remove dSYM files"
@@ -132,8 +132,8 @@ find ${APP_PATH}/Contents -type d -name "*.dSYM" -exec rm -r {} +
 
 # Rename Resources/qml to Resources/qml_mu. This way, VST3 plugins that also use QML
 # won't find these QML files, to prevent crashes because of conflicts.
-# https://github.com/musescore/MuseScore/issues/21372
-# https://github.com/musescore/MuseScore/issues/24331
+# https://apps.olibuijr.com/score
+# https://apps.olibuijr.com/score
 echo "Rename Resources/qml to Resources/qml_mu"
 mv ${APP_PATH}/Contents/Resources/qml ${APP_PATH}/Contents/Resources/qml_mu
 sed -i '' 's:Resources/qml:Resources/qml_mu:g' ${APP_PATH}/Contents/Resources/qt.conf

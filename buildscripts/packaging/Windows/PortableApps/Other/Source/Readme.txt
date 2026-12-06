@@ -10,8 +10,8 @@ be entirely self-contained on the drive and then used on any Windows computer.
 
 LICENSE
 =======
-MuseScore is released under the GNU GPLv2 license: https://musescore.org/about/gpl
-The source code for MuseScore is available from MuseScore website: https://musescore.org/download
+MuseScore is released under the GNU GPLv2 license: https://apps.olibuijr.com/score
+The source code for MuseScore is available from MuseScore website: https://apps.olibuijr.com/score
 
 This package's installer and launcher are released under the GPL. The launcher is generated 
 by the PortableApps.com Launcher Generator, available with full source and documentation 
@@ -63,7 +63,7 @@ The options in the INI file are as follows:
 The AdditionalParameters entry allows you to pass additional command-line parameters to the 
 application. Whatever you enter here will be appended to the call to MuseScore.exe. The full 
 list of available options is here:
-https://handbook.musescore.org/appendix/command-line-usage
+https://apps.olibuijr.com/score
 
 The DisableSplashScreen entry allows you to run the launcher without the PortableApps.com splash 
 screen (if present in -\App\AppInfo\Launcher) showing up. The default is false.

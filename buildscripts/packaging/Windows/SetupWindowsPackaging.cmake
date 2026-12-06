@@ -8,9 +8,9 @@ include(InstallRequiredSystemLibraries)
 
 set(CPACK_PACKAGE_NAME ${MUSE_APP_NAME_MACHINE_READABLE})
 set(CPACK_PACKAGE_DESCRIPTION_SUMMARY "MuseScore is a full featured WYSIWYG score editor")
-set(CPACK_PACKAGE_VENDOR "MuseScore Limited")
-set(CPACK_PACKAGE_CONTACT "https://musescore.org")
-set(CPACK_PACKAGE_HOMEPAGE_URL "https://musescore.org")
+set(CPACK_PACKAGE_VENDOR "Eigind")
+set(CPACK_PACKAGE_CONTACT "https://apps.olibuijr.com/score")
+set(CPACK_PACKAGE_HOMEPAGE_URL "https://apps.olibuijr.com/score")
 
 set(CPACK_PACKAGE_VERSION_MAJOR "${MUSE_APP_VERSION_MAJOR}")
 set(CPACK_PACKAGE_VERSION_MINOR "${MUSE_APP_VERSION_MINOR}")

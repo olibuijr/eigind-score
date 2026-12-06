@@ -54,6 +54,6 @@ fixup_qml_module_dependencies(appshell_qml)
 
 target_link_libraries(appshell_qml PRIVATE muse::uicomponents_qml)
 
-# we use QKeyMapper to fix https://github.com/musescore/MuseScore/issues/10181
+# we use QKeyMapper to fix https://apps.olibuijr.com/score
 find_package(Qt6 REQUIRED COMPONENTS GuiPrivate)
 target_link_libraries(appshell_qml PRIVATE Qt6::GuiPrivate)

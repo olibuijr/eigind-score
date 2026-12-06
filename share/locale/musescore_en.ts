@@ -1380,8 +1380,8 @@
     </message>
     <message>
         <location filename="src/notationscene/widgets/editstyle.ui" line="1"/>
-        <source>MuseScore Studio will change the style to suit the font better</source>
-        <translation type="unfinished">MuseScore Studio will change the style to suit the font better</translation>
+        <source>Eigind Score will change the style to suit the font better</source>
+        <translation type="unfinished">Eigind Score will change the style to suit the font better</translation>
     </message>
     <message>
         <location filename="src/notationscene/widgets/editstyle.ui" line="1"/>
@@ -5156,8 +5156,8 @@ followed by dashes</translation>
     </message>
     <message>
         <location filename="src/appshell/internal/appshellcommandsregister.cpp" line="1"/>
-        <source>&amp;About MuseScore Studio…</source>
-        <translation type="unfinished">&amp;About MuseScore Studio…</translation>
+        <source>&amp;About Eigind Score…</source>
+        <translation type="unfinished">&amp;About Eigind Score…</translation>
     </message>
     <message>
         <location filename="src/appshell/internal/appshellcommandsregister.cpp" line="1"/>
@@ -9345,8 +9345,8 @@ followed by dashes</translation>
     </message>
     <message>
         <location filename="src/appshell/internal/appshellcommandsregister.cpp" line="1"/>
-        <source>About MuseScore Studio</source>
-        <translation type="unfinished">About MuseScore Studio</translation>
+        <source>About Eigind Score</source>
+        <translation type="unfinished">About Eigind Score</translation>
     </message>
     <message>
         <location filename="src/appshell/internal/appshellcommandsregister.cpp" line="1"/>
@@ -9517,8 +9517,8 @@ followed by dashes</translation>
     <message>
         <location filename="src/appshell/qml/MuseScore/AppShell/platform/win/AppTitleBar.qml" line="1"/>
         <location filename="src/appshell/qml/MuseScore/AppShell/mainwindowtitleprovider.cpp" line="1"/>
-        <source>MuseScore Studio</source>
-        <translation type="unfinished">MuseScore Studio</translation>
+        <source>Eigind Score</source>
+        <translation type="unfinished">Eigind Score</translation>
     </message>
     <message>
         <location filename="src/appshell/qml/MuseScore/AppShell/PublishPage/PublishPage.qml" line="1"/>
@@ -9561,13 +9561,13 @@ This action will not delete any of your scores.</translation>
     </message>
     <message>
         <location filename="src/appshell/internal/appshellcommandscontroller.cpp" line="1"/>
-        <source>Would you like to restart MuseScore Studio now?</source>
-        <translation type="unfinished">Would you like to restart MuseScore Studio now?</translation>
+        <source>Would you like to restart Eigind Score now?</source>
+        <translation type="unfinished">Would you like to restart Eigind Score now?</translation>
     </message>
     <message>
         <location filename="src/appshell/internal/appshellcommandscontroller.cpp" line="1"/>
-        <source>MuseScore Studio needs to be restarted for these changes to take effect.</source>
-        <translation type="unfinished">MuseScore Studio needs to be restarted for these changes to take effect.</translation>
+        <source>Eigind Score needs to be restarted for these changes to take effect.</source>
+        <translation type="unfinished">Eigind Score needs to be restarted for these changes to take effect.</translation>
     </message>
     <message>
         <location filename="src/appshell/internal/appshellcommandscontroller.cpp" line="1"/>
@@ -9650,8 +9650,8 @@ This action cannot be undone.</translation>
     <name>appshell/about</name>
     <message>
         <location filename="src/appshell/qml/MuseScore/AppShell/AboutDialog.qml" line="1"/>
-        <source>About MuseScore Studio</source>
-        <translation type="unfinished">About MuseScore Studio</translation>
+        <source>About Eigind Score</source>
+        <translation type="unfinished">About Eigind Score</translation>
     </message>
     <message>
         <location filename="src/appshell/qml/MuseScore/AppShell/AboutDialog.qml" line="1"/>
@@ -9746,8 +9746,8 @@ Published under the &lt;a href=&quot;%1&quot;&gt;GNU General Public License vers
     </message>
     <message>
         <location filename="src/appshell/qml/MuseScore/AppShell/FirstLaunchSetup/ThemesPage.qml" line="1"/>
-        <source>Welcome to MuseScore Studio</source>
-        <translation type="unfinished">Welcome to MuseScore Studio</translation>
+        <source>Welcome to Eigind Score</source>
+        <translation type="unfinished">Welcome to Eigind Score</translation>
     </message>
     <message>
         <location filename="src/appshell/qml/MuseScore/AppShell/FirstLaunchSetup/ThemesPage.qml" line="1"/>
@@ -9783,8 +9783,8 @@ Published under the &lt;a href=&quot;%1&quot;&gt;GNU General Public License vers
     </message>
     <message>
         <location filename="src/appshell/qml/MuseScore/AppShell/FirstLaunchSetup/TutorialsPage.qml" line="1"/>
-        <source>In order to protect your privacy, MuseScore Studio does not collect any personal information. See our &lt;a href=&quot;%1&quot;&gt;Privacy Policy&lt;/a&gt; for more info.</source>
-        <translation type="unfinished">In order to protect your privacy, MuseScore Studio does not collect any personal information. See our &lt;a href=&quot;%1&quot;&gt;Privacy Policy&lt;/a&gt; for more info.</translation>
+        <source>In order to protect your privacy, Eigind Score does not collect any personal information. See our &lt;a href=&quot;%1&quot;&gt;Privacy Policy&lt;/a&gt; for more info.</source>
+        <translation type="unfinished">In order to protect your privacy, Eigind Score does not collect any personal information. See our &lt;a href=&quot;%1&quot;&gt;Privacy Policy&lt;/a&gt; for more info.</translation>
     </message>
     <message>
         <location filename="src/appshell/qml/MuseScore/AppShell/FirstLaunchSetup/firstlaunchsetupmodel.cpp" line="1"/>
@@ -10096,8 +10096,8 @@ Published under the &lt;a href=&quot;%1&quot;&gt;GNU General Public License vers
     </message>
     <message>
         <location filename="src/appshell/qml/MuseScore/AppShell/welcomedialogmodel.cpp" line="1"/>
-        <source>What’s new in MuseScore Studio</source>
-        <translation type="unfinished">What’s new in MuseScore Studio</translation>
+        <source>What’s new in Eigind Score</source>
+        <translation type="unfinished">What’s new in Eigind Score</translation>
     </message>
     <message>
         <location filename="src/appshell/qml/MuseScore/AppShell/welcomedialogmodel.cpp" line="1"/>
@@ -10106,8 +10106,8 @@ Published under the &lt;a href=&quot;%1&quot;&gt;GNU General Public License vers
     </message>
     <message>
         <location filename="src/appshell/qml/MuseScore/AppShell/welcomedialogmodel.cpp" line="1"/>
-        <source>Hear your scores come to life with professionally recorded instrument libraries for expressive, realistic playback in MuseScore Studio.</source>
-        <translation type="unfinished">Hear your scores come to life with professionally recorded instrument libraries for expressive, realistic playback in MuseScore Studio.</translation>
+        <source>Hear your scores come to life with professionally recorded instrument libraries for expressive, realistic playback in Eigind Score.</source>
+        <translation type="unfinished">Hear your scores come to life with professionally recorded instrument libraries for expressive, realistic playback in Eigind Score.</translation>
     </message>
     <message>
         <location filename="src/appshell/qml/MuseScore/AppShell/welcomedialogmodel.cpp" line="1"/>
@@ -10146,8 +10146,8 @@ Published under the &lt;a href=&quot;%1&quot;&gt;GNU General Public License vers
     </message>
     <message>
         <location filename="src/appshell/qml/MuseScore/AppShell/welcomedialogmodel.cpp" line="1"/>
-        <source>We’ve put together a playlist of tutorials to help both beginners and experienced users get the most out of MuseScore Studio.</source>
-        <translation type="unfinished">We’ve put together a playlist of tutorials to help both beginners and experienced users get the most out of MuseScore Studio.</translation>
+        <source>We’ve put together a playlist of tutorials to help both beginners and experienced users get the most out of Eigind Score.</source>
+        <translation type="unfinished">We’ve put together a playlist of tutorials to help both beginners and experienced users get the most out of Eigind Score.</translation>
     </message>
     <message>
         <location filename="src/appshell/qml/MuseScore/AppShell/welcomedialogmodel.cpp" line="1"/>
@@ -10866,8 +10866,8 @@ Fret %1 on strings %2</translation>
     </message>
     <message>
         <location filename="src/engraving/engravingerrors.h" line="1"/>
-        <source>This file was saved using a newer version of MuseScore Studio. Please visit &lt;a href=&quot;%1&quot;&gt;MuseScore.org&lt;/a&gt; to obtain the latest version.</source>
-        <translation type="unfinished">This file was saved using a newer version of MuseScore Studio. Please visit &lt;a href=&quot;%1&quot;&gt;MuseScore.org&lt;/a&gt; to obtain the latest version.</translation>
+        <source>This file was saved using a newer version of Eigind Score. Please visit &lt;a href=&quot;%1&quot;&gt;apps.olibuijr.com/score&lt;/a&gt; to obtain the latest version.</source>
+        <translation type="unfinished">This file was saved using a newer version of Eigind Score. Please visit &lt;a href=&quot;%1&quot;&gt;apps.olibuijr.com/score&lt;/a&gt; to obtain the latest version.</translation>
     </message>
     <message>
         <location filename="src/engraving/engravingerrors.h" line="1"/>
@@ -21639,8 +21639,8 @@ Fret %1 on strings %2</translation>
     </message>
     <message>
         <location filename="src/importexport/midi/internal/midiimport/importmidi_model.cpp" line="1"/>
-        <source>MuseScore Studio instrument</source>
-        <translation type="unfinished">MuseScore Studio instrument</translation>
+        <source>Eigind Score instrument</source>
+        <translation type="unfinished">Eigind Score instrument</translation>
     </message>
     <message>
         <location filename="src/importexport/midi/internal/midiimport/importmidi_model.cpp" line="1"/>
@@ -22380,8 +22380,8 @@ If the issue persists, follow the steps at the troubleshooting link below.</tran
     </message>
     <message>
         <location filename="src/musesounds/internal/musesamplercheckstatusscenario.cpp" line="1"/>
-        <source>To apply this update, MuseScore Studio will need to close briefly and MuseSounds Manager will open. Your MuseSounds libraries won’t work until the update is complete.</source>
-        <translation type="unfinished">To apply this update, MuseScore Studio will need to close briefly and MuseSounds Manager will open. Your MuseSounds libraries won’t work until the update is complete.</translation>
+        <source>To apply this update, Eigind Score will need to close briefly and MuseSounds Manager will open. Your MuseSounds libraries won’t work until the update is complete.</source>
+        <translation type="unfinished">To apply this update, Eigind Score will need to close briefly and MuseSounds Manager will open. Your MuseSounds libraries won’t work until the update is complete.</translation>
     </message>
     <message>
         <location filename="src/musesounds/internal/musesamplercheckstatusscenario.cpp" line="2"/>
@@ -22390,8 +22390,8 @@ If the issue persists, follow the steps at the troubleshooting link below.</tran
     </message>
     <message>
         <location filename="src/musesounds/internal/musesamplercheckstatusscenario.cpp" line="1"/>
-        <source>To apply this update, MuseScore Studio will need to close briefly and MuseHub will open. Your MuseSounds libraries won’t work until the update is complete.</source>
-        <translation type="unfinished">To apply this update, MuseScore Studio will need to close briefly and MuseHub will open. Your MuseSounds libraries won’t work until the update is complete.</translation>
+        <source>To apply this update, Eigind Score will need to close briefly and MuseHub will open. Your MuseSounds libraries won’t work until the update is complete.</source>
+        <translation type="unfinished">To apply this update, Eigind Score will need to close briefly and MuseHub will open. Your MuseSounds libraries won’t work until the update is complete.</translation>
     </message>
     <message>
         <location filename="src/musesounds/internal/musesamplercheckstatusscenario.cpp" line="1"/>
@@ -22400,13 +22400,13 @@ If the issue persists, follow the steps at the troubleshooting link below.</tran
     </message>
     <message>
         <location filename="src/musesounds/internal/musesamplercheckstatusscenario.cpp" line="1"/>
-        <source>To keep MuseSounds running smoothly, MuseScore Studio needs to close briefly so MuseSounds Manager can apply the update. You’ll need to restart MuseScore Studio when the update is complete.</source>
-        <translation type="unfinished">To keep MuseSounds running smoothly, MuseScore Studio needs to close briefly so MuseSounds Manager can apply the update. You’ll need to restart MuseScore Studio when the update is complete.</translation>
+        <source>To keep MuseSounds running smoothly, Eigind Score needs to close briefly so MuseSounds Manager can apply the update. You’ll need to restart Eigind Score when the update is complete.</source>
+        <translation type="unfinished">To keep MuseSounds running smoothly, Eigind Score needs to close briefly so MuseSounds Manager can apply the update. You’ll need to restart Eigind Score when the update is complete.</translation>
     </message>
     <message>
         <location filename="src/musesounds/internal/musesamplercheckstatusscenario.cpp" line="1"/>
-        <source>To keep MuseSounds running smoothly, MuseScore Studio needs to close briefly so MuseHub can apply the update. You’ll be prompted to relaunch MuseScore Studio when it’s ready.</source>
-        <translation type="unfinished">To keep MuseSounds running smoothly, MuseScore Studio needs to close briefly so MuseHub can apply the update. You’ll be prompted to relaunch MuseScore Studio when it’s ready.</translation>
+        <source>To keep MuseSounds running smoothly, Eigind Score needs to close briefly so MuseHub can apply the update. You’ll be prompted to relaunch Eigind Score when it’s ready.</source>
+        <translation type="unfinished">To keep MuseSounds running smoothly, Eigind Score needs to close briefly so MuseHub can apply the update. You’ll be prompted to relaunch Eigind Score when it’s ready.</translation>
     </message>
     <message>
         <location filename="src/musesounds/internal/musesamplercheckstatusscenario.cpp" line="1"/>
@@ -23777,8 +23777,8 @@ If the issue persists, follow the steps at the troubleshooting link below.</tran
     </message>
     <message>
         <location filename="src/notation/internal/notationactioncontroller.cpp" line="1"/>
-        <source>Since this style file is from a different version of MuseScore Studio, your score is not guaranteed to display correctly.</source>
-        <translation type="unfinished">Since this style file is from a different version of MuseScore Studio, your score is not guaranteed to display correctly.</translation>
+        <source>Since this style file is from a different version of Eigind Score, your score is not guaranteed to display correctly.</source>
+        <translation type="unfinished">Since this style file is from a different version of Eigind Score, your score is not guaranteed to display correctly.</translation>
     </message>
     <message>
         <location filename="src/notation/internal/notationactioncontroller.cpp" line="1"/>
@@ -24585,13 +24585,13 @@ If the issue persists, follow the steps at the troubleshooting link below.</tran
     </message>
     <message>
         <location filename="src/notationscene/widgets/editstyle.cpp" line="1"/>
-        <source>MuseScore Studio version this score was last saved with</source>
-        <translation type="unfinished">MuseScore Studio version this score was last saved with</translation>
+        <source>Eigind Score version this score was last saved with</source>
+        <translation type="unfinished">Eigind Score version this score was last saved with</translation>
     </message>
     <message>
         <location filename="src/notationscene/widgets/editstyle.cpp" line="1"/>
-        <source>MuseScore Studio revision this score was last saved with</source>
-        <translation type="unfinished">MuseScore Studio revision this score was last saved with</translation>
+        <source>Eigind Score revision this score was last saved with</source>
+        <translation type="unfinished">Eigind Score revision this score was last saved with</translation>
     </message>
     <message>
         <location filename="src/notationscene/widgets/editstyle.cpp" line="1"/>
@@ -27425,8 +27425,8 @@ failed.</translation>
     </message>
     <message>
         <location filename="src/palette/internal/paletteprovider.cpp" line="2"/>
-        <source>MuseScore Studio palette</source>
-        <translation type="unfinished">MuseScore Studio palette</translation>
+        <source>Eigind Score palette</source>
+        <translation type="unfinished">Eigind Score palette</translation>
     </message>
     <message>
         <location filename="src/palette/internal/paletteprovider.cpp" line="1"/>
@@ -27540,8 +27540,8 @@ failed.</translation>
     </message>
     <message>
         <location filename="src/palette/widgets/customizekitdialog.cpp" line="1"/>
-        <source>MuseScore Studio may not be able to load this drumset file.</source>
-        <translation type="unfinished">MuseScore Studio may not be able to load this drumset file.</translation>
+        <source>Eigind Score may not be able to load this drumset file.</source>
+        <translation type="unfinished">Eigind Score may not be able to load this drumset file.</translation>
     </message>
     <message>
         <location filename="src/palette/widgets/customizekitdialog.cpp" line="1"/>
@@ -30380,8 +30380,8 @@ failed.</translation>
     </message>
     <message>
         <location filename="src/preferences/qml/MuseScore/Preferences/internal/WelcomeDialogSection.qml" line="1"/>
-        <source>Show welcome screen when MuseScore Studio launches</source>
-        <translation type="unfinished">Show welcome screen when MuseScore Studio launches</translation>
+        <source>Show welcome screen when Eigind Score launches</source>
+        <translation type="unfinished">Show welcome screen when Eigind Score launches</translation>
     </message>
     <message>
         <location filename="src/preferences/qml/MuseScore/Preferences/internal/ZoomSection.qml" line="1"/>
@@ -30644,8 +30644,8 @@ failed.</translation>
     </message>
     <message>
         <location filename="src/preferences/qml/MuseScore/Preferences/audiomidipreferencesmodel.cpp" line="1"/>
-        <source>The selected audio driver does not have any available audio devices. MuseScore Studio will use the default audio driver instead. To use %1, ensure your hardware is set up correctly, then restart MuseScore Studio and try again.</source>
-        <translation type="unfinished">The selected audio driver does not have any available audio devices. MuseScore Studio will use the default audio driver instead. To use %1, ensure your hardware is set up correctly, then restart MuseScore Studio and try again.</translation>
+        <source>The selected audio driver does not have any available audio devices. Eigind Score will use the default audio driver instead. To use %1, ensure your hardware is set up correctly, then restart Eigind Score and try again.</source>
+        <translation type="unfinished">The selected audio driver does not have any available audio devices. Eigind Score will use the default audio driver instead. To use %1, ensure your hardware is set up correctly, then restart Eigind Score and try again.</translation>
     </message>
     <message>
         <location filename="src/preferences/qml/MuseScore/Preferences/internal/PlaybackQualitySection.qml" line="1"/>
@@ -30664,8 +30664,8 @@ failed.</translation>
     </message>
     <message>
         <location filename="src/preferences/qml/MuseScore/Preferences/internal/AutomaticUpdateSection.qml" line="1"/>
-        <source>Check automatically for updates to MuseScore Studio</source>
-        <translation type="unfinished">Check automatically for updates to MuseScore Studio</translation>
+        <source>Check automatically for updates to Eigind Score</source>
+        <translation type="unfinished">Check automatically for updates to Eigind Score</translation>
     </message>
     <message>
         <location filename="src/preferences/qml/MuseScore/Preferences/internal/AutomaticUpdateSection.qml" line="1"/>
@@ -30674,8 +30674,8 @@ failed.</translation>
     </message>
     <message>
         <location filename="src/preferences/qml/MuseScore/Preferences/internal/AutomaticUpdateSection.qml" line="1"/>
-        <source>Checking for updates requires network access. In order to protect your privacy, MuseScore Studio does not store any personal information. See our &lt;a href=&quot;%1&quot;&gt;privacy policy&lt;/a&gt; for more info.</source>
-        <translation type="unfinished">Checking for updates requires network access. In order to protect your privacy, MuseScore Studio does not store any personal information. See our &lt;a href=&quot;%1&quot;&gt;privacy policy&lt;/a&gt; for more info.</translation>
+        <source>Checking for updates requires network access. In order to protect your privacy, Eigind Score does not store any personal information. See our &lt;a href=&quot;%1&quot;&gt;privacy policy&lt;/a&gt; for more info.</source>
+        <translation type="unfinished">Checking for updates requires network access. In order to protect your privacy, Eigind Score does not store any personal information. See our &lt;a href=&quot;%1&quot;&gt;privacy policy&lt;/a&gt; for more info.</translation>
     </message>
     <message>
         <location filename="src/preferences/qml/MuseScore/Preferences/noteinputpreferencesmodel.cpp" line="1"/>
@@ -30976,8 +30976,8 @@ failed.</translation>
     </message>
     <message>
         <location filename="src/notation/internal/notationactioncontroller.cpp" line="1"/>
-        <source>This file contains errors that could cause MuseScore Studio to malfunction. Please fix those at the earliest, to prevent crashes and further corruptions.</source>
-        <translation type="unfinished">This file contains errors that could cause MuseScore Studio to malfunction. Please fix those at the earliest, to prevent crashes and further corruptions.</translation>
+        <source>This file contains errors that could cause Eigind Score to malfunction. Please fix those at the earliest, to prevent crashes and further corruptions.</source>
+        <translation type="unfinished">This file contains errors that could cause Eigind Score to malfunction. Please fix those at the earliest, to prevent crashes and further corruptions.</translation>
     </message>
     <message>
         <location filename="src/project/internal/saveprojectscenario.cpp" line="1"/>
@@ -31016,8 +31016,8 @@ failed.</translation>
     </message>
     <message>
         <location filename="src/project/internal/saveprojectscenario.cpp" line="1"/>
-        <source>This score has become corrupted and contains errors. You can fix the errors manually, or save the score to your computer and get help for this issue on MuseScore.org.</source>
-        <translation type="unfinished">This score has become corrupted and contains errors. You can fix the errors manually, or save the score to your computer and get help for this issue on MuseScore.org.</translation>
+        <source>This score has become corrupted and contains errors. You can fix the errors manually, or save the score to your computer and get help for this issue on apps.olibuijr.com/score.</source>
+        <translation type="unfinished">This score has become corrupted and contains errors. You can fix the errors manually, or save the score to your computer and get help for this issue on apps.olibuijr.com/score.</translation>
     </message>
     <message>
         <location filename="src/project/internal/saveprojectscenario.cpp" line="1"/>
@@ -31036,13 +31036,13 @@ failed.</translation>
     </message>
     <message>
         <location filename="src/project/internal/saveprojectscenario.cpp" line="1"/>
-        <source>You can continue saving it locally, although the file may become unusable. You can try to fix the errors manually, or get help for this issue on MuseScore.org.</source>
-        <translation type="unfinished">You can continue saving it locally, although the file may become unusable. You can try to fix the errors manually, or get help for this issue on MuseScore.org.</translation>
+        <source>You can continue saving it locally, although the file may become unusable. You can try to fix the errors manually, or get help for this issue on apps.olibuijr.com/score.</source>
+        <translation type="unfinished">You can continue saving it locally, although the file may become unusable. You can try to fix the errors manually, or get help for this issue on apps.olibuijr.com/score.</translation>
     </message>
     <message>
         <location filename="src/project/internal/saveprojectscenario.cpp" line="1"/>
-        <source>You can continue saving it locally, although the file may become unusable. To preserve your score, revert to the last saved version, or fix the errors manually. You can also get help for this issue on MuseScore.org.</source>
-        <translation type="unfinished">You can continue saving it locally, although the file may become unusable. To preserve your score, revert to the last saved version, or fix the errors manually. You can also get help for this issue on MuseScore.org.</translation>
+        <source>You can continue saving it locally, although the file may become unusable. To preserve your score, revert to the last saved version, or fix the errors manually. You can also get help for this issue on apps.olibuijr.com/score.</source>
+        <translation type="unfinished">You can continue saving it locally, although the file may become unusable. To preserve your score, revert to the last saved version, or fix the errors manually. You can also get help for this issue on apps.olibuijr.com/score.</translation>
     </message>
     <message>
         <location filename="src/project/internal/saveprojectscenario.cpp" line="1"/>
@@ -31056,8 +31056,8 @@ failed.</translation>
     </message>
     <message>
         <location filename="src/project/internal/saveprojectscenario.cpp" line="1"/>
-        <source>This score is corrupted. You can get help for this issue on MuseScore.org.</source>
-        <translation type="unfinished">This score is corrupted. You can get help for this issue on MuseScore.org.</translation>
+        <source>This score is corrupted. You can get help for this issue on apps.olibuijr.com/score.</source>
+        <translation type="unfinished">This score is corrupted. You can get help for this issue on apps.olibuijr.com/score.</translation>
     </message>
     <message>
         <location filename="src/project/internal/openprojectscenario.cpp" line="1"/>
@@ -31092,13 +31092,13 @@ failed.</translation>
     </message>
     <message>
         <location filename="src/project/internal/openprojectscenario.cpp" line="1"/>
-        <source>This file was saved using a newer version of MuseScore Studio. Please visit &lt;a href=&quot;%1&quot;&gt;MuseScore.org&lt;/a&gt; to obtain the latest version.</source>
-        <translation type="unfinished">This file was saved using a newer version of MuseScore Studio. Please visit &lt;a href=&quot;%1&quot;&gt;MuseScore.org&lt;/a&gt; to obtain the latest version.</translation>
+        <source>This file was saved using a newer version of Eigind Score. Please visit &lt;a href=&quot;%1&quot;&gt;apps.olibuijr.com/score&lt;/a&gt; to obtain the latest version.</source>
+        <translation type="unfinished">This file was saved using a newer version of Eigind Score. Please visit &lt;a href=&quot;%1&quot;&gt;apps.olibuijr.com/score&lt;/a&gt; to obtain the latest version.</translation>
     </message>
     <message>
         <location filename="src/project/internal/openprojectscenario.cpp" line="1"/>
-        <source>This file contains errors that could cause MuseScore Studio to malfunction.</source>
-        <translation type="unfinished">This file contains errors that could cause MuseScore Studio to malfunction.</translation>
+        <source>This file contains errors that could cause Eigind Score to malfunction.</source>
+        <translation type="unfinished">This file contains errors that could cause Eigind Score to malfunction.</translation>
     </message>
     <message>
         <location filename="src/project/internal/openprojectscenario.cpp" line="1"/>
@@ -31107,8 +31107,8 @@ failed.</translation>
     </message>
     <message>
         <location filename="src/project/internal/openprojectscenario.cpp" line="1"/>
-        <source>Get help for this issue on MuseScore.org.</source>
-        <translation type="unfinished">Get help for this issue on MuseScore.org.</translation>
+        <source>Get help for this issue on apps.olibuijr.com/score.</source>
+        <translation type="unfinished">Get help for this issue on apps.olibuijr.com/score.</translation>
     </message>
     <message>
         <location filename="src/project/internal/openprojectscenario.cpp" line="1"/>
@@ -31117,8 +31117,8 @@ failed.</translation>
     </message>
     <message>
         <location filename="src/project/internal/openprojectscenario.cpp" line="1"/>
-        <source>This file could not be opened. Please make sure that MuseScore Studio has permission to read this file.</source>
-        <translation type="unfinished">This file could not be opened. Please make sure that MuseScore Studio has permission to read this file.</translation>
+        <source>This file could not be opened. Please make sure that Eigind Score has permission to read this file.</source>
+        <translation type="unfinished">This file could not be opened. Please make sure that Eigind Score has permission to read this file.</translation>
     </message>
     <message>
         <location filename="src/project/internal/openprojectscenario.cpp" line="1"/>
@@ -32562,7 +32562,7 @@ failed.</translation>
     <message>
         <location filename="src/project/qml/MuseScore/Project/internal/Export/exportdialogmodel.cpp" line="1"/>
         <source>Braille (basic bar-over-bar)</source>
-        <extracomment>Meaning like &quot;measure-over-measure&quot;, but called &quot;bar-over-bar&quot; even in US English. Not to be confused with &quot;bar-by-bar&quot; format. See https://handbook.musescore.org/file-management/file-export#braille</extracomment>
+        <extracomment>Meaning like &quot;measure-over-measure&quot;, but called &quot;bar-over-bar&quot; even in US English. Not to be confused with &quot;bar-by-bar&quot; format. See https://apps.olibuijr.com/score</extracomment>
         <translation type="unfinished">Braille (basic bar-over-bar)</translation>
     </message>
     <message>
@@ -32728,8 +32728,8 @@ failed.</translation>
     <message>
         <location filename="src/project/qml/MuseScore/Project/internal/Migration/MigrationContentFor362.qml" line="1"/>
         <location filename="src/project/qml/MuseScore/Project/internal/Migration/MigrationContentForPre362.qml" line="1"/>
-        <source>This file was last saved in MuseScore %1</source>
-        <translation type="unfinished">This file was last saved in MuseScore %1</translation>
+        <source>This file was last saved in Eigind Score %1</source>
+        <translation type="unfinished">This file was last saved in Eigind Score %1</translation>
     </message>
     <message>
         <location filename="src/project/qml/MuseScore/Project/internal/Migration/MigrationContentFor362.qml" line="1"/>
@@ -32768,8 +32768,8 @@ failed.</translation>
     </message>
     <message>
         <location filename="src/project/qml/MuseScore/Project/internal/Migration/MigrationContentForPre362.qml" line="1"/>
-        <source>Please note: score layouts will be affected by improvements to MuseScore Studio</source>
-        <translation type="unfinished">Please note: score layouts will be affected by improvements to MuseScore Studio</translation>
+        <source>Please note: score layouts will be affected by improvements to Eigind Score</source>
+        <translation type="unfinished">Please note: score layouts will be affected by improvements to Eigind Score</translation>
     </message>
     <message>
         <location filename="src/project/qml/MuseScore/Project/internal/Migration/MigrationContentForPre362.qml" line="1"/>
@@ -33121,8 +33121,8 @@ failed.</translation>
     </message>
     <message>
         <location filename="src/project/qml/MuseScore/Project/internal/Properties/ProjectPropertiesFileInfoPanel.qml" line="1"/>
-        <source>MuseScore Studio version:</source>
-        <translation type="unfinished">MuseScore Studio version:</translation>
+        <source>Eigind Score version:</source>
+        <translation type="unfinished">Eigind Score version:</translation>
     </message>
     <message>
         <location filename="src/project/qml/MuseScore/Project/internal/Properties/ProjectPropertiesFileInfoPanel.qml" line="1"/>

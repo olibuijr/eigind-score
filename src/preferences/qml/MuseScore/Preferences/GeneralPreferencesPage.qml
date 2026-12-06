@@ -84,7 +84,7 @@ PreferencesPage {
         }
 
         /*
-         * TODO: https://github.com/musescore/MuseScore/issues/9807
+         * TODO: https://apps.olibuijr.com/score
         KeyboardLayoutsSection {
             keyboardLayouts: preferencesModel.keyboardLayouts
             currentKeyboardLayout: preferencesModel.currentKeyboardLayout
@@ -101,7 +101,7 @@ PreferencesPage {
         */
 
         /*
-         * TODO: https://github.com/musescore/MuseScore/issues/9807
+         * TODO: https://apps.olibuijr.com/score
         SeparatorLine { }
 
         RemoteControlSection {

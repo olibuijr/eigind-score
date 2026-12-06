@@ -209,7 +209,7 @@
 			THIRD-PARTY FORMATS
 
 			Removed MuseData (.md) files to avoid conflicts with Markdown.
-			See https://github.com/musescore/MuseScore/issues/25330
+			See https://apps.olibuijr.com/score
 		-->
 		<dict>
 			<key>CFBundleTypeName</key>

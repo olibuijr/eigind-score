@@ -374,7 +374,7 @@ muse::async::Notification PlaybackConfiguration::shouldShowOnlineSoundsProcessin
 
 muse::String PlaybackConfiguration::onlineSoundsHandbookUrl() const
 {
-    return u"https://handbook.musescore.org/sound-and-playback/installing-muse-sounds/online-sounds";
+    return u"https://apps.olibuijr.com/score";
 }
 
 OnlineSoundsShowProgressBarMode PlaybackConfiguration::onlineSoundsShowProgressBarMode() const

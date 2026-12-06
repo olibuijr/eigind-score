@@ -105,7 +105,7 @@ void MainWindowTitleProvider::update()
     project::INotationProjectPtr project = context()->project();
 
     if (!project) {
-        setTitle(muse::qtrc("appshell", "MuseScore Studio"));
+        setTitle(muse::qtrc("appshell", "Eigind Score"));
         setFilePath("");
         setFileModified(false);
         return;

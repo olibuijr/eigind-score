@@ -37,5 +37,5 @@ sed \
     -e 's!@MAN_PORTABLE@!'"$portable"'!g' \
     -e 's!@PORTABLE_INSTALL_NAME@!MuseScorePortable!g' \
     -e 's!@CMAKE_INSTALL_PREFIX@!/usr!g' \
-    -e 's!@MUSE_APP_INSTALL_RESOURCES_LOCATION@!share/mscore-4.0!g' \
+    -e 's!@MUSE_APP_INSTALL_RESOURCES_LOCATION@!share/eigind-score-4.0!g' \
     <mscore.1.in | man -l -

@@ -892,16 +892,16 @@ Promise<bool> OpenProjectScenario::askIfUserAgreesToOpenProjectWithIncompatibleV
 void OpenProjectScenario::warnFileTooNew(const muse::io::path_t& filepath)
 {
     interactive()->error(muse::qtrc("project", "Cannot read file %1").arg(io::toNativeSeparators(filepath).toQString()).toStdString(),
-                         muse::mtrc("project", "This file was saved using a newer version of MuseScore Studio. "
-                                               "Please visit <a href=\"%1\">MuseScore.org</a> to obtain the latest version.")
-                         .arg(u"https://musescore.org").toStdString());
+                         muse::mtrc("project", "This file was saved using a newer version of Eigind Score. "
+                                               "Please visit <a href=\"%1\">apps.olibuijr.com/score</a> to obtain the latest version.")
+                         .arg(u"https://apps.olibuijr.com/score").toStdString());
 }
 
 Promise<bool> OpenProjectScenario::askIfUserAgreesToOpenCorruptedProject(const String& projectName, const std::string& errorText)
 {
     std::string title = muse::mtrc("project", "File “%1” is corrupted").arg(projectName).toStdString();
     IInteractive::Text text;
-    text.text = muse::trc("project", "This file contains errors that could cause MuseScore Studio to malfunction.");
+    text.text = muse::trc("project", "This file contains errors that could cause Eigind Score to malfunction.");
     text.detailedText = errorText;
 
     IInteractive::ButtonData openAnywayBtn(IInteractive::Button::CustomButton, muse::trc("project", "Open anyway"), true /*accent*/);
@@ -919,7 +919,7 @@ void OpenProjectScenario::warnProjectCriticallyCorrupted(const String& projectNa
 {
     std::string title = muse::mtrc("project", "File “%1” is corrupted and cannot be opened").arg(projectName).toStdString();
     IInteractive::Text text;
-    text.text = muse::trc("project", "Get help for this issue on MuseScore.org.");
+    text.text = muse::trc("project", "Get help for this issue on apps.olibuijr.com/score.");
     text.detailedText = errorText;
 
     IInteractive::ButtonData getHelpBtn(IInteractive::Button::CustomButton, muse::trc("project", "Get help"), true /*accent*/);
@@ -945,7 +945,7 @@ void OpenProjectScenario::warnProjectCannotBeOpened(const Ret& ret, const muse::
         break;
     case int(engraving::Err::FileOpenError):
         text.text = muse::trc("project",
-                              "This file could not be opened. Please make sure that MuseScore Studio has permission to read this file.");
+                              "This file could not be opened. Please make sure that Eigind Score has permission to read this file.");
         break;
     case int(engraving::Err::FileBadFormat):
         text.text = muse::trc("project", "This file is damaged or is not in a supported format.");

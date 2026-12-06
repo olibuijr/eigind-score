@@ -141,7 +141,7 @@ void ChordLayout::layoutPitched(Chord* item, LayoutContext& ctx)
     // Keeps track if there are any accidentals in this chord.
     // Used to remove excess space in front of arpeggios.
     // See GitHub issue #8970 for more details.
-    // https://github.com/musescore/MuseScore/issues/8970
+    // https://apps.olibuijr.com/score
     std::vector<Accidental*> chordAccidentals;
 
     const bool isJianpuStaff = item->onJianpuStaff();

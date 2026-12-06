@@ -1129,7 +1129,7 @@ Promise<Ret> SaveProjectScenario::warnCorruptedScoreCannotBeSavedOnCloud(const s
     IInteractive::Text text;
     text.text = muse::trc("project", "This score has become corrupted and contains errors. "
                                      "You can fix the errors manually, or save the score to your computer "
-                                     "and get help for this issue on MuseScore.org.");
+                                     "and get help for this issue on apps.olibuijr.com/score.");
     text.detailedText = errorText;
 
     IInteractive::ButtonDatas buttons;
@@ -1184,10 +1184,10 @@ Promise<bool> SaveProjectScenario::askIfUserAgreesToSaveCorruptedScoreLocally(co
     IInteractive::Text text;
     text.text = !canRevert
                 ? muse::trc("project", "You can continue saving it locally, although the file may become unusable. "
-                                       "You can try to fix the errors manually, or get help for this issue on MuseScore.org.")
+                                       "You can try to fix the errors manually, or get help for this issue on apps.olibuijr.com/score.")
                 : muse::trc("project", "You can continue saving it locally, although the file may become unusable. "
                                        "To preserve your score, revert to the last saved version, or fix the errors manually. "
-                                       "You can also get help for this issue on MuseScore.org.");
+                                       "You can also get help for this issue on apps.olibuijr.com/score.");
     text.detailedText = errorText;
 
     IInteractive::ButtonDatas buttons;
@@ -1241,7 +1241,7 @@ Promise<Ret> SaveProjectScenario::showErrCorruptedScoreCannotBeSaved(const SaveL
                         : muse::trc("project", "Your score cannot be uploaded to the cloud");
 
     IInteractive::Text text;
-    text.text = muse::trc("project", "This score is corrupted. You can get help for this issue on MuseScore.org.");
+    text.text = muse::trc("project", "This score is corrupted. You can get help for this issue on apps.olibuijr.com/score.");
     text.detailedText = errorText;
 
     IInteractive::ButtonData getHelpBtn(IInteractive::Button::CustomButton, muse::trc("project", "Get help"));
@@ -1283,7 +1283,7 @@ Promise<int> SaveProjectScenario::warnScoreHasBecomeCorruptedAfterSave(const Ret
 {
     const QString errDetailsMessage = QString::fromStdString(ret.toString()).toHtmlEscaped();
 
-    const QString supportForumLink = QString(u"<a href=\"%1\" style=\"text-decoration: none\">MuseScore.org</a>")
+    const QString supportForumLink = QString(u"<a href=\"%1\" style=\"text-decoration: none\">apps.olibuijr.com/score</a>")
                                      .arg(configuration()->supportForumUrl().toString());
 
     const std::string title = muse::trc("project/save", "An error occurred while saving your score");

@@ -18,8 +18,10 @@
 # You should have received a copy of the GNU General Public License
 # along with this program.  If not, see <https://www.gnu.org/licenses/>. 
 
-set(MUSE_APP_NAME_HUMAN_READABLE "MuseScore Studio")
-set(MUSE_APP_NAME_MACHINE_READABLE "MuseScoreStudio")
+set(MUSE_APP_NAME_HUMAN_READABLE "Eigind Score")
+set(MUSE_APP_NAME_MACHINE_READABLE "EigindScore")
+# Our own version. The MUSE_APP_VERSION_* values above stay upstream's: they decide file and plugin compatibility.
+set(EIGIND_SCORE_VERSION "0.1.0")
 
 set(MUSE_APP_VERSION_MAJOR "5")
 set(MUSE_APP_VERSION_MINOR "0")
@@ -33,7 +35,7 @@ if (NOT CMAKE_BUILD_NUMBER)
     set(CMAKE_BUILD_NUMBER "0")
 endif()
 
-set(MUSE_APP_GUI_IDENTIFIER org.musescore.${MUSE_APP_NAME_MACHINE_READABLE}${MUSE_APP_VERSION_MAJOR})
+set(MUSE_APP_GUI_IDENTIFIER is.olibuijr.eigind.score)
 
 set(MUSE_APP_UNSTABLE ON)
 set(MUSE_APP_IS_PRERELEASE ON)
