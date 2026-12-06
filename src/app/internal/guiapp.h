@@ -24,6 +24,7 @@
 class QQuickWindow;
 
 namespace mu::app {
+namespace eigindcontrol { class ControlServer; }
 class MuseScoreGuiApp : public muse::ui::GuiApplication, public muse::async::Asyncable
 {
     muse::GlobalInject<muse::mi::IMultiWindowsProvider> multiwindowsProvider;
@@ -58,6 +59,7 @@ private:
     void doStartupScenario(const muse::modularity::ContextPtr& ctxId) override;
 
     appshell::SplashScreen* m_splashScreen = nullptr;
+    std::shared_ptr<eigindcontrol::ControlServer> m_controlServer;
 };
 }
 

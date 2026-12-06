@@ -97,6 +97,11 @@ struct MuseScoreCmdOptions : public muse::CmdOptions {
     } app;
 
     struct {
+        std::optional<int> port;
+        std::optional<muse::io::path_t> tokenFile;
+    } control;
+
+    struct {
         std::optional<std::string> type;
         std::optional<QUrl> scoreUrl;
         std::optional<QString> scoreDisplayNameOverride;

@@ -12,6 +12,7 @@
 #include "commandlineparser.h"
 #endif
 
+#include "eigindcontrol/controlserver.h"
 #include "log.h"
 
 using namespace muse;
@@ -157,6 +158,11 @@ void MuseScoreGuiApp::doStartupScenario(const muse::modularity::ContextPtr& ctxI
             });
         }
 #endif
+
+        //! NOTE The control channel (--control) starts once the startup scenario has run
+        startup.onResolve(this, [this, ctxId, options](const muse::Ret&) {
+            m_controlServer = eigindcontrol::ControlServer::create(ctxId, options->control.port, options->control.tokenFile);
+        });
     }, Qt::QueuedConnection);
 }
 

@@ -191,6 +191,10 @@ void CommandLineParser::init()
                                           "Check an audio plugin for compatibility with the application and register it", "path"));
     m_parser.addOption(QCommandLineOption("register-audio-plugin-out", "Write audio plugin registration result to file", "path"));
 
+    // Local control channel (127.0.0.1 only)
+    m_parser.addOption(QCommandLineOption("control", "Listen for control requests on 127.0.0.1:<port>", "port"));
+    m_parser.addOption(QCommandLineOption("control-token-file", "Read the control token from <path> (see docs/control-protocol.md)", "path"));
+
     // Internal
     m_parser.addOption(internalCommandLineOption("score-display-name-override",
                                                  "Display name to be shown in splash screen for the score that is being opened", "name"));
@@ -307,6 +311,14 @@ void CommandLineParser::parse(int argc, char** argv)
 
     if (m_parser.isSet("session-type")) {
         m_options->startup.type = m_parser.value("session-type").toStdString();
+    }
+
+    if (m_parser.isSet("control")) {
+        m_options->control.port = intValue("control");
+    }
+
+    if (m_parser.isSet("control-token-file")) {
+        m_options->control.tokenFile = fromUserInputPath(m_parser.value("control-token-file"));
     }
 
     if (m_parser.isSet("register-audio-plugin")) {
