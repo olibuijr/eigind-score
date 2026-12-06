@@ -216,6 +216,11 @@ set(APP_SRC
 
     internal/guiapp.cpp
     internal/guiapp.h
+
+    internal/eigindcontrol/controlmethods.cpp
+    internal/eigindcontrol/controlmethods.h
+    internal/eigindcontrol/controlserver.cpp
+    internal/eigindcontrol/controlserver.h
 )
 
 if (MUE_ENABLE_CONSOLEAPP)
