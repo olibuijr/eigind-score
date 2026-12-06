@@ -112,7 +112,7 @@ int main(int argc, char** argv)
 
 #ifdef Q_OS_WIN
     // NOTE: There are some problems with rendering the application window on some integrated graphics processors
-    //       see https://github.com/musescore/MuseScore/issues/8270
+    //       see https://apps.olibuijr.com/score
     if (!qEnvironmentVariableIsSet("QT_OPENGL_BUGLIST")) {
         qputenv("QT_OPENGL_BUGLIST", ":/resources/win_opengl_buglist.json");
     }
@@ -125,8 +125,8 @@ int main(int argc, char** argv)
 #else
     QCoreApplication::setApplicationName(MUSE_APP_NAME_MACHINE_READABLE MUSE_APP_VERSION_MAJOR);
 #endif
-    QCoreApplication::setOrganizationName("MuseScore");
-    QCoreApplication::setOrganizationDomain("musescore.org");
+    QCoreApplication::setOrganizationName("Eigind");
+    QCoreApplication::setOrganizationDomain("olibuijr.com");
     QCoreApplication::setApplicationVersion(MUSE_APP_VERSION);
 
 #if !defined(Q_OS_WIN) && !defined(Q_OS_DARWIN) && !defined(Q_OS_WASM)
@@ -144,7 +144,7 @@ int main(int argc, char** argv)
 #ifdef Q_OS_WIN
         // NOTE: Force schannel backend. Qt prefers OpenSSL when qopensslbackend.dll
         //       is present, which can crash on ABI mismatch with bundled OpenSSL.
-        //       see https://github.com/musescore/MuseScore/issues/33401
+        //       see https://apps.olibuijr.com/score
         QSslSocket::setActiveBackend("schannel");
 #endif
     };

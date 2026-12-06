@@ -1292,7 +1292,7 @@
     </message>
     <message>
         <location filename="../../src/notationscene/widgets/editstyle.ui" line="364"/>
-        <source>MuseScore Studio will change the style to suit the font better</source>
+        <source>Eigind Score will change the style to suit the font better</source>
         <translation>MuseScore cambiará el estilo para adaptarse mejor a la fuente</translation>
     </message>
     <message>
@@ -5401,8 +5401,8 @@ seguidas de guiones</translation>
     </message>
     <message>
         <location filename="../../src/appshell/internal/applicationuiactions.cpp" line="66"/>
-        <source>&amp;About MuseScore Studio…</source>
-        <translation>&amp;Acerca de MuseScore Studio</translation>
+        <source>&amp;About Eigind Score…</source>
+        <translation>&amp;Acerca de Eigind Score</translation>
     </message>
     <message>
         <location filename="../../src/appshell/internal/applicationuiactions.cpp" line="71"/>
@@ -9901,8 +9901,8 @@ seguidas de guiones</translation>
         <location filename="../../src/appshell/qml/MuseScore/AppShell/platform/win/AppTitleBar.qml" line="93"/>
         <location filename="../../src/appshell/qml/MuseScore/AppShell/mainwindowtitleprovider.cpp" line="103"/>
         <location filename="../../src/web/appshell/view/mainwindowtitleprovider.cpp" line="104"/>
-        <source>MuseScore Studio</source>
-        <translation>MuseScore Studio</translation>
+        <source>Eigind Score</source>
+        <translation>Eigind Score</translation>
     </message>
     <message>
         <location filename="../../src/appshell/qml/MuseScore/AppShell/PublishPage/PublishPage.qml" line="98"/>
@@ -9950,13 +9950,13 @@ Esta acción no eliminará ninguna de sus partituras.</translation>
     </message>
     <message>
         <location filename="../../src/appshell/internal/applicationactioncontroller.cpp" line="385"/>
-        <source>Would you like to restart MuseScore Studio now?</source>
-        <translation>¿Desea reiniciar MuseScore Studio ahora?</translation>
+        <source>Would you like to restart Eigind Score now?</source>
+        <translation>¿Desea reiniciar Eigind Score ahora?</translation>
     </message>
     <message>
         <location filename="../../src/appshell/internal/applicationactioncontroller.cpp" line="386"/>
-        <source>MuseScore Studio needs to be restarted for these changes to take effect.</source>
-        <translation>Deberá reiniciar MuseScore Studio para que estos cambios surtan efecto.</translation>
+        <source>Eigind Score needs to be restarted for these changes to take effect.</source>
+        <translation>Deberá reiniciar Eigind Score para que estos cambios surtan efecto.</translation>
     </message>
     <message>
         <location filename="../../src/appshell/internal/applicationactioncontroller.cpp" line="391"/>
@@ -10037,8 +10037,8 @@ Esta acción no se puede deshacer.</translation>
     <name>appshell/about</name>
     <message>
         <location filename="../../src/appshell/qml/MuseScore/AppShell/AboutDialog.qml" line="34"/>
-        <source>About MuseScore Studio</source>
-        <translation>Acerca de MuseScore Studio</translation>
+        <source>About Eigind Score</source>
+        <translation>Acerca de Eigind Score</translation>
     </message>
     <message>
         <location filename="../../src/appshell/qml/MuseScore/AppShell/AboutDialog.qml" line="86"/>
@@ -10147,8 +10147,8 @@ Published under the &lt;a href=&quot;%1&quot;&gt;GNU General Public License vers
     </message>
     <message>
         <location filename="../../src/appshell/qml/MuseScore/AppShell/FirstLaunchSetup/ThemesPage.qml" line="34"/>
-        <source>Welcome to MuseScore Studio</source>
-        <translation>Bievenido a MuseScore Studio</translation>
+        <source>Welcome to Eigind Score</source>
+        <translation>Bievenido a Eigind Score</translation>
     </message>
     <message>
         <location filename="../../src/appshell/qml/MuseScore/AppShell/FirstLaunchSetup/ThemesPage.qml" line="35"/>
@@ -10183,8 +10183,8 @@ Published under the &lt;a href=&quot;%1&quot;&gt;GNU General Public License vers
     </message>
     <message>
         <location filename="../../src/appshell/qml/MuseScore/AppShell/FirstLaunchSetup/TutorialsPage.qml" line="76"/>
-        <source>In order to protect your privacy, MuseScore Studio does not collect any personal information. See our &lt;a href=&quot;%1&quot;&gt;Privacy Policy&lt;/a&gt; for more info.</source>
-        <translation>Para proteger su privacidad, MuseScore Studio no recopila ninguna información personal. Consulte nuestra &lt;a href=&quot;%1&quot;&gt;Politica de Privacidad&lt;/a&gt; para obtener más información</translation>
+        <source>In order to protect your privacy, Eigind Score does not collect any personal information. See our &lt;a href=&quot;%1&quot;&gt;Privacy Policy&lt;/a&gt; for more info.</source>
+        <translation>Para proteger su privacidad, Eigind Score no recopila ninguna información personal. Consulte nuestra &lt;a href=&quot;%1&quot;&gt;Politica de Privacidad&lt;/a&gt; para obtener más información</translation>
     </message>
     <message>
         <location filename="../../src/appshell/qml/MuseScore/AppShell/FirstLaunchSetup/firstlaunchsetupmodel.cpp" line="103"/>
@@ -10494,8 +10494,8 @@ Published under the &lt;a href=&quot;%1&quot;&gt;GNU General Public License vers
     </message>
     <message>
         <location filename="../../src/appshell/qml/MuseScore/AppShell/welcomedialogmodel.cpp" line="42"/>
-        <source>What’s new in MuseScore Studio</source>
-        <translation>Novedades en MuseScore Studio</translation>
+        <source>What’s new in Eigind Score</source>
+        <translation>Novedades en Eigind Score</translation>
     </message>
     <message>
         <location filename="../../src/appshell/qml/MuseScore/AppShell/welcomedialogmodel.cpp" line="33"/>
@@ -10504,7 +10504,7 @@ Published under the &lt;a href=&quot;%1&quot;&gt;GNU General Public License vers
     </message>
     <message>
         <location filename="../../src/appshell/qml/MuseScore/AppShell/welcomedialogmodel.cpp" line="35"/>
-        <source>Hear your scores come to life with professionally recorded instrument libraries for expressive, realistic playback in MuseScore Studio.</source>
+        <source>Hear your scores come to life with professionally recorded instrument libraries for expressive, realistic playback in Eigind Score.</source>
         <translation>Da vida a tus partituras con bibliotecas de instrumentos grabadas profesionalmente para una reproducción expresiva y realista en MuseScore StuDIO</translation>
     </message>
     <message>
@@ -10544,8 +10544,8 @@ Published under the &lt;a href=&quot;%1&quot;&gt;GNU General Public License vers
     </message>
     <message>
         <location filename="../../src/appshell/qml/MuseScore/AppShell/welcomedialogmodel.cpp" line="70"/>
-        <source>We’ve put together a playlist of tutorials to help both beginners and experienced users get the most out of MuseScore Studio.</source>
-        <translation>Hemos creado una lista de reproducción con tutoriales para ayudar tanto a los principiantes como a los usuarios experimentados a sacar el máximo partido a MuseScore Studio.</translation>
+        <source>We’ve put together a playlist of tutorials to help both beginners and experienced users get the most out of Eigind Score.</source>
+        <translation>Hemos creado una lista de reproducción con tutoriales para ayudar tanto a los principiantes como a los usuarios experimentados a sacar el máximo partido a Eigind Score.</translation>
     </message>
     <message>
         <location filename="../../src/appshell/qml/MuseScore/AppShell/welcomedialogmodel.cpp" line="72"/>
@@ -10691,8 +10691,8 @@ Published under the &lt;a href=&quot;%1&quot;&gt;GNU General Public License vers
     </message>
     <message>
         <location filename="../../src/framework/cloud/internal/oauthhttpserverreplyhandler.cpp" line="184"/>
-        <source>Sign in successful! You’re good to go back to MuseScore Studio.</source>
-        <translation>¡Inicio de sesión exitoso! Ya puede regresar a MuseScore Studio.</translation>
+        <source>Sign in successful! You’re good to go back to Eigind Score.</source>
+        <translation>¡Inicio de sesión exitoso! Ya puede regresar a Eigind Score.</translation>
     </message>
 </context>
 <context>
@@ -10712,8 +10712,8 @@ Published under the &lt;a href=&quot;%1&quot;&gt;GNU General Public License vers
     </message>
     <message>
         <location filename="../../src/framework/diagnostics/internal/savediagnosticfilesscenario.cpp" line="39"/>
-        <source>This will create a .zip file with information about your MuseScore Studio setup to help developers diagnose any problems you are having. You can inspect the contents of this file before sending it to anyone.</source>
-        <translation>Esto creará un archivo .zip con información sobre su configuración de MuseScore Studio para ayudar a los desarrolladores a diagnosticar cualquier problema que tenga. Puede inspeccionar el contenido de este archivo antes de enviarlo.</translation>
+        <source>This will create a .zip file with information about your Eigind Score setup to help developers diagnose any problems you are having. You can inspect the contents of this file before sending it to anyone.</source>
+        <translation>Esto creará un archivo .zip con información sobre su configuración de Eigind Score para ayudar a los desarrolladores a diagnosticar cualquier problema que tenga. Puede inspeccionar el contenido de este archivo antes de enviarlo.</translation>
     </message>
     <message>
         <location filename="../../src/framework/diagnostics/internal/savediagnosticfilesscenario.cpp" line="53"/>
@@ -11525,8 +11525,8 @@ Traste %1 en cuerdas %2</translation>
     </message>
     <message>
         <location filename="../../src/engraving/engravingerrors.h" line="88"/>
-        <source>This file was saved using a newer version of MuseScore Studio. Please visit &lt;a href=&quot;%1&quot;&gt;MuseScore.org&lt;/a&gt; to obtain the latest version.</source>
-        <translation>Este archivo se guardó utilizando una versión más nueva de MuseScore Studio. Visite &lt;a href=&quot;%1&quot;&gt;MuseScore.org&lt;/a&gt; para obtener la última versión.</translation>
+        <source>This file was saved using a newer version of Eigind Score. Please visit &lt;a href=&quot;%1&quot;&gt;apps.olibuijr.com/score&lt;/a&gt; to obtain the latest version.</source>
+        <translation>Este archivo se guardó utilizando una versión más nueva de Eigind Score. Visite &lt;a href=&quot;%1&quot;&gt;apps.olibuijr.com/score&lt;/a&gt; para obtener la última versión.</translation>
     </message>
     <message>
         <location filename="../../src/engraving/engravingerrors.h" line="93"/>
@@ -22864,8 +22864,8 @@ Traste %1 en cuerdas %2</translation>
     </message>
     <message>
         <location filename="../../src/importexport/midi/internal/midiimport/importmidi_model.cpp" line="206"/>
-        <source>MuseScore Studio instrument</source>
-        <translation>Instrumento MuseScore Studio</translation>
+        <source>Eigind Score instrument</source>
+        <translation>Instrumento Eigind Score</translation>
     </message>
     <message>
         <location filename="../../src/importexport/midi/internal/midiimport/importmidi_model.cpp" line="269"/>
@@ -26998,8 +26998,8 @@ Si el problema persiste, sigue los pasos que se indican en el enlace de solució
     </message>
     <message>
         <location filename="../../src/musesounds/internal/musesamplercheckstatusscenario.cpp" line="128"/>
-        <source>To apply this update, MuseScore Studio will need to close briefly and MuseSounds Manager will open. Your MuseSounds libraries won’t work until the update is complete.</source>
-        <translation>Para aplicar esta actualización, MuseScore Studio deberá cerrarse brevemente y se abrirá MuseSounds Manager. Sus bibliotecas de MuseSounds no funcionarán hasta que se complete la actualización.</translation>
+        <source>To apply this update, Eigind Score will need to close briefly and MuseSounds Manager will open. Your MuseSounds libraries won’t work until the update is complete.</source>
+        <translation>Para aplicar esta actualización, Eigind Score deberá cerrarse brevemente y se abrirá MuseSounds Manager. Sus bibliotecas de MuseSounds no funcionarán hasta que se complete la actualización.</translation>
     </message>
     <message>
         <location filename="../../src/musesounds/internal/musesamplercheckstatusscenario.cpp" line="132"/>
@@ -27009,8 +27009,8 @@ Si el problema persiste, sigue los pasos que se indican en el enlace de solució
     </message>
     <message>
         <location filename="../../src/musesounds/internal/musesamplercheckstatusscenario.cpp" line="134"/>
-        <source>To apply this update, MuseScore Studio will need to close briefly and MuseHub will open. Your MuseSounds libraries won’t work until the update is complete.</source>
-        <translation>Para aplicar esta actualización, MuseScore Studio deberá cerrarse brevemente y se abrirá MuseHub. Sus bibliotecas de MuseSounds no funcionarán hasta que se complete la actualización.</translation>
+        <source>To apply this update, Eigind Score will need to close briefly and MuseHub will open. Your MuseSounds libraries won’t work until the update is complete.</source>
+        <translation>Para aplicar esta actualización, Eigind Score deberá cerrarse brevemente y se abrirá MuseHub. Sus bibliotecas de MuseSounds no funcionarán hasta que se complete la actualización.</translation>
     </message>
     <message>
         <location filename="../../src/musesounds/internal/musesamplercheckstatusscenario.cpp" line="138"/>
@@ -27019,13 +27019,13 @@ Si el problema persiste, sigue los pasos que se indican en el enlace de solució
     </message>
     <message>
         <location filename="../../src/musesounds/internal/musesamplercheckstatusscenario.cpp" line="156"/>
-        <source>To keep MuseSounds running smoothly, MuseScore Studio needs to close briefly so MuseSounds Manager can apply the update. You’ll need to restart MuseScore Studio when the update is complete.</source>
-        <translation>Para que MuseSounds siga funcionando sin problemas, MuseScore Studio debe cerrarse brevemente para que MuseSounds Manager pueda aplicar la actualización. Deberá reiniciar MuseScore Studio cuando se complete la actualización.</translation>
+        <source>To keep MuseSounds running smoothly, Eigind Score needs to close briefly so MuseSounds Manager can apply the update. You’ll need to restart Eigind Score when the update is complete.</source>
+        <translation>Para que MuseSounds siga funcionando sin problemas, Eigind Score debe cerrarse brevemente para que MuseSounds Manager pueda aplicar la actualización. Deberá reiniciar Eigind Score cuando se complete la actualización.</translation>
     </message>
     <message>
         <location filename="../../src/musesounds/internal/musesamplercheckstatusscenario.cpp" line="163"/>
-        <source>To keep MuseSounds running smoothly, MuseScore Studio needs to close briefly so MuseHub can apply the update. You’ll be prompted to relaunch MuseScore Studio when it’s ready.</source>
-        <translation>Para que MuseSounds siga funcionando sin problemas, MuseScore Studio debe cerrarse brevemente para que MuseHub pueda aplicar la actualización. Se le pedirá que reinicie MuseScore Studio cuando esté listo.</translation>
+        <source>To keep MuseSounds running smoothly, Eigind Score needs to close briefly so MuseHub can apply the update. You’ll be prompted to relaunch Eigind Score when it’s ready.</source>
+        <translation>Para que MuseSounds siga funcionando sin problemas, Eigind Score debe cerrarse brevemente para que MuseHub pueda aplicar la actualización. Se le pedirá que reinicie Eigind Score cuando esté listo.</translation>
     </message>
     <message>
         <location filename="../../src/musesounds/internal/musesamplercheckstatusscenario.cpp" line="168"/>
@@ -28615,7 +28615,7 @@ e intente de nuevo</translation>
     </message>
     <message>
         <location filename="../../src/notationscene/internal/notationactioncontroller.cpp" line="1863"/>
-        <source>Since this style file is from a different version of MuseScore Studio, your score is not guaranteed to display correctly.</source>
+        <source>Since this style file is from a different version of Eigind Score, your score is not guaranteed to display correctly.</source>
         <translation>Dado que este archivo de estilo pertenece a una versión diferente de MuseScore, no se garantiza que tu partitura se muestre correctamente.</translation>
     </message>
     <message>
@@ -29242,13 +29242,13 @@ e intente de nuevo</translation>
     </message>
     <message>
         <location filename="../../src/notationscene/widgets/editstyle.cpp" line="1407"/>
-        <source>MuseScore Studio version this score was last saved with</source>
-        <translation>Versión de MuseScore Studio con la cual esta partitura se guardó por última vez</translation>
+        <source>Eigind Score version this score was last saved with</source>
+        <translation>Versión de Eigind Score con la cual esta partitura se guardó por última vez</translation>
     </message>
     <message>
         <location filename="../../src/notationscene/widgets/editstyle.cpp" line="1409"/>
-        <source>MuseScore Studio revision this score was last saved with</source>
-        <translation>Revisión de MuseScore Studio con la cual esta partitura se guardó por última vez</translation>
+        <source>Eigind Score revision this score was last saved with</source>
+        <translation>Revisión de Eigind Score con la cual esta partitura se guardó por última vez</translation>
     </message>
     <message>
         <location filename="../../src/notationscene/widgets/editstyle.cpp" line="1411"/>
@@ -31877,8 +31877,8 @@ failed.</source>
     <message>
         <location filename="../../src/palette/internal/paletteprovider.cpp" line="907"/>
         <location filename="../../src/palette/internal/paletteprovider.cpp" line="910"/>
-        <source>MuseScore Studio palette</source>
-        <translation>Paleta de MuseScore Studio</translation>
+        <source>Eigind Score palette</source>
+        <translation>Paleta de Eigind Score</translation>
     </message>
     <message>
         <location filename="../../src/palette/internal/paletteprovider.cpp" line="909"/>
@@ -31929,8 +31929,8 @@ failed.</source>
     </message>
     <message>
         <location filename="../../src/palette/widgets/customizekitdialog.cpp" line="622"/>
-        <source>MuseScore Studio may not be able to load this drumset file.</source>
-        <translation>MuseScore Studio puede no ser capaz de cargar este set de percusión.</translation>
+        <source>Eigind Score may not be able to load this drumset file.</source>
+        <translation>Eigind Score puede no ser capaz de cargar este set de percusión.</translation>
     </message>
     <message>
         <location filename="../../src/palette/widgets/customizekitdialog.cpp" line="655"/>
@@ -33970,13 +33970,13 @@ fallo: %2</translation>
     </message>
     <message>
         <location filename="../../src/preferences/qml/MuseScore/Preferences/internal/AutomaticUpdateSection.qml" line="42"/>
-        <source>Check to see if a new version of MuseScore Studio is available</source>
-        <translation>Verificar si hay una nueva versión de MuseScore Studio disponible</translation>
+        <source>Check to see if a new version of Eigind Score is available</source>
+        <translation>Verificar si hay una nueva versión de Eigind Score disponible</translation>
     </message>
     <message>
         <location filename="../../src/preferences/qml/MuseScore/Preferences/internal/AutomaticUpdateSection.qml" line="58"/>
-        <source>Update checking requires network access. In order to protect your privacy, MuseScore Studio does not store any personal information. See our &lt;a href=&quot;%1&quot;&gt;privacy policy&lt;/a&gt; for more info.</source>
-        <translation>La comprobación de actualizaciones requiere acceso a la red. Para proteger su privacidad, MuseScore Studio no almacena ninguna información personal. Consulte nuestra &lt;a href=&quot;%1&quot;&gt;política de privacidad&lt;/a&gt; para obtener más información.</translation>
+        <source>Update checking requires network access. In order to protect your privacy, Eigind Score does not store any personal information. See our &lt;a href=&quot;%1&quot;&gt;privacy policy&lt;/a&gt; for more info.</source>
+        <translation>La comprobación de actualizaciones requiere acceso a la red. Para proteger su privacidad, Eigind Score no almacena ninguna información personal. Consulte nuestra &lt;a href=&quot;%1&quot;&gt;política de privacidad&lt;/a&gt; para obtener más información.</translation>
     </message>
     <message>
         <location filename="../../src/preferences/qml/MuseScore/Preferences/internal/AutoSaveSection.qml" line="30"/>
@@ -34591,8 +34591,8 @@ fallo: %2</translation>
     </message>
     <message>
         <location filename="../../src/preferences/qml/MuseScore/Preferences/internal/WelcomeDialogSection.qml" line="43"/>
-        <source>Show welcome screen when MuseScore Studio launches</source>
-        <translation>Mostrar la pantalla de bienvenida cuando se inicia MuseScore Studio</translation>
+        <source>Show welcome screen when Eigind Score launches</source>
+        <translation>Mostrar la pantalla de bienvenida cuando se inicia Eigind Score</translation>
     </message>
     <message>
         <location filename="../../src/preferences/qml/MuseScore/Preferences/internal/ZoomSection.qml" line="30"/>
@@ -34845,8 +34845,8 @@ fallo: %2</translation>
     </message>
     <message>
         <location filename="../../src/preferences/qml/MuseScore/Preferences/audiomidipreferencesmodel.cpp" line="65"/>
-        <source>The selected audio driver does not have any available audio devices. MuseScore Studio will use the default audio driver instead. To use %1, ensure your hardware is set up correctly, then restart MuseScore Studio and try again.</source>
-        <translation>El driver de audio seleccionado no tiene ningún dispositivo de audio disponible. MuseScore Studio utilizará el driver de audio por defecto. Para utilizar %1, asegúrate de que el  hardware está configurado correctamente, reinicia MuseScore Studio y prueba de nuevo.</translation>
+        <source>The selected audio driver does not have any available audio devices. Eigind Score will use the default audio driver instead. To use %1, ensure your hardware is set up correctly, then restart Eigind Score and try again.</source>
+        <translation>El driver de audio seleccionado no tiene ningún dispositivo de audio disponible. Eigind Score utilizará el driver de audio por defecto. Para utilizar %1, asegúrate de que el  hardware está configurado correctamente, reinicia Eigind Score y prueba de nuevo.</translation>
     </message>
     <message>
         <location filename="../../src/preferences/qml/MuseScore/Preferences/internal/PlaybackQualitySection.qml" line="30"/>
@@ -35148,8 +35148,8 @@ fallo: %2</translation>
     </message>
     <message>
         <location filename="../../src/notationscene/internal/notationactioncontroller.cpp" line="2368"/>
-        <source>This file contains errors that could cause MuseScore Studio to malfunction. Please fix those at the earliest, to prevent crashes and further corruptions.</source>
-        <translation>Este archivo contiene errores que podrían hacer que MuseScore Studio funcione mal. Por favor, arreglemos antes, para prevenir fallos y corrupciones adicionales.</translation>
+        <source>This file contains errors that could cause Eigind Score to malfunction. Please fix those at the earliest, to prevent crashes and further corruptions.</source>
+        <translation>Este archivo contiene errores que podrían hacer que Eigind Score funcione mal. Por favor, arreglemos antes, para prevenir fallos y corrupciones adicionales.</translation>
     </message>
     <message>
         <location filename="../../src/project/internal/opensaveprojectscenario.cpp" line="113"/>
@@ -35189,8 +35189,8 @@ fallo: %2</translation>
     </message>
     <message>
         <location filename="../../src/project/internal/projectactionscontroller.cpp" line="1556"/>
-        <source>This score has become corrupted and contains errors. You can fix the errors manually, or save the score to your computer and get help for this issue on MuseScore.org.</source>
-        <translation>Esta partitura se ha dañado y contiene errores. Puede corregir los errores manualmente o guardar la partitura en tu computadora y obtener ayuda para este problema en MuseScore.org.</translation>
+        <source>This score has become corrupted and contains errors. You can fix the errors manually, or save the score to your computer and get help for this issue on apps.olibuijr.com/score.</source>
+        <translation>Esta partitura se ha dañado y contiene errores. Puede corregir los errores manualmente o guardar la partitura en tu computadora y obtener ayuda para este problema en apps.olibuijr.com/score.</translation>
     </message>
     <message>
         <location filename="../../src/project/internal/projectactionscontroller.cpp" line="1564"/>
@@ -35210,13 +35210,13 @@ fallo: %2</translation>
     </message>
     <message>
         <location filename="../../src/project/internal/projectactionscontroller.cpp" line="1596"/>
-        <source>You can continue saving it locally, although the file may become unusable. You can try to fix the errors manually, or get help for this issue on MuseScore.org.</source>
-        <translation>Puede seguir guardándolo localmente, aunque el archivo puede quedar inutilizable. Puede intentar solucionar los errores manualmente o conseguir ayuda para este problema en MuseScore.org.</translation>
+        <source>You can continue saving it locally, although the file may become unusable. You can try to fix the errors manually, or get help for this issue on apps.olibuijr.com/score.</source>
+        <translation>Puede seguir guardándolo localmente, aunque el archivo puede quedar inutilizable. Puede intentar solucionar los errores manualmente o conseguir ayuda para este problema en apps.olibuijr.com/score.</translation>
     </message>
     <message>
         <location filename="../../src/project/internal/projectactionscontroller.cpp" line="1598"/>
-        <source>You can continue saving it locally, although the file may become unusable. To preserve your score, revert to the last saved version, or fix the errors manually. You can also get help for this issue on MuseScore.org.</source>
-        <translation>Puede seguir guardándolo localmente, aunque el archivo puede quedar inutilizable. Para conservar su partitura, vuelva a la última versión guardada o corrija los errores manualmente. También puede obtener ayuda para este problema en MuseScore.org.</translation>
+        <source>You can continue saving it locally, although the file may become unusable. To preserve your score, revert to the last saved version, or fix the errors manually. You can also get help for this issue on apps.olibuijr.com/score.</source>
+        <translation>Puede seguir guardándolo localmente, aunque el archivo puede quedar inutilizable. Para conservar su partitura, vuelva a la última versión guardada o corrija los errores manualmente. También puede obtener ayuda para este problema en apps.olibuijr.com/score.</translation>
     </message>
     <message>
         <location filename="../../src/project/internal/projectactionscontroller.cpp" line="1606"/>
@@ -35230,8 +35230,8 @@ fallo: %2</translation>
     </message>
     <message>
         <location filename="../../src/project/internal/projectactionscontroller.cpp" line="1648"/>
-        <source>This score is corrupted. You can get help for this issue on MuseScore.org.</source>
-        <translation>Esta partitura está dañada. Puede obtener ayuda para solucionar este problema en MuseScore.org.</translation>
+        <source>This score is corrupted. You can get help for this issue on apps.olibuijr.com/score.</source>
+        <translation>Esta partitura está dañada. Puede obtener ayuda para solucionar este problema en apps.olibuijr.com/score.</translation>
     </message>
     <message>
         <location filename="../../src/project/internal/projectactionscontroller.cpp" line="1651"/>
@@ -35268,13 +35268,13 @@ fallo: %2</translation>
     </message>
     <message>
         <location filename="../../src/project/internal/projectactionscontroller.cpp" line="1810"/>
-        <source>This file was saved using a newer version of MuseScore Studio. Please visit &lt;a href=&quot;%1&quot;&gt;MuseScore.org&lt;/a&gt; to obtain the latest version.</source>
-        <translation>Este archivo se guardó utilizando una versión más nueva de MuseScore Studio. Visite &lt;a href=&quot;%1&quot;&gt;MuseScore.org&lt;/a&gt; para obtener la última versión.</translation>
+        <source>This file was saved using a newer version of Eigind Score. Please visit &lt;a href=&quot;%1&quot;&gt;apps.olibuijr.com/score&lt;/a&gt; to obtain the latest version.</source>
+        <translation>Este archivo se guardó utilizando una versión más nueva de Eigind Score. Visite &lt;a href=&quot;%1&quot;&gt;apps.olibuijr.com/score&lt;/a&gt; para obtener la última versión.</translation>
     </message>
     <message>
         <location filename="../../src/project/internal/projectactionscontroller.cpp" line="1819"/>
-        <source>This file contains errors that could cause MuseScore Studio to malfunction.</source>
-        <translation>Este archivo contiene errores que podrían causar un funcionamiento incorrecto de MuseScore Studio.</translation>
+        <source>This file contains errors that could cause Eigind Score to malfunction.</source>
+        <translation>Este archivo contiene errores que podrían causar un funcionamiento incorrecto de Eigind Score.</translation>
     </message>
     <message>
         <location filename="../../src/project/internal/projectactionscontroller.cpp" line="1834"/>
@@ -35283,7 +35283,7 @@ fallo: %2</translation>
     </message>
     <message>
         <location filename="../../src/project/internal/projectactionscontroller.cpp" line="1836"/>
-        <source>Get help for this issue on MuseScore.org.</source>
+        <source>Get help for this issue on apps.olibuijr.com/score.</source>
         <translation>Obtenga ayuda para este problema en musescore.org.</translation>
     </message>
     <message>
@@ -35293,8 +35293,8 @@ fallo: %2</translation>
     </message>
     <message>
         <location filename="../../src/project/internal/projectactionscontroller.cpp" line="1861"/>
-        <source>This file could not be opened. Please make sure that MuseScore Studio has permission to read this file.</source>
-        <translation>Este archivo no se pudo abrir. Asegúrese de que MuseScore Studio tenga permiso para leer este archivo.</translation>
+        <source>This file could not be opened. Please make sure that Eigind Score has permission to read this file.</source>
+        <translation>Este archivo no se pudo abrir. Asegúrese de que Eigind Score tenga permiso para leer este archivo.</translation>
     </message>
     <message>
         <location filename="../../src/project/internal/projectactionscontroller.cpp" line="1868"/>
@@ -35560,8 +35560,8 @@ fallo: %2</translation>
         <translation>MuseScore.com devolvió un código de error desconocido.</translation>
     </message>
     <message>
-        <source>Please try again later, or get help for this problem on MuseScore.org.</source>
-        <translation>Inténtelo nuevamente más tarde u obtenga ayuda para este problema en MuseScore.org.</translation>
+        <source>Please try again later, or get help for this problem on apps.olibuijr.com/score.</source>
+        <translation>Inténtelo nuevamente más tarde u obtenga ayuda para este problema en apps.olibuijr.com/score.</translation>
     </message>
     <message>
         <location filename="../../src/project/internal/opensaveprojectscenario.cpp" line="483"/>
@@ -36731,7 +36731,7 @@ fallo: %2</translation>
     <message>
         <location filename="../../src/project/qml/MuseScore/Project/internal/Export/exportdialogmodel.cpp" line="117"/>
         <source>Braille (basic bar-over-bar)</source>
-        <extracomment>Meaning like &quot;measure-over-measure&quot;, but called &quot;bar-over-bar&quot; even in US English. Not to be confused with &quot;bar-by-bar&quot; format. See https://handbook.musescore.org/file-management/file-export#braille</extracomment>
+        <extracomment>Meaning like &quot;measure-over-measure&quot;, but called &quot;bar-over-bar&quot; even in US English. Not to be confused with &quot;bar-by-bar&quot; format. See https://apps.olibuijr.com/score</extracomment>
         <translation>Braille (barra sobre barra básica)</translation>
     </message>
     <message>
@@ -36854,7 +36854,7 @@ fallo: %2</translation>
     <message>
         <location filename="../../src/project/qml/MuseScore/Project/internal/Migration/MigrationContentFor362.qml" line="69"/>
         <location filename="../../src/project/qml/MuseScore/Project/internal/Migration/MigrationContentForPre362.qml" line="78"/>
-        <source>This file was last saved in MuseScore %1</source>
+        <source>This file was last saved in Eigind Score %1</source>
         <translation>Este archivo fue guardado en MuseScore %1</translation>
     </message>
     <message>
@@ -36894,8 +36894,8 @@ fallo: %2</translation>
     </message>
     <message>
         <location filename="../../src/project/qml/MuseScore/Project/internal/Migration/MigrationContentForPre362.qml" line="157"/>
-        <source>Please note: score layouts will be affected by improvements to MuseScore Studio</source>
-        <translation>Tenga en cuenta: los diseños de partitura se verán afectados por las mejoras en MuseScore Studio</translation>
+        <source>Please note: score layouts will be affected by improvements to Eigind Score</source>
+        <translation>Tenga en cuenta: los diseños de partitura se verán afectados por las mejoras en Eigind Score</translation>
     </message>
     <message>
         <location filename="../../src/project/qml/MuseScore/Project/internal/Migration/MigrationContentForPre362.qml" line="162"/>
@@ -37246,8 +37246,8 @@ fallo: %2</translation>
     </message>
     <message>
         <location filename="../../src/project/qml/MuseScore/Project/internal/Properties/ProjectPropertiesFileInfoPanel.qml" line="81"/>
-        <source>MuseScore Studio version:</source>
-        <translation>Versión de MuseScore Studio:</translation>
+        <source>Eigind Score version:</source>
+        <translation>Versión de Eigind Score:</translation>
     </message>
     <message>
         <location filename="../../src/project/qml/MuseScore/Project/internal/Properties/ProjectPropertiesFileInfoPanel.qml" line="90"/>
@@ -37850,8 +37850,8 @@ fallo: %2</translation>
     </message>
     <message>
         <location filename="../../src/framework/shortcuts/qml/Muse/Shortcuts/shortcutsmodel.cpp" line="37"/>
-        <source>MuseScore Studio shortcuts file</source>
-        <translation>Archivo de atajos de teclado de MuseScore Studio</translation>
+        <source>Eigind Score shortcuts file</source>
+        <translation>Archivo de atajos de teclado de Eigind Score</translation>
     </message>
     <message>
         <location filename="../../src/framework/shortcuts/qml/Muse/Shortcuts/shortcutsmodel.cpp" line="192"/>
@@ -39509,8 +39509,8 @@ fallo: %2</translation>
     <name>update</name>
     <message>
         <location filename="../../src/framework/update/qml/Muse/Update/AppReleaseInfoDialog.qml" line="81"/>
-        <source>A new version of MuseScore Studio is available!</source>
-        <translation>¡Una nueva versión de MuseScore Studio está disponible!</translation>
+        <source>A new version of Eigind Score is available!</source>
+        <translation>¡Una nueva versión de Eigind Score está disponible!</translation>
     </message>
     <message>
         <location filename="../../src/framework/update/qml/Muse/Update/AppReleaseInfoDialog.qml" line="88"/>
@@ -39539,8 +39539,8 @@ fallo: %2</translation>
     </message>
     <message>
         <location filename="../../src/framework/update/internal/appupdatescenario.cpp" line="135"/>
-        <source>You already have the latest version of MuseScore Studio. Please visit &lt;a href=&quot;%1&quot;&gt;MuseScore.org&lt;/a&gt; for news on what’s coming next.</source>
-        <translation>Ya tienes la última versión de MuseScore Studio. Visite museScore.org &lt;a href=&quot;%1&quot;&gt;MuseScore.org&lt;/a&gt; para descubrir qué será lo siguiente.</translation>
+        <source>You already have the latest version of Eigind Score. Please visit &lt;a href=&quot;%1&quot;&gt;apps.olibuijr.com/score&lt;/a&gt; for news on what’s coming next.</source>
+        <translation>Ya tienes la última versión de Eigind Score. Visite museScore.org &lt;a href=&quot;%1&quot;&gt;apps.olibuijr.com/score&lt;/a&gt; para descubrir qué será lo siguiente.</translation>
     </message>
     <message>
         <location filename="../../src/framework/update/internal/appupdatescenario.cpp" line="142"/>
@@ -39559,9 +39559,9 @@ fallo: %2</translation>
     </message>
     <message>
         <location filename="../../src/framework/update/internal/appupdatescenario.cpp" line="191"/>
-        <source>MuseScore Studio needs to close to complete the installation. If you have any unsaved changes, you will be prompted to save them before MuseScore Studio closes.</source>
-        <translation>MuseScore Studio necesita cerrarse para completar la instalación.
-Si tiene cambios sin guardar, se le pedirá guardarlos antes de que MuseScore Studio se cierre</translation>
+        <source>Eigind Score needs to close to complete the installation. If you have any unsaved changes, you will be prompted to save them before Eigind Score closes.</source>
+        <translation>Eigind Score necesita cerrarse para completar la instalación.
+Si tiene cambios sin guardar, se le pedirá guardarlos antes de que Eigind Score se cierre</translation>
     </message>
     <message>
         <location filename="../../src/framework/update/internal/appupdatescenario.cpp" line="196"/>
@@ -39570,14 +39570,14 @@ Si tiene cambios sin guardar, se le pedirá guardarlos antes de que MuseScore St
     </message>
     <message>
         <location filename="../../src/framework/update/qml/Muse/Update/appupdatemodel.cpp" line="33"/>
-        <source>Updating MuseScore Studio</source>
-        <translation>Actualizando MuseScore Studio</translation>
+        <source>Updating Eigind Score</source>
+        <translation>Actualizando Eigind Score</translation>
     </message>
     <message>
         <location filename="../../src/framework/update/qml/Muse/Update/appupdatemodel.cpp" line="63"/>
-        <source>Downloading MuseScore Studio %1</source>
+        <source>Downloading Eigind Score %1</source>
         <extracomment>Means that the download is currently in progress. %1 will be replaced by the version number of the version that is being downloaded.</extracomment>
-        <translation>Descargando MuseScore Studio %1</translation>
+        <translation>Descargando Eigind Score %1</translation>
     </message>
 </context>
 <context>

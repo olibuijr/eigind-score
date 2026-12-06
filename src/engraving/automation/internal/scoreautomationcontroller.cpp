@@ -1287,7 +1287,7 @@ void ScoreAutomationController::addGradualTempoChangePoints(const GradualTempoCh
 
     // Don't overwrite a tempo already set at tickTo (e.g. by a tempo marking) - just record the
     // arrival so the ramp leading up to it still interpolates correctly
-    // See https://github.com/musescore/MuseScore/issues/12140
+    // See https://apps.olibuijr.com/score
     const auto tickToIt = ctx.tempoCurve->lower_bound(tickTo);
     if (tickToIt != ctx.tempoCurve->end() && tickToIt->first == tickTo) {
         tickToIt->second.value.inValue = arrival;
@@ -1374,7 +1374,7 @@ void ScoreAutomationController::fixAnacrusisTempo(UpdateContext& ctx)
 void ScoreAutomationController::addDynamicPoint(const AutomationPoint& point, int priority, const DynamicPointDestination& dest,
                                                 utick_t tick, bool mergeSamePriority)
 {
-    //! See: https://github.com/musescore/MuseScore/issues/23355
+    //! See: https://apps.olibuijr.com/score
     const auto prioIt = dest.priorities.lower_bound(tick);
     if (prioIt != dest.priorities.end() && prioIt->first == tick) {
         if (mergeSamePriority && priority == prioIt->second) {

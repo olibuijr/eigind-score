@@ -923,10 +923,10 @@ muse::async::Promise<muse::io::path_t> PaletteProvider::selectPaletteFile(bool o
 #endif
     if (open) {
         title  = muse::trc("palette", "Load palette");
-        filter = { muse::trc("palette", "MuseScore Studio palette") + " (*.mpal)" };
+        filter = { muse::trc("palette", "Eigind Score palette") + " (*.mpal)" };
     } else {
         title  = muse::trc("palette", "Save palette");
-        filter = { muse::trc("palette", "MuseScore Studio palette") + " (*.mpal)" };
+        filter = { muse::trc("palette", "Eigind Score palette") + " (*.mpal)" };
     }
 
     QFileInfo myPalettes(wd);

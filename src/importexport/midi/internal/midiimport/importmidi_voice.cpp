@@ -61,7 +61,7 @@ int voiceLimit()
 
     Q_ASSERT_X(allowedVoiceCount <= VOICES,
                "MidiVoice::voiceLimit",
-               "Allowed voice count exceeds MuseScore Studio voice limit");
+               "Allowed voice count exceeds Eigind Score voice limit");
 
     return static_cast<int>(allowedVoiceCount);
 }

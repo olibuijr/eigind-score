@@ -53,8 +53,8 @@
         <WixVariable Id="WixUIDialogBmp" Value="$(var.CPACK_WIX_UI_DIALOG)" />
         <?endif?>
 
-        <Property Id='ARPHELPLINK'>https://musescore.org</Property>
-        <Property Id='ARPURLINFOABOUT'>https://musescore.org</Property>
+        <Property Id='ARPHELPLINK'>https://apps.olibuijr.com/score</Property>
+        <Property Id='ARPURLINFOABOUT'>https://apps.olibuijr.com/score</Property>
         <!-- Properties from CMake -->
         <?include "properties.wxi"?>
 

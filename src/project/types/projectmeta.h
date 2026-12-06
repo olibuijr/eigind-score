@@ -111,8 +111,8 @@ inline const QString PLATFORM_TAG("platform");
 
 // Cloud-related tags
 // TODO: don't use the score's meta tags to use this information
-// https://github.com/musescore/MuseScore/issues/17560
-// https://github.com/musescore/MuseScore/issues/17561
+// https://apps.olibuijr.com/score
+// https://apps.olibuijr.com/score
 inline const QString SOURCE_TAG("source");
 inline const QString SOURCE_REVISION_ID_TAG("sourceRevisionId");
 inline const QString AUDIO_COM_URL_TAG("audioComUrl");

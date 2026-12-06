@@ -7,7 +7,7 @@
 .Dt @MAN_MSCORE_UPPER@ 1
 .Os MuseScore
 .Sh NAME@Variables_substituted_by_CMAKE_on_installation@
-.Nm mscore@MUSE_APP_INSTALL_SUFFIX@ ,
+.Nm eigind-score@MUSE_APP_INSTALL_SUFFIX@ ,
 .Nm musescore@MUSE_APP_INSTALL_SUFFIX@
 .Nd @MUSE_APP_NAME_VERSION@ sheet music editor
 .Sh SYNOPSIS
@@ -79,7 +79,7 @@ GNU General Public Licence (GPLv2).
 @MAN_PORTABLE@If MuseScore is installed, the manual can be viewed using
 @MAN_PORTABLE@the familiar command:
 @MAN_PORTABLE@.Pp
-@MAN_PORTABLE@.Dl man mscore@MUSE_APP_INSTALL_SUFFIX@
+@MAN_PORTABLE@.Dl man eigind-score@MUSE_APP_INSTALL_SUFFIX@
 @MAN_PORTABLE@.It Cm install Oo Fl i Oc Op Ar prefix
 @MAN_PORTABLE@Run this without the options to fully integrate MuseScore
 @MAN_PORTABLE@with the desktop environment (GNOME, KDE, etc).
@@ -524,7 +524,7 @@ file with the full orchestra sound, whereas the equivalent part
 of the Reunion conversion will be silently ignored (because the
 Reunion piece (a MuseScore demo) has no excerpts defined).
 .Pp
-.Pa https://musescore.org/sites/musescore.org/files/midi_import_options_0.xml
+.Pa https://apps.olibuijr.com/score
 is a sample MIDI import operations file for the
 .Fl M
 option.
@@ -536,11 +536,11 @@ option.
 .Xr timidity 1 ,
 .Xr qtoptions 7
 .Bl -tag -width Ds
-.It Pa https://handbook.musescore.org
+.It Pa https://apps.olibuijr.com/score
 Online Handbook, full user manual
-.It Pa https://musescore.org/forum
+.It Pa https://apps.olibuijr.com/score
 Support Forum
-.It Pa https://handbook.musescore.org/appendix/command-line-usage
+.It Pa https://apps.olibuijr.com/score
 Further documentation of command line options
 .It Pa http://doc.qt.io/qt\-5/qguiapplication.html#supported\-command\-line\-options
 Documentation of automatic Qt command line options

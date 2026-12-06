@@ -436,7 +436,7 @@ bool Lyrics::setProperty(Pid propertyId, const PropertyValue& v)
             // TODO: after inserting a measure,
             // endTick info is wrong.
             // Somehow we need to fix this.
-            // See https://musescore.org/en/node/285304 and https://musescore.org/en/node/311289
+            // See https://apps.olibuijr.com/score and https://apps.olibuijr.com/score
             ecr = score()->findCR(endTick(), track());
             if (ecr) {
                 ecr->setMelismaEnd(false);

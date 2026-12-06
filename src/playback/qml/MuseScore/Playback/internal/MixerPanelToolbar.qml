@@ -38,7 +38,7 @@ Item {
         enabled: root.enabled && root.visible
     }
 
-    // TODO: https://github.com/musescore/MuseScore/issues/16722
+    // TODO: https://apps.olibuijr.com/score
     /*
     FlatButton {
         anchors.verticalCenter: parent.verticalCenter

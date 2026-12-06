@@ -142,7 +142,7 @@ public:
 
     virtual bool allowReadingImagesFromOutsideMscz() const = 0;
 
-    /// these configurations will be removed after solving https://github.com/musescore/MuseScore/issues/14294
+    /// these configurations will be removed after solving https://apps.olibuijr.com/score
     virtual bool guitarProImportExperimental() const = 0;
     virtual bool negativeFretsAllowed() const = 0;
     virtual void setGuitarProMultivoiceEnabled(bool multiVoice) = 0;

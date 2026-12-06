@@ -623,7 +623,7 @@ void CustomizeKitDialog::load()
 
         interactive()->warning(
             muse::trc("palette", "Drumset file too old"),
-            muse::trc("palette", "MuseScore Studio may not be able to load this drumset file."), {
+            muse::trc("palette", "Eigind Score may not be able to load this drumset file."), {
             muse::IInteractive::Button::Cancel,
             muse::IInteractive::Button::Ignore
         }, muse::IInteractive::Button::Cancel)
