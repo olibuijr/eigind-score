@@ -164,6 +164,7 @@ void MuseScoreGuiApp::doStartupScenario(const muse::modularity::ContextPtr& ctxI
         //! after launch at the latest. A first-run dialog keeps the startup scenario unresolved until
         //! someone answers it, and the Launcher must still reach the app, so control must not wait on it.
         //! Both paths run on the main thread; the server is created only once.
+        //! The timer's context is the QCoreApplication: MuseScoreGuiApp is not a QObject.
         const auto startControl = [this, ctxId, options]() {
             if (!m_controlServer) {
                 m_controlServer = eigindcontrol::ControlServer::create(ctxId, options->control.port, options->control.tokenFile);
@@ -172,7 +173,7 @@ void MuseScoreGuiApp::doStartupScenario(const muse::modularity::ContextPtr& ctxI
         startup.onResolve(this, [startControl](const muse::Ret&) {
             startControl();
         });
-        QTimer::singleShot(5000, this, startControl);
+        QTimer::singleShot(5000, QCoreApplication::instance(), startControl);
     }, Qt::QueuedConnection);
 }
 
