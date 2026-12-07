@@ -32,13 +32,18 @@
 #include <QTimer>
 #include <QUrl>
 
+#include <QFile>
+
 #include "appshell/appshellcommands.h"
 #include "async/async.h"
 #include "async/notifylist.h"
+#include "engraving/dom/score.h"
 #include "engraving/types/constants.h"
 #include "global/io/fileinfo.h"
+#include "global/io/path.h"
 #include "notation/imasternotation.h"
 #include "notation/inotation.h"
+#include "notation/inotationelements.h"
 #include "notation/inotationparts.h"
 #include "project/inotationproject.h"
 #include "project/projectcommands.h"
@@ -105,6 +110,63 @@ bool isAbsolutePath(const QString& path)
 
 constexpr int kProjectOpenTimeoutMs = 60 * 1000;
 
+//! NOTE Upstream asks a person about an existing file, or about a write error, in a dialog that the call
+//! would wait for. The checks below answer those cases before anything is written.
+
+//! The folder of a file must exist and be writable; a write that cannot start asks for a retry.
+QString unwritableFolderError(const QString& file)
+{
+    const QFileInfo dir(QFileInfo(file).absolutePath());
+    if (!dir.isDir() || !dir.isWritable() || !dir.isExecutable()) {
+        return "cannot write to " + dir.absoluteFilePath();
+    }
+    return {};
+}
+
+//! The files a score export writes, named as ExportProjectScenario names them (makeExportFiles and
+//! completeExportPath). A score written as one file keeps the path given.
+QStringList expectedExportFiles(const QString& path, mu::project::INotationWriter::UnitType unitType,
+                                const mu::notation::INotationPtr& score)
+{
+    if (unitType != mu::project::INotationWriter::UnitType::PER_PAGE || score->elements()->pages().size() == 1) {
+        return { path };
+    }
+
+    const muse::io::path_t target(path);
+    QStringList files;
+    const size_t pageCount = score->elements()->msScore()->pages().size();
+    for (size_t page = 0; page < pageCount; ++page) {
+        muse::io::path_t result = muse::io::dirpath(target) + "/" + muse::io::completeBasename(target);
+        result += "-" + std::to_string(page + 1);
+        result += "." + muse::io::suffix(target);
+        files << result.toQString();
+    }
+    return files;
+}
+
+//! Checks the file a save writes to. With overwrite, an existing file is removed here, since the save
+//! would otherwise ask whether to replace it. Returns the error, or an empty string when the save can go on.
+QString prepareSaveTarget(const QString& path, bool overwrite)
+{
+    const QFileInfo target(path);
+    if (target.isDir()) {
+        return "cannot write to " + path + ": it is a folder";
+    }
+    if (target.exists() && !overwrite) {
+        return "file exists (pass overwrite: true)";
+    }
+
+    const QString folderError = unwritableFolderError(path);
+    if (!folderError.isEmpty()) {
+        return folderError;
+    }
+
+    if (target.exists() && !QFile::remove(path)) {
+        return "cannot replace " + path;
+    }
+    return {};
+}
+
 const QStringList& allMethods()
 {
     static const QStringList methods {
@@ -149,7 +211,7 @@ void ControlMethods::call(const QString& method, const QJsonObject& params, cons
         }
         done(okOutcome(names));
     } else if (method == "app.quit") {
-        appQuit(done);
+        appQuit(params, done);
     } else if (method == "action.list") {
         actionList(done);
     } else if (method == "action.dispatch") {
@@ -389,9 +451,43 @@ void ControlMethods::projectSave(const QJsonObject& params, const Done& done)
         done(errorOutcome("path must be an absolute path"));
         return;
     }
+    saveProjectSilently(path, params.value("overwrite").toBool(false), done);
+}
 
-    //! NOTE Same scenario as the File > Save and Save As menus, without the dialogs. A project
-    //! that was never saved still needs a path (give one), or the save fails.
+//! NOTE Same scenario as the File > Save and Save As menus, without the dialogs. Each case that would ask a
+//! person (a project with problems, a project without a file, a cloud project saved in place, an existing
+//! file) is answered here as an error instead.
+void ControlMethods::saveProjectSilently(const QString& path, bool overwrite, const Done& done)
+{
+    project::INotationProjectPtr project = projectSession()->project();
+    if (!project) {
+        done(errorOutcome("no project is open"));
+        return;
+    }
+
+    const muse::Ret canSave = project->canSave();
+    if (!canSave) {
+        done(retOutcome(canSave, QJsonValue::Null, "save"));
+        return;
+    }
+
+    if (path.isEmpty()) {
+        if (project->isNewlyCreated()) {
+            done(errorOutcome("the project has never been saved: pass a path"));
+            return;
+        }
+        if (project->isCloudProject()) {
+            done(errorOutcome("the project is a cloud project, which project.save does not save in place: pass a path"));
+            return;
+        }
+    } else {
+        const QString error = prepareSaveTarget(path, overwrite);
+        if (!error.isEmpty()) {
+            done(errorOutcome(error));
+            return;
+        }
+    }
+
     muse::async::Promise<muse::Ret> promise = path.isEmpty()
                                               ? saveProjectScenario()->saveProject(project::SaveMode::Save)
                                               : saveProjectScenario()->saveProject(muse::io::path_t(path));
@@ -439,10 +535,40 @@ void ControlMethods::projectExport(const QJsonObject& params, const Done& done)
         unitType = supported.front();
     }
 
-    notation::INotationPtrList notations { master->notation() };
+    //! NOTE The files are checked and the existing ones removed before the export, so that upstream
+    //! asks nothing: it would ask to replace a page file that exists, and to retry a failed write.
+    const notation::INotationPtr score = master->notation();
+    const QStringList expected = expectedExportFiles(path, unitType, score);
+    for (const QString& file : expected) {
+        if (QFileInfo(file).isDir()) {
+            done(errorOutcome("cannot write to " + file + ": it is a folder"));
+            return;
+        }
+        const QString folderError = unwritableFolderError(file);
+        if (!folderError.isEmpty()) {
+            done(errorOutcome(folderError));
+            return;
+        }
+    }
+    for (const QString& file : expected) {
+        if (QFileInfo(file).exists() && !QFile::remove(file)) {
+            done(errorOutcome("cannot replace " + file));
+            return;
+        }
+    }
+
+    notation::INotationPtrList notations { score };
     muse::async::Promise<muse::Ret> promise = exportProjectScenario()->exportScores(notations, muse::io::path_t(path), unitType);
-    promise.onResolve(this, [done, path](const muse::Ret& ret) {
-        done(retOutcome(ret, QJsonObject { { "path", path } }, "export"));
+    promise.onResolve(this, [done, path, expected](const muse::Ret& ret) {
+        QJsonArray files;
+        if (ret) {
+            for (const QString& file : expected) {
+                if (QFileInfo(file).exists()) {
+                    files.append(file);
+                }
+            }
+        }
+        done(retOutcome(ret, QJsonObject { { "path", path }, { "files", files } }, "export"));
     });
 }
 
@@ -485,13 +611,39 @@ void ControlMethods::windowScreenshot(const QJsonObject& params, const Done& don
     done(okOutcome(QJsonObject { { "png_base64", QString::fromLatin1(png.toBase64()) } }));
 }
 
-void ControlMethods::appQuit(const Done& done)
+void ControlMethods::appQuit(const QJsonObject& params, const Done& done)
 {
-    done(okOutcome(QJsonObject { { "quitting", true } }));
+    //! NOTE The File > Quit flow asks about unsaved changes in a dialog, which a control call must not wait for.
+    //! With save, the project is saved as project.save does, and a failed save keeps the app open. Without it,
+    //! the changes are discarded: the project is marked as saved, so the quit asks nothing.
+    const bool save = params.value("save").toBool(false);
 
-    //! NOTE The reply is written first; the quit runs on the next event loop turn, as the
-    //! File > Quit menu does (it may still ask about unsaved changes).
-    QTimer::singleShot(50, [this]() {
-        commandDispatcher()->dispatch(appshell::APP_QUIT_COMMAND, { { "all_instances", muse::Val(false) } });
+    auto quitNow = [this, done]() {
+        //! NOTE The reply is written first; the quit runs on the next event loop turn, as the
+        //! File > Quit menu does.
+        done(okOutcome(QJsonObject { { "quitting", true } }));
+        QTimer::singleShot(50, [this]() {
+            commandDispatcher()->dispatch(appshell::APP_QUIT_COMMAND, { { "all_instances", muse::Val(false) } });
+        });
+    };
+
+    project::INotationProjectPtr project = projectSession()->project();
+    if (!project) {
+        quitNow();
+        return;
+    }
+
+    if (!save) {
+        project->markAsSaved();
+        quitNow();
+        return;
+    }
+
+    saveProjectSilently(QString(), false, [quitNow, done](const Outcome& outcome) {
+        if (outcome.ok) {
+            quitNow();
+        } else {
+            done(outcome);
+        }
     });
 }
