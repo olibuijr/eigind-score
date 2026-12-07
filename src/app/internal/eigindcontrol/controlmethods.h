@@ -26,6 +26,7 @@
 #include <optional>
 
 #include <QJsonObject>
+#include <QElapsedTimer>
 #include <QJsonValue>
 #include <QString>
 #include <QStringList>
@@ -47,7 +48,7 @@
 #include "project/types/migrationtypes.h"
 #include "project/isaveprojectscenario.h"
 
-#include "audio/iaudiodrivercontroller.h"
+#include "audio/main/istartaudiocontroller.h"
 
 namespace mu::app::eigindcontrol {
 //! The methods of the control channel. Each call answers once, through `done`, which may
@@ -79,6 +80,11 @@ private:
     void projectSave(const QJsonObject& params, const Done& done);
     void saveProjectSilently(const QString& path, bool overwrite, const Done& done);
     void projectExport(const QJsonObject& params, const Done& done);
+    void writeExport(const QString& path, const Done& done);
+    bool audioEngineReady();
+    void waitForAudioEngine(const std::function<void()>& onReady, const Done& done);
+    void pollAudioEngine();
+    void finishAudioWait();
     void windowScreenshot(const QJsonObject& params, const Done& done);
     void appQuit(const QJsonObject& params, const Done& done);
 
@@ -97,13 +103,22 @@ private:
     void projectOpenProgress();
     void finishProjectOpen(const Outcome& outcome);
 
+    //! The audio export waiting for the audio engine to start (see projectExport)
+    struct PendingAudioWait {
+        QElapsedTimer clock;               //!< since the wait started
+        std::function<void()> onReady;     //!< continues the export when the engine is ready
+        Done done;                         //!< answers the error when the engine does not start in time
+    };
+
     std::optional<PendingOpen> m_pendingOpen;
     QTimer m_openTimeout;
+    std::optional<PendingAudioWait> m_pendingAudioWait;
+    QTimer m_audioWaitTimer;
 
     muse::GlobalInject<muse::rcommand::ICommandsRegister> commandsRegister;
     muse::GlobalInject<project::IProjectConfiguration> projectConfiguration;
     muse::GlobalInject<project::INotationWritersRegister> writersRegister;
-    muse::GlobalInject<muse::audio::IAudioDriverController> audioDriverController;
+    muse::GlobalInject<muse::audio::IStartAudioController> startAudioController;
     muse::ContextInject<muse::rcommand::ICommandDispatcher> commandDispatcher = { this };
     muse::ContextInject<muse::ui::IMainWindow> mainWindow = { this };
     muse::ContextInject<project::IProjectSession> projectSession = { this };
