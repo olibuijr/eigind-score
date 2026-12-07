@@ -36,6 +36,7 @@
 #include "async/async.h"
 #include "async/notifylist.h"
 #include "engraving/types/constants.h"
+#include "global/io/fileinfo.h"
 #include "notation/imasternotation.h"
 #include "notation/inotation.h"
 #include "notation/inotationparts.h"
@@ -70,12 +71,17 @@ ControlMethods::Outcome errorOutcome(const QString& error)
     return o;
 }
 
-ControlMethods::Outcome retOutcome(const muse::Ret& ret, const QJsonValue& result = QJsonValue::Null)
+//! NOTE A Ret without a text (the export scenario answers NotSupported like that) still gets an error text.
+ControlMethods::Outcome retOutcome(const muse::Ret& ret, const QJsonValue& result, const QString& what)
 {
     if (ret) {
         return okOutcome(result);
     }
-    return errorOutcome(QString::fromStdString(ret.text()));
+    const std::string text = ret.text();
+    if (!text.empty()) {
+        return errorOutcome(QString::fromStdString(text));
+    }
+    return errorOutcome(QString("%1 failed (code %2)").arg(what).arg(ret.code()));
 }
 
 muse::Val toVal(const QJsonValue& value)
@@ -217,7 +223,7 @@ void ControlMethods::actionDispatch(const QJsonObject& params, const Done& done)
         if (response.ret) {
             done(okOutcome(QJsonObject { { "action", action } }));
         } else {
-            done(errorOutcome(QString::fromStdString(response.ret.text())));
+            done(retOutcome(response.ret, QJsonValue::Null, "action"));
         }
     });
 }
@@ -390,7 +396,7 @@ void ControlMethods::projectSave(const QJsonObject& params, const Done& done)
                                               ? saveProjectScenario()->saveProject(project::SaveMode::Save)
                                               : saveProjectScenario()->saveProject(muse::io::path_t(path));
     promise.onResolve(this, [done, path](const muse::Ret& ret) {
-        done(retOutcome(ret, QJsonObject { { "path", path } }));
+        done(retOutcome(ret, QJsonObject { { "path", path } }, "save"));
     });
 }
 
@@ -412,11 +418,31 @@ void ControlMethods::projectExport(const QJsonObject& params, const Done& done)
         return;
     }
 
-    //! NOTE The writer is chosen by the extension, as in the Export dialog; no dialog is shown
+    //! NOTE The writer is chosen by the extension, as in the Export dialog; no dialog is shown.
+    //! The scenario asserts that the writer supports the unit type it is given. The default (one file
+    //! for the score) is used when the writer supports it; image writers only write one file per page,
+    //! so for them the writer's first unit type is used.
+    const std::string suffix = muse::io::suffix(muse::io::path_t(path));
+    project::INotationWriterPtr writer = writersRegister()->writer(suffix);
+    if (!writer) {
+        done(errorOutcome("no exporter for the ." + QString::fromStdString(suffix) + " format"));
+        return;
+    }
+
+    project::INotationWriter::UnitType unitType = project::INotationWriter::UnitType::PER_PART;
+    if (!writer->supportsUnitType(unitType)) {
+        const std::vector<project::INotationWriter::UnitType> supported = writer->supportedUnitTypes();
+        if (supported.empty()) {
+            done(errorOutcome("the ." + QString::fromStdString(suffix) + " format cannot be exported"));
+            return;
+        }
+        unitType = supported.front();
+    }
+
     notation::INotationPtrList notations { master->notation() };
-    muse::async::Promise<muse::Ret> promise = exportProjectScenario()->exportScores(notations, muse::io::path_t(path));
+    muse::async::Promise<muse::Ret> promise = exportProjectScenario()->exportScores(notations, muse::io::path_t(path), unitType);
     promise.onResolve(this, [done, path](const muse::Ret& ret) {
-        done(retOutcome(ret, QJsonObject { { "path", path } }));
+        done(retOutcome(ret, QJsonObject { { "path", path } }, "export"));
     });
 }
 

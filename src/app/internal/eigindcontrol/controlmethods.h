@@ -40,6 +40,7 @@
 #include "ui/imainwindow.h"
 
 #include "project/iexportprojectscenario.h"
+#include "project/inotationwritersregister.h"
 #include "project/iopenprojectscenario.h"
 #include "project/iprojectconfiguration.h"
 #include "project/iprojectsession.h"
@@ -98,6 +99,7 @@ private:
 
     muse::GlobalInject<muse::rcommand::ICommandsRegister> commandsRegister;
     muse::GlobalInject<project::IProjectConfiguration> projectConfiguration;
+    muse::GlobalInject<project::INotationWritersRegister> writersRegister;
     muse::ContextInject<muse::rcommand::ICommandDispatcher> commandDispatcher = { this };
     muse::ContextInject<muse::ui::IMainWindow> mainWindow = { this };
     muse::ContextInject<project::IProjectSession> projectSession = { this };
