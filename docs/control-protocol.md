@@ -67,7 +67,7 @@ closed. The comparison takes the same time whatever the tokens contain.
 | `project.save` | `{"path"?: "/abs/file.mscz", "overwrite"?: bool}` | `{"path": …}`; saves in place, or to `path` when given. An existing file at `path` is an error unless `overwrite` is true, which removes it first |
 | `project.export` | `{"path": "/abs/out.pdf"}` | `{"path": …, "files": [...]}`; the file type is taken from the extension (pdf, png, svg, musicxml, mid, mp3, …). Image formats write one file per page, see below. `files` lists the files written |
 | `window.screenshot` | `{"path"?: "/abs/shot.png"}` | `{"path": …}`, or `{"png_base64": "…"}` when no path is given |
-| `app.quit` | – | `{"quitting": true}`; the app quits on the next event-loop turn, as File > Quit does |
+| `app.quit` | `{"save"?: bool}` | `{"quitting": true}`; the app quits on the next event-loop turn. With `save: true` the project is saved first, as `project.save` does (an error, and the app stays open, if it fails). Without it, unsaved changes are discarded and no question is asked |
 
 Arguments of `action.dispatch` are passed to the command as they are: JSON strings, numbers
 and booleans. A bare action name such as `project/save` is taken as `command://project/save`.
@@ -96,6 +96,10 @@ the project has problems that block a save (`canSave`), a project that was never
 saved without a path, or `path` is an existing file and `overwrite` is not true. With `overwrite: true`, the existing file is
 removed before the save. A save that fails after that (a write error) still shows upstream's warning dialog, which this
 channel does not answer; the folder check covers the common case of a folder that cannot be written.
+
+`app.quit` never waits on the unsaved-changes question. Without `save: true` it marks the project as saved, so the changes are
+lost; with it, the project is saved first. The window's close button still asks that question, since it is not the control
+channel's quit.
 
 Dialogs that a `project.open` can still show, because upstream has no silent answer for them: a file saved by a newer version, a file that is too old or corrupted (these ask whether to open anyway, so the call waits and then times out after 60 s), and a file that cannot be read (an error dialog; the call answers with an error). The dialog stays on screen until a person closes it. The MuseSounds or MuseSampler update notice can also appear after an open; this was not checked.
 

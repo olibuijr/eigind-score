@@ -75,9 +75,10 @@ private:
     QJsonObject projectInfoObject() const;
     void projectInfo(const Done& done) const;
     void projectSave(const QJsonObject& params, const Done& done);
+    void saveProjectSilently(const QString& path, bool overwrite, const Done& done);
     void projectExport(const QJsonObject& params, const Done& done);
     void windowScreenshot(const QJsonObject& params, const Done& done);
-    void appQuit(const Done& done);
+    void appQuit(const QJsonObject& params, const Done& done);
 
     using MigrationSnapshot = std::map<project::MigrationType, project::MigrationOptions>;
 

@@ -211,7 +211,7 @@ void ControlMethods::call(const QString& method, const QJsonObject& params, cons
         }
         done(okOutcome(names));
     } else if (method == "app.quit") {
-        appQuit(done);
+        appQuit(params, done);
     } else if (method == "action.list") {
         actionList(done);
     } else if (method == "action.dispatch") {
@@ -451,17 +451,20 @@ void ControlMethods::projectSave(const QJsonObject& params, const Done& done)
         done(errorOutcome("path must be an absolute path"));
         return;
     }
-    const bool overwrite = params.value("overwrite").toBool(false);
+    saveProjectSilently(path, params.value("overwrite").toBool(false), done);
+}
 
+//! NOTE Same scenario as the File > Save and Save As menus, without the dialogs. Each case that would ask a
+//! person (a project with problems, a project without a file, a cloud project saved in place, an existing
+//! file) is answered here as an error instead.
+void ControlMethods::saveProjectSilently(const QString& path, bool overwrite, const Done& done)
+{
     project::INotationProjectPtr project = projectSession()->project();
     if (!project) {
         done(errorOutcome("no project is open"));
         return;
     }
 
-    //! NOTE Same scenario as the File > Save and Save As menus, without the dialogs. Each case that
-    //! would ask a person (a project with problems, a project without a file, a cloud project saved in
-    //! place, an existing file) is answered here as an error instead.
     const muse::Ret canSave = project->canSave();
     if (!canSave) {
         done(retOutcome(canSave, QJsonValue::Null, "save"));
@@ -608,13 +611,39 @@ void ControlMethods::windowScreenshot(const QJsonObject& params, const Done& don
     done(okOutcome(QJsonObject { { "png_base64", QString::fromLatin1(png.toBase64()) } }));
 }
 
-void ControlMethods::appQuit(const Done& done)
+void ControlMethods::appQuit(const QJsonObject& params, const Done& done)
 {
-    done(okOutcome(QJsonObject { { "quitting", true } }));
+    //! NOTE The File > Quit flow asks about unsaved changes in a dialog, which a control call must not wait for.
+    //! With save, the project is saved as project.save does, and a failed save keeps the app open. Without it,
+    //! the changes are discarded: the project is marked as saved, so the quit asks nothing.
+    const bool save = params.value("save").toBool(false);
 
-    //! NOTE The reply is written first; the quit runs on the next event loop turn, as the
-    //! File > Quit menu does (it may still ask about unsaved changes).
-    QTimer::singleShot(50, [this]() {
-        commandDispatcher()->dispatch(appshell::APP_QUIT_COMMAND, { { "all_instances", muse::Val(false) } });
+    auto quitNow = [this, done]() {
+        //! NOTE The reply is written first; the quit runs on the next event loop turn, as the
+        //! File > Quit menu does.
+        done(okOutcome(QJsonObject { { "quitting", true } }));
+        QTimer::singleShot(50, [this]() {
+            commandDispatcher()->dispatch(appshell::APP_QUIT_COMMAND, { { "all_instances", muse::Val(false) } });
+        });
+    };
+
+    project::INotationProjectPtr project = projectSession()->project();
+    if (!project) {
+        quitNow();
+        return;
+    }
+
+    if (!save) {
+        project->markAsSaved();
+        quitNow();
+        return;
+    }
+
+    saveProjectSilently(QString(), false, [quitNow, done](const Outcome& outcome) {
+        if (outcome.ok) {
+            quitNow();
+        } else {
+            done(outcome);
+        }
     });
 }
