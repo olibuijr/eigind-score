@@ -1,6 +1,7 @@
 #include "guiapp.h"
 
 #include <QCoreApplication>
+#include <QTimer>
 
 #include "modularity/ioc.h"
 #include "appshell/internal/istartupscenario.h"
@@ -159,10 +160,19 @@ void MuseScoreGuiApp::doStartupScenario(const muse::modularity::ContextPtr& ctxI
         }
 #endif
 
-        //! NOTE The control channel (--control) starts once the startup scenario has run
-        startup.onResolve(this, [this, ctxId, options](const muse::Ret&) {
-            m_controlServer = eigindcontrol::ControlServer::create(ctxId, options->control.port, options->control.tokenFile);
+        //! NOTE The control channel (--control) starts once the startup scenario has run, or 5 s
+        //! after launch at the latest. A first-run dialog keeps the startup scenario unresolved until
+        //! someone answers it, and the Launcher must still reach the app, so control must not wait on it.
+        //! Both paths run on the main thread; the server is created only once.
+        const auto startControl = [this, ctxId, options]() {
+            if (!m_controlServer) {
+                m_controlServer = eigindcontrol::ControlServer::create(ctxId, options->control.port, options->control.tokenFile);
+            }
+        };
+        startup.onResolve(this, [startControl](const muse::Ret&) {
+            startControl();
         });
+        QTimer::singleShot(5000, this, startControl);
     }, Qt::QueuedConnection);
 }
 
