@@ -85,6 +85,8 @@ example, `/home/me/out.png` of a three-page score is written as `/home/me/out-1.
 `/home/me/out-3.png`. The reply's `path` is the path given; `files` lists the files that exist after the export, which
 are the page files (or the one path).
 
+Audio formats (`mp3`, `wav`, `ogg`, `flac`) need an open audio output: when none could be opened (for example in a container with no sound device), the call answers the error `audio export needs a working audio output device (none could be opened)` without exporting, since upstream's audio export would otherwise wait for the audio engine forever. The check is `IAudioDriverController::isOpened()`.
+
 The channel never waits on a dialog for an export. Before exporting, it works out the files the export will write and:
 
 - answers an error if a file's folder is missing or not writable (`cannot write to <dir>`), since a failed write would ask to retry;
