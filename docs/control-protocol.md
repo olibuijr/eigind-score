@@ -8,8 +8,11 @@ methods below.
 eigind-score --control 7981 [--control-token-file /path/to/token] [file.mscz]
 ```
 
-The app listens on `127.0.0.1:<port>` only. Each connection carries **newline-delimited JSON**:
-one request object per line, one reply line per request, in order.
+The app listens on `127.0.0.1:<port>` only. It starts listening once startup has finished, or at
+most about 5 seconds after launch, even if a first-run dialog is still open.
+
+Each connection carries **newline-delimited JSON**: one request object per line, one reply line per
+request, in order.
 
 ```text
 request:  {"id": 1, "method": "project.info", "params": {...}, "token": "…"}
@@ -119,5 +122,6 @@ It exits with 0 when the reply is ok, 1 when it is not, and 2 on usage errors.
 ## Code
 
 The channel is in `src/app/internal/eigindcontrol/`: `controlserver.cpp` (socket, token,
-limits) and `controlmethods.cpp` (methods). It is started from `MuseScoreGuiApp` after the
-startup scenario has run, and lives as long as the application.
+limits) and `controlmethods.cpp` (methods). It is started from `MuseScoreGuiApp` once the
+startup scenario has run, or about 5 seconds after launch at most, whichever comes first, and
+lives as long as the application.
