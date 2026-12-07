@@ -33,6 +33,7 @@
 #include <QUrl>
 
 #include "appshell/appshellcommands.h"
+#include "async/notifylist.h"
 #include "notation/imasternotation.h"
 #include "notation/inotation.h"
 #include "notation/inotationparts.h"
@@ -44,7 +45,7 @@
 #ifdef EIGIND_SCORE_VERSION
 #define EIGIND_CONTROL_APP_VERSION EIGIND_SCORE_VERSION
 #else
-#define EIGIND_CONTROL_APP_VERSION MUSE_APP_VERSION
+#define EIGIND_CONTROL_APP_VERSION "unknown"
 #endif
 
 using namespace mu::app::eigindcontrol;
@@ -290,7 +291,7 @@ void ControlMethods::projectExport(const QJsonObject& params, const Done& done)
     }
 
     //! NOTE The writer is chosen by the extension, as in the Export dialog; no dialog is shown
-    notation::INotationPtrList notations { master };
+    notation::INotationPtrList notations { master->notation() };
     muse::async::Promise<muse::Ret> promise = exportProjectScenario()->exportScores(notations, muse::io::path_t(path));
     promise.onResolve(this, [done, path](const muse::Ret& ret) {
         done(retOutcome(ret, QJsonObject { { "path", path } }));

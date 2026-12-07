@@ -33,6 +33,7 @@
 #include <QJsonObject>
 #include <QJsonParseError>
 #include <QJsonValue>
+#include <QObject>
 #include <QPointer>
 #include <QRandomGenerator>
 #include <QTcpSocket>
@@ -309,7 +310,7 @@ bool ControlServer::start(int port, const std::optional<muse::io::path_t>& token
         return false;
     }
 
-    connect(&m_server, &QTcpServer::newConnection, [this]() { onNewConnection(); });
+    QObject::connect(&m_server, &QTcpServer::newConnection, &m_server, [this]() { onNewConnection(); });
 
     // Bind first: a second launch on a taken port must not replace the running app's token file.
     if (!m_server.listen(QHostAddress::LocalHost, static_cast<quint16>(port))) {
