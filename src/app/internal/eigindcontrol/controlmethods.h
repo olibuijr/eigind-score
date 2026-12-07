@@ -22,11 +22,14 @@
 #define MU_APP_EIGINDCONTROL_CONTROLMETHODS_H
 
 #include <functional>
+#include <map>
+#include <optional>
 
 #include <QJsonObject>
 #include <QJsonValue>
 #include <QString>
 #include <QStringList>
+#include <QTimer>
 
 #include "async/asyncable.h"
 #include "modularity/ioc.h"
@@ -38,7 +41,9 @@
 
 #include "project/iexportprojectscenario.h"
 #include "project/iopenprojectscenario.h"
+#include "project/iprojectconfiguration.h"
 #include "project/iprojectsession.h"
+#include "project/types/migrationtypes.h"
 #include "project/isaveprojectscenario.h"
 
 namespace mu::app::eigindcontrol {
@@ -66,13 +71,33 @@ private:
     void actionList(const Done& done) const;
     void actionDispatch(const QJsonObject& params, const Done& done);
     void projectOpen(const QJsonObject& params, const Done& done);
+    QJsonObject projectInfoObject() const;
     void projectInfo(const Done& done) const;
     void projectSave(const QJsonObject& params, const Done& done);
     void projectExport(const QJsonObject& params, const Done& done);
     void windowScreenshot(const QJsonObject& params, const Done& done);
     void appQuit(const Done& done);
 
+    using MigrationSnapshot = std::map<project::MigrationType, project::MigrationOptions>;
+
+    //! The options in force before a control open, and the open's state until it answers
+    struct PendingOpen {
+        QString path;                      //!< the absolute path being opened
+        Done done;
+        MigrationSnapshot savedMigration;  //!< restored when the open ends
+        bool busySeen = false;             //!< the open flow has started (opening is busy)
+    };
+
+    MigrationSnapshot silenceMigrationDialogs();
+    void restoreMigrationOptions(const MigrationSnapshot& saved);
+    void projectOpenProgress();
+    void finishProjectOpen(const Outcome& outcome);
+
+    std::optional<PendingOpen> m_pendingOpen;
+    QTimer m_openTimeout;
+
     muse::GlobalInject<muse::rcommand::ICommandsRegister> commandsRegister;
+    muse::GlobalInject<project::IProjectConfiguration> projectConfiguration;
     muse::ContextInject<muse::rcommand::ICommandDispatcher> commandDispatcher = { this };
     muse::ContextInject<muse::ui::IMainWindow> mainWindow = { this };
     muse::ContextInject<project::IProjectSession> projectSession = { this };

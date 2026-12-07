@@ -60,9 +60,9 @@ closed. The comparison takes the same time whatever the tokens contain.
 | --- | --- | --- |
 | `app.ping` | – | `{"app": "eigind-score", "version": "<app version>", "pid": N}` |
 | `app.methods` | – | list of the method names above |
-| `action.list` | – | list of `{"code", "title", "description"}` for every registered command (`code` is a `command://…` URI) |
-| `action.dispatch` | `{"action": "<code>", "args"?: {…}}` | `{"action": "<code>"}`; error if the code is not registered |
-| `project.open` | `{"path": "/abs/file.mscz"}` | `{"path": …}`; opens with the same command as File > Open |
+| `action.list` | – | list of `{"code", "title", "description"}` for every registered command (`code` is a `command://<module>/<path>` URI, e.g. `command://app/fullscreen`, `command://notation/view/zoom-in`) |
+| `action.dispatch` | `{"action": "<code>", "args"?: {…}}` | `{"action": "<code>"}`; error `unknown action` if the code is not in `action.list` (the code must match it exactly) |
+| `project.open` | `{"path": "/abs/file.mscz"}` | `{"open": true, "path", "title", "modified", "parts"}` (as `project.info`), sent when the project is open; error if it could not be opened, or after 60 s |
 | `project.info` | – | `{"open": false}`, or `{"open": true, "path", "title", "modified", "parts"}` |
 | `project.save` | `{"path"?: "/abs/file.mscz"}` | `{"path": …}`; saves in place, or to `path` when given |
 | `project.export` | `{"path": "/abs/out.pdf"}` | `{"path": …}`; the file type is taken from the extension (pdf, png, svg, musicxml, mid, mp3, …) |
@@ -72,8 +72,12 @@ closed. The comparison takes the same time whatever the tokens contain.
 Arguments of `action.dispatch` are passed to the command as they are: JSON strings, numbers
 and booleans. A bare action name such as `project/save` is taken as `command://project/save`.
 
-Dialogs are not shown. A save or export that would need a dialog (a new project without a
+`project.open` answers only when the project is really open (or has failed), so `project.info` is right after it. The old-file migration question is answered for that open with the dialog's default answers (migrate; Leland and Edwin on for files before 3.6, off for 3.6 files; percussion remapped), without being stored. The options saved in the settings are restored when the open ends. `project.open` refuses to run while another project is open in the window, because upstream would open a second window that the channel cannot follow, and it refuses files that do not exist.
+
+Dialogs are not shown by design. A save or export that would need a dialog (a new project without a
 file name, for example) fails with the error from the scenario instead of waiting.
+
+Dialogs that a `project.open` can still show, because upstream has no silent answer for them: a file saved by a newer version, a file that is too old or corrupted (these ask whether to open anyway, so the call waits and then times out after 60 s), and a file that cannot be read (an error dialog; the call answers with an error). The dialog stays on screen until a person closes it. The MuseSounds or MuseSampler update notice can also appear after an open; this was not checked.
 
 ## Example
 

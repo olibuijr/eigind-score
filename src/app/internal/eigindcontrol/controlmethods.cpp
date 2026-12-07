@@ -33,12 +33,15 @@
 #include <QUrl>
 
 #include "appshell/appshellcommands.h"
+#include "async/async.h"
 #include "async/notifylist.h"
+#include "engraving/types/constants.h"
 #include "notation/imasternotation.h"
 #include "notation/inotation.h"
 #include "notation/inotationparts.h"
 #include "project/inotationproject.h"
 #include "project/projectcommands.h"
+#include "project/types/migrationtypes.h"
 
 #include "log.h"
 
@@ -94,6 +97,8 @@ bool isAbsolutePath(const QString& path)
     return QFileInfo(path).isAbsolute();
 }
 
+constexpr int kProjectOpenTimeoutMs = 60 * 1000;
+
 const QStringList& allMethods()
 {
     static const QStringList methods {
@@ -115,6 +120,11 @@ const QStringList& allMethods()
 ControlMethods::ControlMethods(const muse::modularity::ContextPtr& ctx)
     : muse::Contextable(ctx)
 {
+    m_openTimeout.setSingleShot(true);
+    m_openTimeout.setInterval(kProjectOpenTimeoutMs);
+    QObject::connect(&m_openTimeout, &QTimer::timeout, [this]() {
+        finishProjectOpen(errorOutcome("timed out after 60 s waiting for the project to open"));
+    });
 }
 
 QStringList ControlMethods::methodNames()
@@ -192,7 +202,7 @@ void ControlMethods::actionDispatch(const QJsonObject& params, const Done& done)
         return QString::fromStdString(info.command.toString()) == code;
     });
     if (!known) {
-        done(errorOutcome("unknown action: " + action));
+        done(errorOutcome("unknown action: " + action + " (use a code from action.list)"));
         return;
     }
 
@@ -220,25 +230,132 @@ void ControlMethods::projectOpen(const QJsonObject& params, const Done& done)
         return;
     }
 
-    //! NOTE The same command the File > Open menu and the launcher's file arguments use
-    auto promise = commandDispatcher()->dispatch(project::PROJECT_OPEN_COMMAND,
-                                                 { { "url", muse::Val(QUrl::fromLocalFile(path).toString()) } });
-    promise.onResolve(this, [done, path](const muse::rcommand::Response& response) {
-        done(retOutcome(response.ret, QJsonObject { { "path", path } }));
-    });
-}
-
-void ControlMethods::projectInfo(const Done& done) const
-{
-    project::INotationProjectPtr project = projectSession()->project();
-    if (!project) {
-        QJsonObject result;
-        result.insert("open", false);
-        done(okOutcome(result));
+    const QString target = QFileInfo(path).absoluteFilePath();
+    if (!QFileInfo(target).isFile()) {
+        done(errorOutcome("no such file: " + path));
         return;
     }
 
+    if (m_pendingOpen) {
+        done(errorOutcome("another project.open is still running"));
+        return;
+    }
+
+    //! NOTE With a project already open here, upstream opens the file in a new window, which this
+    //! channel cannot follow; so the request is answered as it is, without opening anything.
+    if (project::INotationProjectPtr current = projectSession()->project()) {
+        if (QFileInfo(current->path().toQString()).absoluteFilePath() == target) {
+            done(okOutcome(projectInfoObject()));
+        } else {
+            done(errorOutcome("another project is open in this window; project.open does not open a second window"));
+        }
+        return;
+    }
+
+    PendingOpen pending;
+    pending.path = target;
+    pending.done = done;
+    //! NOTE Upstream asks about the migration of old files in a modal dialog. A control call must not
+    //! wait for a person: the answer the dialog gives by default is set for this session only.
+    pending.savedMigration = silenceMigrationDialogs();
+    m_pendingOpen = std::move(pending);
+
+    auto progress = [this]() {
+        muse::async::Async::call(this, [this]() { projectOpenProgress(); });
+    };
+    projectSession()->projectChanged().onNotify(this, progress);
+    openProjectScenario()->busyChanged().onNotify(this, progress);
+    m_openTimeout.start();
+
+    //! NOTE The command answers at once (its flow runs in the background), so the reply waits for the
+    //! project itself, in projectOpenProgress(). A failure to start the command ends the call here.
+    auto promise = commandDispatcher()->dispatch(project::PROJECT_OPEN_COMMAND,
+                                                 { { "url", muse::Val(QUrl::fromLocalFile(target).toString()) } });
+    promise.onResolve(this, [this](const muse::rcommand::Response& response) {
+        if (!response.ret) {
+            finishProjectOpen(errorOutcome(QString::fromStdString(response.ret.text())));
+        } else {
+            projectOpenProgress();
+        }
+    });
+}
+
+void ControlMethods::projectOpenProgress()
+{
+    if (!m_pendingOpen) {
+        return;
+    }
+
+    const bool busy = openProjectScenario()->isBusy(project::BusyStatus::Opening);
+    if (busy) {
+        m_pendingOpen->busySeen = true;
+    }
+
+    project::INotationProjectPtr current = projectSession()->project();
+    if (current && QFileInfo(current->path().toQString()).absoluteFilePath() == m_pendingOpen->path) {
+        finishProjectOpen(okOutcome(projectInfoObject()));
+    } else if (m_pendingOpen->busySeen && !busy) {
+        //! NOTE The flow has ended without a project; its reason is in the log
+        finishProjectOpen(errorOutcome("the project could not be opened (see the log for the reason)"));
+    }
+}
+
+void ControlMethods::finishProjectOpen(const Outcome& outcome)
+{
+    if (!m_pendingOpen) {
+        return;
+    }
+
+    PendingOpen pending = std::move(*m_pendingOpen);
+    m_pendingOpen.reset();
+    m_openTimeout.stop();
+    projectSession()->projectChanged().disconnect(this);
+    openProjectScenario()->busyChanged().disconnect(this);
+    restoreMigrationOptions(pending.savedMigration);
+
+    pending.done(outcome);
+}
+
+ControlMethods::MigrationSnapshot ControlMethods::silenceMigrationDialogs()
+{
+    MigrationSnapshot saved;
+    for (project::MigrationType type : project::allMigrationTypes()) {
+        saved[type] = projectConfiguration()->migrationOptions(type);
+    }
+
+    for (project::MigrationType type : project::allMigrationTypes()) {
+        //! NOTE These are the answers of the dialog when OK is pressed without changing anything: migrate,
+        //! and every option on, except Leland and Edwin for 3.6 files (the dialog turns those two off there).
+        project::MigrationOptions opt;
+        opt.appVersion = mu::engraving::Constants::MSC_VERSION;
+        opt.isApplyMigration = true;
+        opt.isAskAgain = false;
+        opt.isApplyLeland = type == project::MigrationType::Pre_3_6;
+        opt.isApplyEdwin = type == project::MigrationType::Pre_3_6;
+        opt.isRemapPercussion = true;
+        //! NOTE persistent = false: the settings file keeps what the person chose
+        projectConfiguration()->setMigrationOptions(type, opt, false);
+    }
+
+    return saved;
+}
+
+void ControlMethods::restoreMigrationOptions(const MigrationSnapshot& saved)
+{
+    for (const auto& [type, opt] : saved) {
+        projectConfiguration()->setMigrationOptions(type, opt, false);
+    }
+}
+
+QJsonObject ControlMethods::projectInfoObject() const
+{
     QJsonObject result;
+    project::INotationProjectPtr project = projectSession()->project();
+    if (!project) {
+        result.insert("open", false);
+        return result;
+    }
+
     result.insert("open", true);
     result.insert("path", project->path().toQString());
     result.insert("title", project->displayName());
@@ -251,7 +368,12 @@ void ControlMethods::projectInfo(const Done& done) const
         }
     }
     result.insert("parts", parts);
-    done(okOutcome(result));
+    return result;
+}
+
+void ControlMethods::projectInfo(const Done& done) const
+{
+    done(okOutcome(projectInfoObject()));
 }
 
 void ControlMethods::projectSave(const QJsonObject& params, const Done& done)
