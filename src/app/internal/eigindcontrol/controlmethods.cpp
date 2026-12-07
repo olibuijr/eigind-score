@@ -25,6 +25,7 @@
 #include <QBuffer>
 #include <QByteArray>
 #include <QImage>
+#include <QElapsedTimer>
 #include <QJsonArray>
 #include <QCoreApplication>
 #include <QCollator>
@@ -53,6 +54,7 @@
 #include "project/inotationproject.h"
 #include "project/projectcommands.h"
 #include "project/types/migrationtypes.h"
+#include "playback/iplaybackcontroller.h"
 
 #include "log.h"
 
@@ -114,6 +116,11 @@ bool isAbsolutePath(const QString& path)
 }
 
 constexpr int kProjectOpenTimeoutMs = 60 * 1000;
+
+//! NOTE The audio export polls the audio engine this often, for at most kAudioWaitTimeoutMs.
+constexpr int kAudioPollIntervalMs = 200;
+constexpr int kAudioWaitTimeoutMs = 15 * 1000;
+const char* const kNoAudioEngineError = "audio export needs a working audio output device (the audio engine did not start)";
 
 //! NOTE The suffixes of the audio writers (registered by the audio export module, see importexport/audioexport).
 bool isAudioSuffix(const std::string& suffix)
@@ -244,6 +251,10 @@ ControlMethods::ControlMethods(const muse::modularity::ContextPtr& ctx)
 {
     m_openTimeout.setSingleShot(true);
     m_openTimeout.setInterval(kProjectOpenTimeoutMs);
+    m_audioWaitTimer.setInterval(kAudioPollIntervalMs);
+    QObject::connect(&m_audioWaitTimer, &QTimer::timeout, [this]() {
+        pollAudioEngine();
+    });
     QObject::connect(&m_openTimeout, &QTimer::timeout, [this]() {
         finishProjectOpen(errorOutcome("timed out after 60 s waiting for the project to open"));
     });
@@ -550,6 +561,62 @@ void ControlMethods::saveProjectSilently(const QString& path, bool overwrite, co
     });
 }
 
+//! NOTE Audio export waits for the audio engine: IStartAudioController::isAudioStarted() and then the score's
+//! IPlaybackController::isPlaybackInited(), the two conditions AbstractAudioWriter waits for. The playback controller
+//! lives in the context of the score (as the writer's does), so it is looked up there.
+bool ControlMethods::audioEngineReady()
+{
+    if (!startAudioController()->isAudioStarted()) {
+        return false;
+    }
+    notation::IMasterNotationPtr master = projectSession()->masterNotation();
+    if (!master || !master->notation()) {
+        return false;
+    }
+    muse::ContextInject<playback::IPlaybackController> playbackController = { master->notation()->iocContext() };
+    return playbackController()->isPlaybackInited();
+}
+
+//! NOTE Polls the audio engine every kAudioPollIntervalMs (on the main thread, through m_audioWaitTimer) and
+//! continues with onReady once it is ready, or answers done with the error after kAudioWaitTimeoutMs.
+void ControlMethods::waitForAudioEngine(const std::function<void()>& onReady, const Done& done)
+{
+    PendingAudioWait wait;
+    wait.clock.start();
+    wait.onReady = onReady;
+    wait.done = done;
+    m_pendingAudioWait = wait;
+    m_audioWaitTimer.start();
+}
+
+void ControlMethods::pollAudioEngine()
+{
+    if (!m_pendingAudioWait) {
+        m_audioWaitTimer.stop();
+        return;
+    }
+
+    if (audioEngineReady()) {
+        const std::function<void()> onReady = m_pendingAudioWait->onReady;
+        finishAudioWait();
+        onReady();
+        return;
+    }
+
+    if (m_pendingAudioWait->clock.hasExpired(kAudioWaitTimeoutMs)) {
+        const Done done = m_pendingAudioWait->done;
+        finishAudioWait();
+        done(errorOutcome(kNoAudioEngineError));
+    }
+}
+
+//! NOTE Clears the wait, whichever way it ends, so that no timer or callback is left behind.
+void ControlMethods::finishAudioWait()
+{
+    m_audioWaitTimer.stop();
+    m_pendingAudioWait.reset();
+}
+
 void ControlMethods::projectExport(const QJsonObject& params, const Done& done)
 {
     const QString path = params.value("path").toString();
@@ -568,6 +635,31 @@ void ControlMethods::projectExport(const QJsonObject& params, const Done& done)
         return;
     }
 
+    const std::string suffix = muse::io::suffix(muse::io::path_t(path));
+
+    //! NOTE Audio formats wait for the audio engine before anything is written. The check comes before the file
+    //! checks below, so a refused or still waiting export touches no file.
+    if (isAudioSuffix(suffix) && !audioEngineReady()) {
+        if (m_pendingAudioWait) {
+            done(errorOutcome("another audio export is already waiting for the audio engine"));
+            return;
+        }
+        waitForAudioEngine([this, path, done]() { writeExport(path, done); }, done);
+        return;
+    }
+    writeExport(path, done);
+}
+
+//! Runs the export once the audio engine is ready (for audio formats) or straight away (for the others).
+void ControlMethods::writeExport(const QString& path, const Done& done)
+{
+    //! NOTE The score may have been closed while an audio export waited, so it is looked up again.
+    notation::IMasterNotationPtr master = projectSession()->masterNotation();
+    if (!master) {
+        done(errorOutcome("no score is open"));
+        return;
+    }
+
     //! NOTE The writer is chosen by the extension, as in the Export dialog; no dialog is shown.
     //! The scenario asserts that the writer supports the unit type it is given. The default (one file
     //! for the score) is used when the writer supports it; image writers only write one file per page,
@@ -576,14 +668,6 @@ void ControlMethods::projectExport(const QJsonObject& params, const Done& done)
     project::INotationWriterPtr writer = writersRegister()->writer(suffix);
     if (!writer) {
         done(errorOutcome("no exporter for the ." + QString::fromStdString(suffix) + " format"));
-        return;
-    }
-
-    //! NOTE The audio writers wait for the audio engine to start, and the engine only starts once an audio driver is open.
-    //! With no output device that never happens, so the export would never answer: refused here instead. The check
-    //! is made before any file is touched.
-    if (isAudioSuffix(suffix) && !audioDriverController()->isOpened()) {
-        done(errorOutcome("audio export needs a working audio output device (none could be opened)"));
         return;
     }
 
