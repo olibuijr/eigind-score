@@ -27,7 +27,10 @@
 #include <QImage>
 #include <QJsonArray>
 #include <QCoreApplication>
+#include <QCollator>
+#include <QDir>
 #include <QFileInfo>
+#include <QRegularExpression>
 #include <QGuiApplication>
 #include <QQuickWindow>
 #include <QTimer>
@@ -128,23 +131,63 @@ QString unwritableFolderError(const QString& file)
     return {};
 }
 
-//! The files a score export writes, named as ExportProjectScenario names them (makeExportFiles and
-//! completeExportPath). A score written as one file keeps the path given.
-QStringList expectedExportFiles(const QString& path, mu::project::INotationWriter::UnitType unitType,
-                                const mu::notation::INotationPtr& score)
+//! The existing <base>-<N>.<ext> files in the folder of path, N being one or more decimal digits, sorted by
+//! N. The page count is not used: MuseScore lays pages out lazily, so it is not known before the export.
+//! A folder with such a name is listed too, so that the caller reports it.
+QStringList pageFilesOf(const QString& path)
 {
-    if (unitType != mu::project::INotationWriter::UnitType::PER_PAGE || score->elements()->pages().size() == 1) {
-        return { path };
+    const QFileInfo target(path);
+    const QString base = target.completeBaseName();
+    const QString suffix = target.suffix();
+    const QRegularExpression pattern("^" + QRegularExpression::escape(base) + "-([0-9]+)\\."
+                                     + QRegularExpression::escape(suffix) + "$");
+    const QDir dir(target.absolutePath());
+
+    struct PageFile {
+        QString number;
+        QString file;
+    };
+    QList<PageFile> pages;
+    for (const QString& name : dir.entryList({ base + "-*." + suffix }, QDir::Files | QDir::Dirs)) {
+        const QRegularExpressionMatch match = pattern.match(name);
+        if (match.hasMatch()) {
+            pages << PageFile { match.captured(1), dir.filePath(name) };
+        }
     }
 
-    const muse::io::path_t target(path);
+    QCollator collator;
+    collator.setNumericMode(true);
+    std::sort(pages.begin(), pages.end(), [&collator](const PageFile& a, const PageFile& b) {
+        return collator.compare(a.number, b.number) < 0;
+    });
+
     QStringList files;
-    const size_t pageCount = score->elements()->msScore()->pages().size();
-    for (size_t page = 0; page < pageCount; ++page) {
-        muse::io::path_t result = muse::io::dirpath(target) + "/" + muse::io::completeBasename(target);
-        result += "-" + std::to_string(page + 1);
-        result += "." + muse::io::suffix(target);
-        files << result.toQString();
+    for (const PageFile& page : pages) {
+        files << page.file;
+    }
+    return files;
+}
+
+//! The files an export to path replaces: path itself and, for a per-page (image) export, its page files.
+QStringList exportTargets(const QString& path, bool perPage)
+{
+    QStringList files { path };
+    if (perPage) {
+        files << pageFilesOf(path);
+    }
+    return files;
+}
+
+//! The files an export to path has written: path when it exists (a one-page image, or a PDF and the like),
+//! then the page files when the export is per page.
+QStringList writtenExportFiles(const QString& path, bool perPage)
+{
+    QStringList files;
+    if (QFileInfo(path).exists()) {
+        files << path;
+    }
+    if (perPage) {
+        files << pageFilesOf(path);
     }
     return files;
 }
@@ -541,10 +584,11 @@ void ControlMethods::projectExport(const QJsonObject& params, const Done& done)
     }
 
     //! NOTE The files are checked and the existing ones removed before the export, so that upstream
-    //! asks nothing: it would ask to replace a page file that exists, and to retry a failed write.
-    const notation::INotationPtr score = master->notation();
-    const QStringList expected = expectedExportFiles(path, unitType, score);
-    for (const QString& file : expected) {
+    //! asks nothing: it would ask to replace a file that exists, and to retry a failed write. A per-page
+    //! export replaces every existing <base>-<N>.<ext> in the folder, whatever the page count.
+    const bool perPage = unitType == project::INotationWriter::UnitType::PER_PAGE;
+    const QStringList replaced = exportTargets(path, perPage);
+    for (const QString& file : replaced) {
         if (QFileInfo(file).isDir()) {
             done(errorOutcome("cannot write to " + file + ": it is a folder"));
             return;
@@ -555,22 +599,21 @@ void ControlMethods::projectExport(const QJsonObject& params, const Done& done)
             return;
         }
     }
-    for (const QString& file : expected) {
+    for (const QString& file : replaced) {
         if (QFileInfo(file).exists() && !QFile::remove(file)) {
             done(errorOutcome("cannot replace " + file));
             return;
         }
     }
 
+    const notation::INotationPtr score = master->notation();
     notation::INotationPtrList notations { score };
     muse::async::Promise<muse::Ret> promise = exportProjectScenario()->exportScores(notations, muse::io::path_t(path), unitType);
-    promise.onResolve(this, [done, path, expected](const muse::Ret& ret) {
+    promise.onResolve(this, [done, path, perPage](const muse::Ret& ret) {
         QJsonArray files;
         if (ret) {
-            for (const QString& file : expected) {
-                if (QFileInfo(file).exists()) {
-                    files.append(file);
-                }
+            for (const QString& file : writtenExportFiles(path, perPage)) {
+                files.append(file);
             }
         }
         done(retOutcome(ret, QJsonObject { { "path", path }, { "files", files } }, "export"));
