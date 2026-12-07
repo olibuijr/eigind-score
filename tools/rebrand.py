@@ -24,9 +24,9 @@ What it changes:
   descriptions (APP_WORD). "MuseScore.org" link text becomes the help address.
 - links: musescore.org and handbook.musescore.org pages, and the musescore/MuseScore issue tracker,
   become https://apps.olibuijr.com/score. The upstream repository becomes github.com/olibuijr/eigind-score.
-- online services: the update check, crash uploads and the musescore.com cloud are switched off as
-  defaults in SetupConfigure.cmake. Their modules have #ifdef guards and the WEB and VTEST
-  configurations already turn them off.
+- online services: the update check, crash uploads and the musescore.com account are switched off as
+  defaults in SetupConfigure.cmake (MUSE_MODULE_CLOUD_MUSESCORECOM). The cloud module itself stays on,
+  because the desktop QML uses its types (Muse/Cloud). The WEB and VTEST configurations turn it off.
 - upstream CI workflows (.github/workflows) are removed.
 
 What it keeps on purpose:
@@ -84,6 +84,25 @@ SETUP_APPIMAGE = "buildscripts/packaging/Linux+BSD/SetupAppImagePackaging.cmake"
 # Upstream's CI. A fork runs its own.
 CI_DIRS = (".github/workflows/",)
 
+# The online-services block in SetupConfigure.cmake. OLD_ONLINE_BLOCK is what earlier versions of this script wrote;
+# UPGRADES replaces it in place, so a tree that already has it ends with ONLINE_BLOCK (no duplicate, no warning).
+ONLINE_BLOCK = (
+    "# Eigind Score: no upstream online services by default (update check, crash uploads, the musescore.com account).\n"
+    "# The cloud module stays on: the desktop QML needs its types even without musescore.com.\n"
+    "set(MUSE_MODULE_UPDATE OFF)\n"
+    "set(MUSE_MODULE_DIAGNOSTICS_CRASHPAD_CLIENT OFF)\n"
+    "set(MUSE_MODULE_CLOUD_MUSESCORECOM OFF)\n"
+)
+OLD_ONLINE_BLOCK = (
+    "# Eigind Score: no upstream online services by default (update check, crash uploads, musescore.com cloud).\n"
+    "set(MUSE_MODULE_UPDATE OFF)\n"
+    "set(MUSE_MODULE_DIAGNOSTICS_CRASHPAD_CLIENT OFF)\n"
+    "set(MUSE_MODULE_CLOUD OFF)\n"
+)
+UPGRADES = [
+    ("SetupConfigure.cmake", OLD_ONLINE_BLOCK, ONLINE_BLOCK),
+]
+
 # Exact edits: (file, upstream text, our text). Each is applied to every occurrence in that file.
 PATCHES = [
     # Names and identifiers.
@@ -115,11 +134,7 @@ PATCHES = [
     ("SetupConfigure.cmake",
      "if (WIN_PORTABLE)\n    set(MUSE_MODULE_UPDATE OFF)\nendif()\n",
      "if (WIN_PORTABLE)\n    set(MUSE_MODULE_UPDATE OFF)\nendif()\n"
-     "\n"
-     "# Eigind Score: no upstream online services by default (update check, crash uploads, musescore.com cloud).\n"
-     "set(MUSE_MODULE_UPDATE OFF)\n"
-     "set(MUSE_MODULE_DIAGNOSTICS_CRASHPAD_CLIENT OFF)\n"
-     "set(MUSE_MODULE_CLOUD OFF)\n"),
+     "\n" + ONLINE_BLOCK),
     # Settings and data folders: our organisation, so an installed MuseScore never shares them.
     ("src/app/main.cpp",
      'QCoreApplication::setOrganizationName("MuseScore");',
@@ -272,6 +287,9 @@ def drop_man_alias(text):
 
 def apply_patches(key, text, warnings, seen):
     seen.add(key)
+    for path, old, new in UPGRADES:
+        if path == key and old in text:
+            text = text.replace(old, new)
     for path, old, new in PATCHES:
         if path != key or new in text:
             continue  # already applied (new text present): idempotent
