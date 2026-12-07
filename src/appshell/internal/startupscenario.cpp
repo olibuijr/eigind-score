@@ -269,6 +269,10 @@ void StartupScenario::showStartupDialogsIfNeed(StartupModeType modeType)
 
 bool StartupScenario::shouldShowWelcomeDialog(StartupModeType modeType) const
 {
+    // Eigind Score: MuseScore's welcome dialog promotes MuseSounds Pro, so it is never shown.
+    // The checks below are upstream's and stay so that upstream syncs apply cleanly.
+    return false;
+
     if (!configuration()->welcomeDialogShowOnStartup()) {
         return false;
     }

@@ -185,6 +185,16 @@ PATCHES = [
     (APPDATA,
      "MuseScore can upload scores directly to the score sharing site musescore.com. Program support is provided on musescore.org.",
      f"{HUMAN} is a fork of MuseScore Studio. Program support is provided on apps.olibuijr.com/score."),
+    # Welcome dialog and MuseSounds promotion: MuseScore product promotion, off in Eigind Score.
+    ("src/appshell/internal/appshellconfiguration.cpp",
+     "settings()->setDefaultValue(WELCOME_DIALOG_SHOW_ON_STARTUP_KEY, Val(true));",
+     "settings()->setDefaultValue(WELCOME_DIALOG_SHOW_ON_STARTUP_KEY, Val(false));"),
+    ("src/appshell/internal/startupscenario.cpp",
+     "bool StartupScenario::shouldShowWelcomeDialog(StartupModeType modeType) const\n{\n    if (!configuration()->welcomeDialogShowOnStartup()) {",
+     "bool StartupScenario::shouldShowWelcomeDialog(StartupModeType modeType) const\n{\n    // Eigind Score: MuseScore's welcome dialog promotes MuseSounds Pro, so it is never shown.\n    // The checks below are upstream's and stay so that upstream syncs apply cleanly.\n    return false;\n\n    if (!configuration()->welcomeDialogShowOnStartup()) {"),
+    ("src/musesounds/internal/musesoundsconfiguration.cpp",
+     "settings()->setDefaultValue(CHECK_FOR_MUSESOUNDS_UPDATE_KEY, Val(true));",
+     "settings()->setDefaultValue(CHECK_FOR_MUSESOUNDS_UPDATE_KEY, Val(false));"),
 ]
 
 # Dotted id and file names, for packaging and build files (applied after PATCHES).
