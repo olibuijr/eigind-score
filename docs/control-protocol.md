@@ -76,7 +76,8 @@ and booleans. A bare action name such as `project/save` is taken as `command://p
 
 `project.export` chooses the writer by the extension, as the Export dialog does, and writes the score as one file
 when the format allows it (PDF, MusicXML, MIDI, audio). Image formats (`png`, `svg`) write **one file per page**, named as
-upstream names them: `<dir>/<base>-<N>.<ext>`, with N counting from 1. A score of one page is written to the path given. For
+upstream names them: `<dir>/<base>-<N>.<ext>`, with N counting from 1. A multi-page image export first removes any existing `<dir>/<base>-<N>.<ext>` files in that
+folder (N one or more digits), whatever the score's page count. A score of one page is written to the path given. For
 example, `/home/me/out.png` of a three-page score is written as `/home/me/out-1.png`, `/home/me/out-2.png` and
 `/home/me/out-3.png`. The reply's `path` is the path given; `files` lists the files that exist after the export, which
 are the page files (or the one path).
@@ -84,8 +85,8 @@ are the page files (or the one path).
 The channel never waits on a dialog for an export. Before exporting, it works out the files the export will write and:
 
 - answers an error if a file's folder is missing or not writable (`cannot write to <dir>`), since a failed write would ask to retry;
-- removes the files that already exist (page files of a multi-page image export, or the one path), since upstream would ask
-  whether to replace them. The same happens for a one-file export, as upstream replaces that file without asking;
+- removes the files that already exist (the page files of an image export, whatever the page count, or the one path), since upstream
+  would ask whether to replace them. The same happens for a one-file export, as upstream replaces that file without asking;
 - answers an error if one of the files is a folder.
 
 The export then runs with no question left to ask. A write that still fails part-way (a full disk, for example) is not checked
