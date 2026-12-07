@@ -94,6 +94,7 @@ public:
     bool isImported() const override;
 
     void markAsUnsaved() override;
+    void markAsSaved() override; // Eigind Score control channel hook, see INotationProject
 
     bool isNeedSave() const override;
     muse::async::Notification needSaveChanged() const override;

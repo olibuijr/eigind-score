@@ -1062,6 +1062,11 @@ void NotationProject::markAsUnsaved()
     setNeedSave(true);
 }
 
+void NotationProject::markAsSaved()
+{
+    setNeedSave(false);
+}
+
 void NotationProject::listenIfNeedSaveChanges()
 {
     if (isCloudProject()) {

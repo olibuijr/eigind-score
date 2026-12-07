@@ -66,6 +66,8 @@ public:
     virtual bool isImported() const = 0;
 
     virtual void markAsUnsaved() = 0;
+    // Eigind Score control channel hook (app.quit): the changes are discarded, so no save is asked for.
+    virtual void markAsSaved() = 0;
 
     virtual bool isNeedSave() const = 0;
     virtual muse::async::Notification needSaveChanged() const = 0;
