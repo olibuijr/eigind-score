@@ -14,7 +14,8 @@ What it changes:
   The resources folder becomes share/eigind-score-X.Y (SetupConfigure.cmake).
 - Linux desktop integration: the .desktop, AppStream and MIME files are renamed after the app id.
   The upstream id org.musescore.MuseScore is replaced everywhere in buildscripts/packaging, so Exec,
-  Icon, the desktop file id, the AppStream id and the installed icon name all agree.
+  Icon, the desktop file id, the AppStream id and the installed icon name all agree. The Wayland app id
+  (QGuiApplication::setDesktopFileName in src/app/main.cpp) is the same id plus MUSE_APP_INSTALL_SUFFIX.
 - settings and data: organisation "Eigind" and domain olibuijr.com in src/app/main.cpp. The app name
   stays EigindScore plus the major version, so QSettings files and data folders are separate from an
   installed MuseScore.
@@ -24,6 +25,8 @@ What it changes:
   descriptions (APP_WORD). "MuseScore.org" link text becomes the help address.
 - links: musescore.org and handbook.musescore.org pages, and the musescore/MuseScore issue tracker,
   become https://apps.olibuijr.com/score. The upstream repository becomes github.com/olibuijr/eigind-score.
+  Code only: comment lines and the comment part of a line keep upstream's links, since they document
+  upstream issues (see urls()).
 - online services: the update check (MUSE_MODULE_UPDATE) and crash uploads (MUSE_MODULE_DIAGNOSTICS_CRASHPAD_CLIENT)
   are switched off as defaults in SetupConfigure.cmake. The cloud modules stay as upstream has them:
   musescore.com and audio.com cloud features remain available. src/project uses the musescore.com
@@ -36,7 +39,8 @@ What it keeps on purpose:
 - copyright and licence headers, LICENSE.txt, the MuseScore-Studio-CLA-applies marker;
 - file formats and extensions (.mscz, .mscx, "MuseScore File", "MuseScore 3 file", the
   application/x-musescore MIME types, the musescore:// URL scheme, the Windows ProgIDs);
-- compatibility text that names older versions ("MuseScore 3", "saved in MuseScore version 2.x");
+- compatibility text that names the version a file was made with ("This file was last saved in MuseScore %1",
+  KEEP_PHRASES, also in share/locale/*.ts) and older versions ("MuseScore 3", "saved in MuseScore version 2.x");
 - C++ namespaces and identifiers, CMake targets, QML module URIs (MuseScore.AppShell), resource
   paths, the "MuseScore Basic" sound profile, Muse Sounds, MuseSampler and MuseHub;
 - functional upstream endpoints: the musescore.com cloud, updates.musescore.org, the extension and
@@ -145,6 +149,10 @@ PATCHES = [
      "if (WIN_PORTABLE)\n    set(MUSE_MODULE_UPDATE OFF)\nendif()\n",
      "if (WIN_PORTABLE)\n    set(MUSE_MODULE_UPDATE OFF)\nendif()\n"
      "\n" + ONLINE_BLOCK),
+    # Wayland app id: must be the basename of the installed desktop file (is.olibuijr.eigind.score + suffix).
+    ("src/app/main.cpp",
+     'QGuiApplication::setDesktopFileName("org.musescore.MuseScore" MUSE_APP_INSTALL_SUFFIX);',
+     f'QGuiApplication::setDesktopFileName("{APP_ID}" MUSE_APP_INSTALL_SUFFIX);'),
     # Settings and data folders: our organisation, so an installed MuseScore never shares them.
     ("src/app/main.cpp",
      'QCoreApplication::setOrganizationName("MuseScore");',
@@ -192,7 +200,6 @@ PHRASES = [
     ("MuseScore Studio", HUMAN),
     ("MuseScore: Music Score Editor", f"{HUMAN}: Music Score Editor"),
     ("The MuseScore console application", f"The {HUMAN} console application"),
-    ("saved in MuseScore %1", f"saved in {HUMAN} %1"),
     ("MuseScore.org", "apps.olibuijr.com/score"),
 ]
 PHRASE_FILES = (
@@ -200,6 +207,9 @@ PHRASE_FILES = (
     "buildscripts/packaging/Windows/SetupWindowsPackaging.cmake",
     "buildscripts/packaging/Windows/Installer/WIX.template.in",
 )
+# Phrases that name the version a FILE was made with (the migration text). They stay MuseScore: phrases() sets them
+# aside while it rewrites the rest, then puts them back.
+KEEP_PHRASES = ("This file was last saved in MuseScore %1",)
 # AppStream and desktop text: "MuseScore" as the product name, not MuseScore Limited or Studio, not an id.
 APP_WORD = re.compile(r"(?<![\w./:@-])MuseScore(?![\w@]|\s+(?:Limited|Studio))")
 APP_WORD_FILES = (DESKTOP, APPDATA)
@@ -248,8 +258,16 @@ QML_TOKEN = re.compile(
 
 
 def phrases(text):
+    held = {}
+    for keep in KEEP_PHRASES:
+        if keep in text:
+            marker = f"\0{len(held)}\0"
+            held[marker] = keep
+            text = text.replace(keep, marker)
     for old, new in PHRASES:
         text = text.replace(old, new)
+    for marker, keep in held.items():
+        text = text.replace(marker, keep)
     return text
 
 
@@ -257,7 +275,24 @@ def article(text):
     return ARTICLE.sub(lambda m: m[1] + "n ", text)
 
 
+# A comment starts at // or /* ("https://" does not: its // follows a colon). Lines that start with #, * or //
+# are comments and are left alone; in a code line only the part before a comment is rewritten.
+COMMENT_START = re.compile(r"(?<!:)//|/\*")
+
+
 def urls(text):
+    out = []
+    for line in text.splitlines(keepends=True):
+        if line.lstrip().startswith(("#", "*")):
+            out.append(line)
+            continue
+        m = COMMENT_START.search(line)
+        code, comment = (line[:m.start()], line[m.start():]) if m else (line, "")
+        out.append(url_links(code) + comment)
+    return "".join(out)
+
+
+def url_links(text):
     text = MUSESCORE_ORG.sub(HELP, text)
     text = GITHUB_ISSUES.sub(HELP, text)
     return GITHUB_REPO.sub(REPO, text)

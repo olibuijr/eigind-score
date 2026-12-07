@@ -2599,7 +2599,7 @@ muse::Ret NotationActionController::changeDynamic(const ChangeDynamicCommand& co
 muse::Ret NotationActionController::unrollRepeats()
 {
     NOT_IMPLEMENTED;
-    // TODO: https://apps.olibuijr.com/score
+    // TODO: https://github.com/musescore/MuseScore/issues/9670
     return muse::make_ret(Ret::Code::NotImplemented);
 }
 

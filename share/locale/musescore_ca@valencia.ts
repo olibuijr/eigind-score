@@ -36823,7 +36823,7 @@ en obrir el fitxer
     <message>
         <location filename="../../src/project/qml/MuseScore/Project/internal/Migration/MigrationContentFor362.qml" line="69"/>
         <location filename="../../src/project/qml/MuseScore/Project/internal/Migration/MigrationContentForPre362.qml" line="78"/>
-        <source>This file was last saved in Eigind Score %1</source>
+        <source>This file was last saved in MuseScore %1</source>
         <translation>Aquest fitxer es va guardar per última vegada amb MuseScore %1</translation>
     </message>
     <message>

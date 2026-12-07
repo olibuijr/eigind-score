@@ -134,7 +134,7 @@ PreferencesPage {
         }
 
         /*
-         * TODO: https://apps.olibuijr.com/score
+         * TODO: https://github.com/musescore/MuseScore/issues/9807
         SeparatorLine {}
 
         AudioEngineSection {

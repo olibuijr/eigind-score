@@ -83,7 +83,7 @@ static void resetTextProperties(EngravingItem* e)
     };
 
     for (Pid pid : TEXT_STYLE_TO_RESET) {
-        // TODO: use undoResetProperty: https://apps.olibuijr.com/score
+        // TODO: use undoResetProperty: https://github.com/musescore/MuseScore/issues/16516
         // But for now, we'll use resetPropety since undoResetProperty leads to various problems
         e->resetProperty(pid);
     }

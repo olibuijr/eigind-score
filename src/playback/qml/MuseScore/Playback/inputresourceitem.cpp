@@ -459,7 +459,7 @@ QVariantMap InputResourceItem::buildMsBasicMenuItem(const AudioResourceMetaList&
                 continue;
             }
 
-            // Temporary fix, see: https://apps.olibuijr.com/score
+            // Temporary fix, see: https://github.com/musescore/MuseScore/issues/20142
             muse::String title = menuItem.value("title").toString();
             if (title.contains(muse::String(u"Expr."))) {
                 continue;

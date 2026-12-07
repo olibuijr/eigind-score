@@ -32728,8 +32728,8 @@ failed.</translation>
     <message>
         <location filename="src/project/qml/MuseScore/Project/internal/Migration/MigrationContentFor362.qml" line="1"/>
         <location filename="src/project/qml/MuseScore/Project/internal/Migration/MigrationContentForPre362.qml" line="1"/>
-        <source>This file was last saved in Eigind Score %1</source>
-        <translation type="unfinished">This file was last saved in Eigind Score %1</translation>
+        <source>This file was last saved in MuseScore %1</source>
+        <translation type="unfinished">This file was last saved in MuseScore %1</translation>
     </message>
     <message>
         <location filename="src/project/qml/MuseScore/Project/internal/Migration/MigrationContentFor362.qml" line="1"/>
