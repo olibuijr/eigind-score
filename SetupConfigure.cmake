@@ -105,10 +105,11 @@ if (WIN_PORTABLE)
     set(MUSE_MODULE_UPDATE OFF)
 endif()
 
-# Eigind Score: no upstream online services by default (update check, crash uploads, musescore.com cloud).
+# Eigind Score: no upstream online services by default (update check, crash uploads, the musescore.com account).
+# The cloud module stays on: the desktop QML needs its types even without musescore.com.
 set(MUSE_MODULE_UPDATE OFF)
 set(MUSE_MODULE_DIAGNOSTICS_CRASHPAD_CLIENT OFF)
-set(MUSE_MODULE_CLOUD OFF)
+set(MUSE_MODULE_CLOUD_MUSESCORECOM OFF)
 if (OS_IS_FBSD)
     message(WARNING "Not building unsupported chrashpad client on FreeBSD")
     set(MUSE_MODULE_DIAGNOSTICS_CRASHPAD_CLIENT OFF)
