@@ -64,8 +64,8 @@ closed. The comparison takes the same time whatever the tokens contain.
 | `action.dispatch` | `{"action": "<code>", "args"?: {…}}` | `{"action": "<code>"}`; error `unknown action` if the code is not in `action.list` (the code must match it exactly) |
 | `project.open` | `{"path": "/abs/file.mscz"}` | `{"open": true, "path", "title", "modified", "parts"}` (as `project.info`), sent when the project is open; error if it could not be opened, or after 60 s |
 | `project.info` | – | `{"open": false}`, or `{"open": true, "path", "title", "modified", "parts"}` |
-| `project.save` | `{"path"?: "/abs/file.mscz"}` | `{"path": …}`; saves in place, or to `path` when given |
-| `project.export` | `{"path": "/abs/out.pdf"}` | `{"path": …}`; the file type is taken from the extension (pdf, png, svg, musicxml, mid, mp3, …). Image formats write one file per page, see below |
+| `project.save` | `{"path"?: "/abs/file.mscz", "overwrite"?: bool}` | `{"path": …}`; saves in place, or to `path` when given. An existing file at `path` is an error unless `overwrite` is true, which removes it first |
+| `project.export` | `{"path": "/abs/out.pdf"}` | `{"path": …, "files": [...]}`; the file type is taken from the extension (pdf, png, svg, musicxml, mid, mp3, …). Image formats write one file per page, see below. `files` lists the files written |
 | `window.screenshot` | `{"path"?: "/abs/shot.png"}` | `{"path": …}`, or `{"png_base64": "…"}` when no path is given |
 | `app.quit` | – | `{"quitting": true}`; the app quits on the next event-loop turn, as File > Quit does |
 
@@ -78,13 +78,24 @@ and booleans. A bare action name such as `project/save` is taken as `command://p
 when the format allows it (PDF, MusicXML, MIDI, audio). Image formats (`png`, `svg`) write **one file per page**, named as
 upstream names them: `<dir>/<base>-<N>.<ext>`, with N counting from 1. A score of one page is written to the path given. For
 example, `/home/me/out.png` of a three-page score is written as `/home/me/out-1.png`, `/home/me/out-2.png` and
-`/home/me/out-3.png`. The reply's `path` is the path given, not the list of page files. When a page file already exists
-and the score has more than one page, upstream asks whether to replace it; this channel does not answer that question, so the
-call waits until a person answers it. A one-file export, or a one-page image, replaces an existing file without asking. A
-write error also asks whether to retry, and waits in the same way.
+`/home/me/out-3.png`. The reply's `path` is the path given; `files` lists the files that exist after the export, which
+are the page files (or the one path).
 
-Dialogs are not shown by design. A save that would need a dialog (a new project without a
-file name, for example) fails with the error from the scenario instead of waiting. An export can still wait, as described under `project.export`.
+The channel never waits on a dialog for an export. Before exporting, it works out the files the export will write and:
+
+- answers an error if a file's folder is missing or not writable (`cannot write to <dir>`), since a failed write would ask to retry;
+- removes the files that already exist (page files of a multi-page image export, or the one path), since upstream would ask
+  whether to replace them. The same happens for a one-file export, as upstream replaces that file without asking;
+- answers an error if one of the files is a folder.
+
+The export then runs with no question left to ask. A write that still fails part-way (a full disk, for example) is not checked
+for beforehand: upstream asks whether to retry, and the call waits for a person to answer it.
+
+Dialogs are not shown by design. `project.save` answers an error instead of waiting when the save would need a dialog:
+the project has problems that block a save (`canSave`), a project that was never saved has no path given, a cloud project is
+saved without a path, or `path` is an existing file and `overwrite` is not true. With `overwrite: true`, the existing file is
+removed before the save. A save that fails after that (a write error) still shows upstream's warning dialog, which this
+channel does not answer; the folder check covers the common case of a folder that cannot be written.
 
 Dialogs that a `project.open` can still show, because upstream has no silent answer for them: a file saved by a newer version, a file that is too old or corrupted (these ask whether to open anyway, so the call waits and then times out after 60 s), and a file that cannot be read (an error dialog; the call answers with an error). The dialog stays on screen until a person closes it. The MuseSounds or MuseSampler update notice can also appear after an open; this was not checked.
 
