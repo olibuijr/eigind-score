@@ -141,6 +141,13 @@ PATCHES = [
     ("SetupConfigure.cmake",
      'set(MUSE_APP_INSTALL_RESOURCES_LOCATION "mscore.app/Contents/Resources")',
      f'set(MUSE_APP_INSTALL_RESOURCES_LOCATION "{MACHINE}.app/Contents/Resources")'),
+    # The macOS bundle the bundled dependency dylibs go into, and the program executable the dev run starts.
+    ("buildscripts/cmake/SetupDependencies.cmake",
+     "extdeps_install_consumed(MACOS_BUNDLE mscore.app)",
+     f"extdeps_install_consumed(MACOS_BUNDLE {MACHINE}.app)"),
+    ("build.cmake",
+     'fn__set_default(MSCORE_EXECUTABLE "mscore.app/Contents/MacOS/mscore")',
+     f'fn__set_default(MSCORE_EXECUTABLE "{MACHINE}.app/Contents/MacOS/{MACHINE}")'),
     ("SetupConfigure.cmake",
      'set(MUSE_APP_INSTALL_RESOURCES_LOCATION "share/mscore${MUSE_APP_INSTALL_SUFFIX}-${MUSE_APP_VERSION_MAJ_MIN}")',
      f'set(MUSE_APP_INSTALL_RESOURCES_LOCATION "share/{PROGRAM}${{MUSE_APP_INSTALL_SUFFIX}}-${{MUSE_APP_VERSION_MAJ_MIN}}")'),
@@ -236,7 +243,9 @@ ARTICLE = re.compile(r"(?<![A-Za-z0-9_])([Aa]) (?=" + re.escape(HUMAN) + r"(?![A
 
 # What this script reads. Submodules (muse/, muse_deps/, dev-docs/) and our own docs and tools never match.
 TEXT_DIRS = ("src/", "buildscripts/packaging/", "share/icons/", "share/locale/")
-TEXT_ROOT_FILES = ("CMakeLists.txt", "SetupConfigure.cmake", "build.cmake", "version.cmake")
+# buildscripts/cmake/SetupDependencies.cmake holds the macOS bundle that installed dependencies go into (a PATCH below).
+TEXT_ROOT_FILES = ("CMakeLists.txt", "SetupConfigure.cmake", "build.cmake", "version.cmake",
+                   "buildscripts/cmake/SetupDependencies.cmake")
 SKIP = ("muse/", "muse_deps/", "dev-docs/", "docs/", "tools/", ".github/")
 
 
