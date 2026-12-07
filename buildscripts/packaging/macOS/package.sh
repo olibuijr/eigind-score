@@ -132,8 +132,8 @@ find ${APP_PATH}/Contents -type d -name "*.dSYM" -exec rm -r {} +
 
 # Rename Resources/qml to Resources/qml_mu. This way, VST3 plugins that also use QML
 # won't find these QML files, to prevent crashes because of conflicts.
-# https://apps.olibuijr.com/score
-# https://apps.olibuijr.com/score
+# https://github.com/musescore/MuseScore/issues/21372
+# https://github.com/musescore/MuseScore/issues/24331
 echo "Rename Resources/qml to Resources/qml_mu"
 mv ${APP_PATH}/Contents/Resources/qml ${APP_PATH}/Contents/Resources/qml_mu
 sed -i '' 's:Resources/qml:Resources/qml_mu:g' ${APP_PATH}/Contents/Resources/qt.conf

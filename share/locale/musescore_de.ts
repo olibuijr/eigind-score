@@ -36844,7 +36844,7 @@ musikalische Symbole</translation>
     <message>
         <location filename="../../src/project/qml/MuseScore/Project/internal/Migration/MigrationContentFor362.qml" line="69"/>
         <location filename="../../src/project/qml/MuseScore/Project/internal/Migration/MigrationContentForPre362.qml" line="78"/>
-        <source>This file was last saved in Eigind Score %1</source>
+        <source>This file was last saved in MuseScore %1</source>
         <translation>Diese Datei wurde zuletzt in MuseScore %1 gespeichert</translation>
     </message>
     <message>

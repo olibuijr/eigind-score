@@ -136,7 +136,7 @@ if (NOT OS_IS_MAC)
         navigableappmenumodel.h
     )
 
-    # we use QKeyMapper to fix https://apps.olibuijr.com/score
+    # we use QKeyMapper to fix https://github.com/musescore/MuseScore/issues/10181
     find_package(Qt6 REQUIRED COMPONENTS GuiPrivate)
     target_link_libraries(appshell_qml PRIVATE Qt6::GuiPrivate)
 endif(NOT OS_IS_MAC)
