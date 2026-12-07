@@ -250,6 +250,8 @@ qt_add_executable(MuseScoreStudio
 
 set_target_properties(MuseScoreStudio PROPERTIES OUTPUT_NAME ${EXECUTABLE_NAME})
 
+target_compile_definitions(MuseScoreStudio PRIVATE EIGIND_SCORE_VERSION="${EIGIND_SCORE_VERSION}")
+
 if (MUSE_ENABLE_UNIT_TESTS_CODE_COVERAGE)
     set(COVERAGE_FLAGS -fprofile-arcs -ftest-coverage --coverage)
     set(COVERAGE_LINK_FLAGS --coverage)
