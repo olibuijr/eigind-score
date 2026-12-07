@@ -65,7 +65,7 @@ closed. The comparison takes the same time whatever the tokens contain.
 | `project.open` | `{"path": "/abs/file.mscz"}` | `{"open": true, "path", "title", "modified", "parts"}` (as `project.info`), sent when the project is open; error if it could not be opened, or after 60 s |
 | `project.info` | – | `{"open": false}`, or `{"open": true, "path", "title", "modified", "parts"}` |
 | `project.save` | `{"path"?: "/abs/file.mscz"}` | `{"path": …}`; saves in place, or to `path` when given |
-| `project.export` | `{"path": "/abs/out.pdf"}` | `{"path": …}`; the file type is taken from the extension (pdf, png, svg, musicxml, mid, mp3, …) |
+| `project.export` | `{"path": "/abs/out.pdf"}` | `{"path": …}`; the file type is taken from the extension (pdf, png, svg, musicxml, mid, mp3, …). Image formats write one file per page, see below |
 | `window.screenshot` | `{"path"?: "/abs/shot.png"}` | `{"path": …}`, or `{"png_base64": "…"}` when no path is given |
 | `app.quit` | – | `{"quitting": true}`; the app quits on the next event-loop turn, as File > Quit does |
 
@@ -74,8 +74,17 @@ and booleans. A bare action name such as `project/save` is taken as `command://p
 
 `project.open` answers only when the project is really open (or has failed), so `project.info` is right after it. The old-file migration question is answered for that open with the dialog's default answers (migrate; Leland and Edwin on for files before 3.6, off for 3.6 files; percussion remapped), without being stored. The options saved in the settings are restored when the open ends. `project.open` refuses to run while another project is open in the window, because upstream would open a second window that the channel cannot follow, and it refuses files that do not exist.
 
-Dialogs are not shown by design. A save or export that would need a dialog (a new project without a
-file name, for example) fails with the error from the scenario instead of waiting.
+`project.export` chooses the writer by the extension, as the Export dialog does, and writes the score as one file
+when the format allows it (PDF, MusicXML, MIDI, audio). Image formats (`png`, `svg`) write **one file per page**, named as
+upstream names them: `<dir>/<base>-<N>.<ext>`, with N counting from 1. A score of one page is written to the path given. For
+example, `/home/me/out.png` of a three-page score is written as `/home/me/out-1.png`, `/home/me/out-2.png` and
+`/home/me/out-3.png`. The reply's `path` is the path given, not the list of page files. When a page file already exists
+and the score has more than one page, upstream asks whether to replace it; this channel does not answer that question, so the
+call waits until a person answers it. A one-file export, or a one-page image, replaces an existing file without asking. A
+write error also asks whether to retry, and waits in the same way.
+
+Dialogs are not shown by design. A save that would need a dialog (a new project without a
+file name, for example) fails with the error from the scenario instead of waiting. An export can still wait, as described under `project.export`.
 
 Dialogs that a `project.open` can still show, because upstream has no silent answer for them: a file saved by a newer version, a file that is too old or corrupted (these ask whether to open anyway, so the call waits and then times out after 60 s), and a file that cannot be read (an error dialog; the call answers with an error). The dialog stays on screen until a person closes it. The MuseSounds or MuseSampler update notice can also appear after an open; this was not checked.
 
