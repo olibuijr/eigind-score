@@ -24,9 +24,11 @@ What it changes:
   descriptions (APP_WORD). "MuseScore.org" link text becomes the help address.
 - links: musescore.org and handbook.musescore.org pages, and the musescore/MuseScore issue tracker,
   become https://apps.olibuijr.com/score. The upstream repository becomes github.com/olibuijr/eigind-score.
-- online services: the update check, crash uploads and the musescore.com account are switched off as
-  defaults in SetupConfigure.cmake (MUSE_MODULE_CLOUD_MUSESCORECOM). The cloud module itself stays on,
-  because the desktop QML uses its types (Muse/Cloud). The WEB and VTEST configurations turn it off.
+- online services: the update check (MUSE_MODULE_UPDATE) and crash uploads (MUSE_MODULE_DIAGNOSTICS_CRASHPAD_CLIENT)
+  are switched off as defaults in SetupConfigure.cmake. The cloud modules stay as upstream has them:
+  musescore.com and audio.com cloud features remain available. src/project uses the musescore.com
+  service without null checks, so MUSE_MODULE_CLOUD_MUSESCORECOM OFF crashes the app at start. The WEB
+  and VTEST configurations turn the cloud module off.
 - upstream CI workflows (.github/workflows) are removed.
 
 What it keeps on purpose:
@@ -84,14 +86,14 @@ SETUP_APPIMAGE = "buildscripts/packaging/Linux+BSD/SetupAppImagePackaging.cmake"
 # Upstream's CI. A fork runs its own.
 CI_DIRS = (".github/workflows/",)
 
-# The online-services block in SetupConfigure.cmake. OLD_ONLINE_BLOCK is what earlier versions of this script wrote;
-# UPGRADES replaces it in place, so a tree that already has it ends with ONLINE_BLOCK (no duplicate, no warning).
+# The online-services block in SetupConfigure.cmake. OLD_ONLINE_BLOCK and CLOUD_ONLINE_BLOCK are what earlier
+# versions of this script wrote; UPGRADES replaces them in place, so a tree that already has either ends with
+# ONLINE_BLOCK (no duplicate, no warning).
 ONLINE_BLOCK = (
-    "# Eigind Score: no upstream online services by default (update check, crash uploads, the musescore.com account).\n"
-    "# The cloud module stays on: the desktop QML needs its types even without musescore.com.\n"
+    "# Eigind Score: no update check against updates.musescore.org and no crash uploads.\n"
+    "# The cloud modules stay as upstream has them: src/project uses the musescore.com service without null checks.\n"
     "set(MUSE_MODULE_UPDATE OFF)\n"
     "set(MUSE_MODULE_DIAGNOSTICS_CRASHPAD_CLIENT OFF)\n"
-    "set(MUSE_MODULE_CLOUD_MUSESCORECOM OFF)\n"
 )
 OLD_ONLINE_BLOCK = (
     "# Eigind Score: no upstream online services by default (update check, crash uploads, musescore.com cloud).\n"
@@ -99,8 +101,16 @@ OLD_ONLINE_BLOCK = (
     "set(MUSE_MODULE_DIAGNOSTICS_CRASHPAD_CLIENT OFF)\n"
     "set(MUSE_MODULE_CLOUD OFF)\n"
 )
+CLOUD_ONLINE_BLOCK = (
+    "# Eigind Score: no upstream online services by default (update check, crash uploads, the musescore.com account).\n"
+    "# The cloud module stays on: the desktop QML needs its types even without musescore.com.\n"
+    "set(MUSE_MODULE_UPDATE OFF)\n"
+    "set(MUSE_MODULE_DIAGNOSTICS_CRASHPAD_CLIENT OFF)\n"
+    "set(MUSE_MODULE_CLOUD_MUSESCORECOM OFF)\n"
+)
 UPGRADES = [
     ("SetupConfigure.cmake", OLD_ONLINE_BLOCK, ONLINE_BLOCK),
+    ("SetupConfigure.cmake", CLOUD_ONLINE_BLOCK, ONLINE_BLOCK),
 ]
 
 # Exact edits: (file, upstream text, our text). Each is applied to every occurrence in that file.
