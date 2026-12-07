@@ -32,8 +32,9 @@ After a sync, check the build and the rebrand (commands below) and update CHANGE
   Linux and BSD, `EigindScore` on Windows and macOS), the settings organisation (Eigind), the
   Linux desktop, AppStream and MIME files (id `is.olibuijr.eigind.score`), the user-visible
   "MuseScore Studio" text in string literals and in the translation catalogs, the help and issue
-  links (https://apps.olibuijr.com/score), the update check, crash upload and the musescore.com account
-  (off by default in SetupConfigure.cmake; the cloud module itself stays on), and upstream's CI workflows (removed).
+  links (https://apps.olibuijr.com/score), the update check and crash uploads (off by default in SetupConfigure.cmake;
+  the cloud modules stay as upstream ships them, so musescore.com and audio.com cloud features remain available),
+  and upstream's CI workflows (removed).
 - Kept on purpose: copyright and licence headers, file formats and extensions (.mscz, .mscx,
   "MuseScore File"), compatibility text naming older versions, C++ namespaces, identifiers and
   resource paths, QML module URIs, Muse Sounds / MuseSampler / MuseHub, functional upstream
