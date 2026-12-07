@@ -28,9 +28,11 @@
 #include <QJsonArray>
 #include <QCoreApplication>
 #include <QFileInfo>
+#include <QGuiApplication>
 #include <QQuickWindow>
 #include <QTimer>
 #include <QUrl>
+#include <QWindow>
 
 #include <QFile>
 
@@ -109,6 +111,9 @@ bool isAbsolutePath(const QString& path)
 }
 
 constexpr int kProjectOpenTimeoutMs = 60 * 1000;
+
+//! NOTE After the upstream quit has been dispatched, the app exits within this time even if a dialog holds it.
+constexpr int kQuitFallbackMs = 3000;
 
 //! NOTE Upstream asks a person about an existing file, or about a write error, in a dialog that the call
 //! would wait for. The checks below answer those cases before anything is written.
@@ -624,6 +629,23 @@ void ControlMethods::appQuit(const QJsonObject& params, const Done& done)
         done(okOutcome(QJsonObject { { "quitting", true } }));
         QTimer::singleShot(50, [this]() {
             commandDispatcher()->dispatch(appshell::APP_QUIT_COMMAND, { { "all_instances", muse::Val(false) } });
+
+            //! NOTE Upstream closes the project but does not exit while a dialog is open (the first-run "Getting
+            //! started" one, for example), which left an empty window and a live process. If the app still runs
+            //! after the dispatch, its visible modal windows and dialogs are closed and the event loops exit.
+            //! The context is qApp, so the timer does nothing once the application is gone.
+            QTimer::singleShot(kQuitFallbackMs, QCoreApplication::instance(), []() {
+                if (QCoreApplication::closingDown()) {
+                    return;
+                }
+                for (QWindow* window : QGuiApplication::topLevelWindows()) {
+                    const bool isDialog = (window->type() & Qt::WindowType_Mask) == Qt::Dialog;
+                    if (window->isVisible() && (window->modality() != Qt::NonModal || isDialog)) {
+                        window->close();
+                    }
+                }
+                QCoreApplication::exit(0);
+            });
         });
     };
 
