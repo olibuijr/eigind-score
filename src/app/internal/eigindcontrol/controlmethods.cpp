@@ -115,6 +115,12 @@ bool isAbsolutePath(const QString& path)
 
 constexpr int kProjectOpenTimeoutMs = 60 * 1000;
 
+//! NOTE The suffixes of the audio writers (registered by the audio export module, see importexport/audioexport).
+bool isAudioSuffix(const std::string& suffix)
+{
+    return suffix == "mp3" || suffix == "wav" || suffix == "ogg" || suffix == "flac";
+}
+
 //! NOTE After the upstream quit has been dispatched, the app exits within this time even if a dialog holds it.
 constexpr int kQuitFallbackMs = 3000;
 
@@ -570,6 +576,14 @@ void ControlMethods::projectExport(const QJsonObject& params, const Done& done)
     project::INotationWriterPtr writer = writersRegister()->writer(suffix);
     if (!writer) {
         done(errorOutcome("no exporter for the ." + QString::fromStdString(suffix) + " format"));
+        return;
+    }
+
+    //! NOTE The audio writers wait for the audio engine to start, and the engine only starts once an audio driver is open.
+    //! With no output device that never happens, so the export would never answer: refused here instead. The check
+    //! is made before any file is touched.
+    if (isAudioSuffix(suffix) && !audioDriverController()->isOpened()) {
+        done(errorOutcome("audio export needs a working audio output device (none could be opened)"));
         return;
     }
 

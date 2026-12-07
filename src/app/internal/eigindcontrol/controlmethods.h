@@ -47,6 +47,8 @@
 #include "project/types/migrationtypes.h"
 #include "project/isaveprojectscenario.h"
 
+#include "audio/iaudiodrivercontroller.h"
+
 namespace mu::app::eigindcontrol {
 //! The methods of the control channel. Each call answers once, through `done`, which may
 //! run later (on the Qt main thread) when the work is asynchronous.
@@ -101,6 +103,7 @@ private:
     muse::GlobalInject<muse::rcommand::ICommandsRegister> commandsRegister;
     muse::GlobalInject<project::IProjectConfiguration> projectConfiguration;
     muse::GlobalInject<project::INotationWritersRegister> writersRegister;
+    muse::GlobalInject<muse::audio::IAudioDriverController> audioDriverController;
     muse::ContextInject<muse::rcommand::ICommandDispatcher> commandDispatcher = { this };
     muse::ContextInject<muse::ui::IMainWindow> mainWindow = { this };
     muse::ContextInject<project::IProjectSession> projectSession = { this };
